@@ -46,6 +46,8 @@ In `pages/futuro.html`, ogni anno è racchiuso in un elemento `details`. Il brow
 
 ## Come funziona lo stile
 
+Le variabili CSS definite in `:root` raccolgono i valori condivisi. Per esempio, `var(--altezza-intestazione)` permette di calcolare lo spazio da lasciare sopra i titoli quando si segue un link interno.
+
 Le classi CSS permettono di riutilizzare uno stile su più pagine. Per esempio, `.footer-credit` rende riconoscibile la riga dei crediti. I nomi sono nel footer dei file HTML e lo stile è in `assets/css/site.css`.
 
 ```html
@@ -64,10 +66,10 @@ Le illustrazioni informative hanno un testo alternativo. Gli elementi `nav`, `ma
 
 ## Per fare una modifica
 
-1. Crea un branch `feature/` partendo da `develop`.
+1. Crea un branch `feature/` partendo da `main`.
 2. Modifica il capitolo in `pages/` oppure `index.html` se riguarda la homepage.
 3. Controlla che testi e collegamenti siano leggibili anche da smartphone.
-4. Fai il commit e apri una pull request verso `develop`.
-5. Quando la versione è pronta, integra `develop` in `main`.
+4. Fai il commit e apri una pull request verso `main`.
+5. Quando la versione è pronta, unisci la pull request dopo aver verificato i controlli.
 
 GitHub Actions controlla la struttura e i collegamenti locali. Su `main` può pubblicare la versione che supera i controlli quando GitHub Pages è attivo. Consulta il [README](README.md) per i dettagli.

@@ -15,15 +15,7 @@ Estrai lo ZIP e apri `index.html` nel browser. Il sito è composto da pagine HTM
 
 ## Git e controlli automatici
 
-| Branch | Uso |
-| --- | --- |
-| `main` | Versione pronta per la consegna |
-| `develop` | Integrazione delle modifiche |
-| `feature/identita-del-sito` | Titolo, grafica e crediti |
-| `feature/guida-al-codice` | Spiegazione del codice |
-| `feature/pipeline-github` | Workflow e verifiche |
-
-Per sviluppare, crea un branch da `develop` e apri una pull request verso `develop`. Quando la modifica è pronta, integra `develop` in `main`. Il workflow `check.yml` controlla file e percorsi locali sulle pull request e sui push a `develop` e ai branch `feature/**`. Su `main`, `pages.yml` richiama gli stessi controlli.
+Per sviluppare, crea un ramo `feature/` da `main` e apri una pull request verso `main`. Il workflow `check.yml` controlla i file e i collegamenti locali sulle pull request verso `main` e sui push ai rami `feature/**`. Su `main`, `pages.yml` richiama gli stessi controlli.
 
 ## Pubblicazione su GitHub Pages
 

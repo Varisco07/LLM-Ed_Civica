@@ -29,31 +29,33 @@ jobs:
           test -f assets/css/site.css
           test -z "$(git ls-files '*.js' '*.mjs' '*.py')"
 
-          for page in index.html 404.html pages/*.html; do
-            grep -q '<title>' "$page"
-            grep -q '<main' "$page"
-            grep -q '<footer' "$page"
-            while IFS= read -r attribute; do
-              url=${attribute#*=\"}
-              url=${url%\"}
-              case "$url" in
-                https://*|http://*|mailto:*) continue ;;
+          for pagina in index.html 404.html pages/*.html; do
+            grep -q '<title>' "$pagina"
+            grep -q '<main' "$pagina"
+            grep -q '<footer' "$pagina"
+            while IFS= read -r attributo; do
+              indirizzo=${attributo#*=\"}
+              indirizzo=${indirizzo%\"}
+              case "$indirizzo" in
+                https://*|http://*|mailto:*|data:image/*) continue ;;
               esac
-              relative_path=${url%%#*}
-              destination="$page"
-              if [[ -n "$relative_path" ]]; then
-                destination="$(dirname "$page")/$relative_path"
+              # Se il link inizia con #, la sezione si trova nella pagina corrente.
+              percorso_relativo=${indirizzo%%#*}
+              destinazione="$pagina"
+              if [[ -n "$percorso_relativo" ]]; then
+                destinazione="$(dirname "$pagina")/$percorso_relativo"
               fi
-              if [[ ! -f "$destination" ]]; then
-                echo "Collegamento non valido in $page: $url"
+              if [[ ! -f "$destinazione" ]]; then
+                echo "Collegamento non valido in $pagina: $indirizzo"
                 exit 1
               fi
-              if [[ "$url" == *'#'* && -n "${url#*#}" ]]; then
-                grep -Fq "id=\"${url#*#}\"" "$destination" || {
-                  echo "Sezione assente in $page: $url"
+              if [[ "$indirizzo" == *'#'* && -n "${indirizzo#*#}" ]]; then
+                # Cerca nel file di destinazione l’id indicato dopo il cancelletto.
+                grep -Fq "id=\"${indirizzo#*#}\"" "$destinazione" || {
+                  echo "Sezione assente in $pagina: $indirizzo"
                   exit 1
                 }
               fi
-            done < <(grep -Eo '(href|src)="[^"]+"' "$page" || true)
+            done < <(grep -Eo '(href|src)="[^"]+"' "$pagina" || true)
           done
           echo "Controllo dei file e dei collegamenti completato."
