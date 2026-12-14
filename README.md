@@ -19,7 +19,7 @@ Per sviluppare, crea un ramo `feature/` da `main` e apri una pull request verso 
 
 ## Pubblicazione su GitHub Pages
 
-Il repository resta privato. Il sito su GitHub Pages può essere pubblico e mostra i nomi degli autori e la classe. Per attivarlo serve un piano che supporti Pages per repository privati. In **Settings → Pages → Build and deployment → Source** seleziona **GitHub Actions**.
+Il repository è pubblico. Nelle impostazioni di GitHub Pages, la sorgente selezionata è **GitHub Actions**.
 
 A ogni push su `main`, il workflow verifica i collegamenti e pubblica le pagine HTML, le risorse e i crediti dalla cartella temporanea `_site`. Per avviarlo manualmente, seleziona **Actions → Verifica e pubblica su GitHub Pages → Run workflow** sul ramo `main`. Il collegamento al sito compare al termine della pubblicazione.
 
