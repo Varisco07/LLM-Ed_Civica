@@ -1,0 +1,228 @@
+'use strict';
+const trova = selettore => document.querySelector(selettore);
+const radice = document.documentElement;
+const percorso = document.body.classList.contains('chapter') ? '../' : '';
+const intestazione = trova('.top');
+const {capitoli, termini} = atlante;
+
+trova('.top-row').insertAdjacentHTML('beforeend', `
+  <div class="strumenti">
+    <button id="cerca">Cerca</button>
+    <button id="presenta">▷ Presentazione</button>
+    <button id="tema"></button>
+  </div>`);
+intestazione.insertAdjacentHTML('beforeend','<progress aria-label="Avanzamento della lettura" max="1" value="0"></progress>');
+document.body.insertAdjacentHTML('beforeend', `
+  <button id="cima" hidden aria-label="Torna in cima" title="Torna in cima">↑</button>
+  <dialog id="ricerca" aria-label="Ricerca nei capitoli">
+    <button class="chiudi">Chiudi</button><h2>Cerca</h2>
+    <input autofocus type="search" aria-label="Cerca nei capitoli" placeholder="Es. lavoro, AI Act, token">
+    <p id="conteggio" role="status"></p><div id="risultati"></div>
+  </dialog>
+  <dialog id="schermo" aria-label="Presentazione">
+    <button class="chiudi">Esci</button>
+    <div id="diapositiva" aria-live="polite"></div>
+    <div class="comandi"><button id="prima">← Indietro</button><button id="dopo">Avanti →</button></div>
+  </dialog>
+  <div id="definizione" role="tooltip" hidden></div>`);
+for (const pulsante of document.querySelectorAll('.chiudi')) {
+  pulsante.onclick = () => pulsante.closest('dialog').close();
+}
+
+function impostaTema(chiaro) {
+  radice.classList.toggle('chiaro', chiaro);
+  trova('#tema').textContent = chiaro ? '☾ Scuro' : '☀ Chiaro';
+  try { localStorage.setItem('tema', chiaro ? 'chiaro' : 'scuro'); } catch {}
+}
+let preferenza;
+try { preferenza = localStorage.getItem('tema'); } catch {}
+impostaTema(preferenza === 'chiaro');
+trova('#tema').onclick = () => impostaTema(!radice.classList.contains('chiaro'));
+
+function aggiornaLettura() {
+  const distanza = radice.scrollHeight - innerHeight;
+  trova('.top progress').value = distanza > 0 ? scrollY / distanza : 1;
+  trova('#cima').hidden = scrollY < 400;
+  trova('#definizione').hidden = true;
+}
+addEventListener('scroll', aggiornaLettura, {passive:true});
+addEventListener('resize', aggiornaLettura);
+new ResizeObserver(aggiornaLettura).observe(document.body);
+trova('#cima').onclick = () => {
+  trova('.brand').focus({preventScroll:true});
+  scrollTo(0,0);
+};
+if ('IntersectionObserver' in window) {
+  const osservatore = new IntersectionObserver(voci => {
+    for (const voce of voci) if (voce.isIntersecting) {
+      voce.target.classList.add('apparsa');
+      osservatore.unobserve(voce.target);
+    }
+  });
+  document.querySelectorAll('.chapter-section,.universe,.laboratorio').forEach(elemento => osservatore.observe(elemento));
+}
+
+// Ignora accenti e maiuscole e porta il lettore alla sezione pertinente.
+const normalizza = testo => testo.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+const campo = trova('#ricerca input');
+function cerca() {
+  const elenco = trova('#risultati');
+  elenco.replaceChildren();
+  const richiesta = normalizza(campo.value.trim());
+  for (const capitolo of capitoli) {
+    const {titolo,sintesi,pagina,sezioni} = capitolo;
+    const inTitolo = normalizza(titolo+' '+sintesi).includes(richiesta);
+    const sezione = sezioni.find(([,testo]) => normalizza(testo).includes(richiesta));
+    if (!inTitolo && !sezione) continue;
+    const collegamento = document.createElement('a');
+    collegamento.href = percorso + pagina + (inTitolo ? '' : '#'+sezione[0]);
+    const estratto = document.createElement('small');
+    const testo = inTitolo ? sintesi : sezione[1];
+    const inizio = Math.max(0, normalizza(testo).indexOf(richiesta)-45);
+    estratto.textContent = (inizio ? '…' : '') + testo.slice(inizio,inizio+135) + (testo.length>inizio+135?'…':'');
+    collegamento.append(titolo,estratto);
+    collegamento.onclick = () => trova('#ricerca').close();
+    elenco.append(collegamento);
+  }
+  trova('#conteggio').textContent = elenco.childElementCount ? 'Capitoli trovati · '+elenco.childElementCount : 'Nessun risultato. Prova con un altro termine.';
+  trova('#ricerca').scrollTop = 0;
+}
+campo.oninput = cerca;
+trova('#cerca').onclick = () => { cerca(); trova('#ricerca').showModal(); campo.focus(); };
+
+const schermata = trova('#schermo');
+const schede = [{titolo:'LLM ed Educazione Civica', sintesi:'Quali decisioni siamo disposti a delegare a una macchina?',immagine:'assets/images/hero.webp'}, ...capitoli];
+let posizione = 0;
+function mostraScheda(indice) {
+  posizione = Math.max(0, Math.min(indice, schede.length-1));
+  const {titolo,sintesi,immagine,sezioni} = schede[posizione];
+  const domanda = sezioni?.find(([ancora]) => ancora === 'domanda')?.[1].match(/Domanda aperta\s*(.*?\?)/)?.[1];
+  trova('#diapositiva').innerHTML = `<div><p class="eyebrow">${posizione+1} / ${schede.length}</p>
+    <h2></h2><p></p><strong></strong></div><img alt="" src="${percorso+immagine}">`;
+  trova('#diapositiva h2').textContent = titolo;
+  trova('#diapositiva h2 + p').textContent = sintesi;
+  trova('#diapositiva strong').textContent = domanda || '';
+  trova('#prima').disabled = posizione === 0;
+  trova('#dopo').textContent = posizione === schede.length-1 ? 'Fine' : 'Avanti →';
+  schermata.scrollTop = 0;
+}
+trova('#presenta').onclick = () => {
+  mostraScheda(Math.max(0,schede.findIndex(voce => location.pathname.endsWith('/'+voce.pagina))));
+  schermata.showModal();
+};
+trova('#prima').onclick = () => mostraScheda(posizione-1);
+trova('#dopo').onclick = () => posizione === schede.length-1 ? schermata.close() : mostraScheda(posizione+1);
+schermata.onkeydown = evento => {
+  if (evento.key === 'ArrowRight') mostraScheda(posizione+1);
+  if (evento.key === 'ArrowLeft') mostraScheda(posizione-1);
+};
+
+// Sostituisce solo nodi di testo, lasciando intatti link, formule e titoli.
+function preparaGlossario() {
+  const nota = trova('#definizione');
+  const dizionario = new Map(Object.entries(termini).map(([nome,testo]) => [normalizza(nome),testo]));
+  dizionario.set('llm','Modello linguistico di grandi dimensioni che stima la probabilità dei token successivi.');
+  const modello = new RegExp('(?<![\\\\p{L}\\\\d])('+[...dizionario.keys()].join('|')+')(?![\\\\p{L}\\\\d])','giu');
+  function mostraNota(pulsante) {
+    const area = pulsante.getBoundingClientRect();
+    nota.textContent = dizionario.get(normalizza(pulsante.textContent));
+    nota.hidden = false;
+    nota.style.left = Math.max(10, Math.min(area.left,innerWidth-nota.offsetWidth-10))+'px';
+    nota.style.top = (area.bottom+nota.offsetHeight+12 < innerHeight ? area.bottom+8 : area.top-nota.offsetHeight-8)+'px';
+  }
+  for (const paragrafo of document.querySelectorAll('.chapter-section p,.intro p,.chapter-head p')) {
+    if (paragrafo.closest('#confronto,.eyebrow')) continue;
+    const usati = new Set();
+    for (const nodo of [...paragrafo.childNodes]) {
+      if (nodo.nodeType !== Node.TEXT_NODE) continue;
+      const parti = nodo.data.split(modello);
+      if (parti.length < 2) continue;
+      nodo.replaceWith(...parti.map((parte,indice) => {
+        const chiave = normalizza(parte);
+        if (indice%2===0 || usati.has(chiave)) return parte;
+        usati.add(chiave);
+        const pulsante = document.createElement('button');
+        pulsante.className = 'termine';
+        pulsante.textContent = parte;
+        pulsante.setAttribute('aria-describedby','definizione');
+        pulsante.onmouseenter = pulsante.onfocus = pulsante.onclick = () => mostraNota(pulsante);
+        pulsante.onmouseleave = pulsante.onblur = () => nota.hidden = true;
+        return pulsante;
+      }));
+    }
+  }
+  document.addEventListener('keydown', evento => { if (evento.key==='Escape') nota.hidden=true; });
+  document.addEventListener('click', evento => { if (!evento.target.closest('.termine')) nota.hidden=true; });
+}
+preparaGlossario();
+
+function preparaGrafici(contenitore) {
+  const confronti = [
+    ['Per reddito','Occupazione con almeno un grado di esposizione',
+      [['Paesi a basso reddito',11],['Paesi ad alto reddito',34]]],
+    ['Per genere','Occupazione nella fascia di esposizione massima nel mondo',
+      [['Donne',4.7],['Uomini',2.4]]],
+    ['Genere e reddito','Occupazione nella fascia di esposizione massima nei Paesi ad alto reddito',
+      [['Donne',9.6],['Uomini',3.5]]]
+  ];
+  contenitore.innerHTML = '<div class="comandi"></div><div id="barre" aria-live="polite"></div>';
+  function disegna(indice) {
+    const [,titolo,dati] = confronti[indice];
+    const formato = numero => numero.toLocaleString('it-IT',{maximumFractionDigits:1});
+    const limite = indice === 0 ? 40 : 10;
+    const scarto = Math.abs(dati[0][1]-dati[1][1]);
+    trova('#barre').innerHTML = `<h3>${titolo}</h3><small>Scala da 0 a ${limite}%</small>` +
+      dati.map(([gruppo,quota]) => `<div class="dato">${gruppo} <b>${formato(quota)}%</b>
+        <div><i style="width:${100*quota/limite}%"></i></div></div>`).join('') +
+      `<strong>Differenza di ${formato(scarto)} punti percentuali</strong>`;
+    contenitore.querySelectorAll('button').forEach((pulsante,numero) => pulsante.setAttribute('aria-pressed',numero===indice));
+  }
+  confronti.forEach(([nome],indice) => {
+    const pulsante = document.createElement('button');
+    pulsante.textContent = nome;
+    pulsante.onclick = () => disegna(indice);
+    trova('#confronto .comandi').append(pulsante);
+  });
+  disegna(0);
+}
+if (trova('#confronto')) preparaGrafici(trova('#confronto'));
+
+function preparaQuiz(prova) {
+  const domande = [
+    ['Che cosa prevede un LLM quando genera testo?', ['La fonte più affidabile','Il token successivo','Il voto del lettore'],1,'Il modello stima probabilità a partire dal contesto disponibile.'],
+    ['Un chatbot cita uno studio. Come controlli il dato?', ['Cerco il documento originale e confronto i risultati','Chiedo al chatbot di ripetersi','Controllo solo se il titolo sembra plausibile'],0,'Una citazione plausibile può essere inventata o riportata fuori contesto.'],
+    ['Cosa indica il 34% stimato dall’ILO per i Paesi ad alto reddito?', ['I licenziamenti previsti','I salari persi','La quota di occupazione esposta almeno in parte all’IA generativa'],2,'L’esposizione misura quali compiti possono cambiare. Il suo effetto sull’occupazione dipende anche dalle scelte delle imprese.'],
+    ['Quale uso è normalmente ad alto rischio secondo l’AI Act?', ['Selezionare automaticamente i candidati da scartare','Cambiare il colore di una foto','Correggere la punteggiatura'],0,'La selezione automatizzata può incidere sull’accesso al lavoro. È inclusa nell’allegato III.'],
+    ['Quale articolo della Costituzione richiama il principio di uguaglianza?', ['Articolo 41','Articolo 3','Articolo 35'],1,'L’articolo 3 riconosce pari dignità sociale e uguaglianza davanti alla legge.'],
+    ['Quando la supervisione umana è effettiva?', ['Quando una persona firma senza leggere','Quando il modello è veloce','Quando chi controlla può capire e correggere la decisione'],2,'Il controllo richiede competenze e la possibilità concreta di intervenire.']
+  ];
+  let punti = 0;
+  function chiedi(indice) {
+    if (indice === domande.length) {
+      prova.innerHTML = `<h3 tabindex="-1">Punteggio finale · ${punti} / ${domande.length}</h3><button>Riprova</button>`;
+      prova.querySelector('button').onclick = () => { punti=0; chiedi(0); prova.querySelector('h3').focus(); };
+      prova.querySelector('h3').focus();
+      return;
+    }
+    const [domanda,risposte,corretta,motivo] = domande[indice];
+    prova.innerHTML = `<small>Domanda ${indice+1} / ${domande.length} · Punti ${punti}</small>
+      <h3 tabindex="-1">${domanda}</h3>${risposte.map(testo => '<button>'+testo+'</button>').join('')}<div role="status"></div>`;
+    if (indice) prova.querySelector('h3').focus();
+    const opzioni = prova.querySelectorAll('button');
+    opzioni.forEach((opzione,scelta) => opzione.onclick = () => {
+      opzioni.forEach(pulsante => pulsante.disabled=true);
+      const esatta = scelta===corretta;
+      if (esatta) punti++;
+      opzioni[corretta].classList.add('esatta');
+      prova.querySelector('small').textContent = 'Domanda '+(indice+1)+' / '+domande.length+' · Punti '+punti;
+      prova.querySelector('div').textContent = (esatta ? 'Esatto! ' : 'Risposta corretta — '+risposte[corretta]+'. ')+motivo;
+      const avanti = document.createElement('button');
+      avanti.textContent = indice+1 === domande.length ? 'Mostra il risultato' : 'Prossima domanda →';
+      avanti.onclick = () => chiedi(indice+1);
+      prova.append(avanti);
+      avanti.focus({preventScroll:true});
+    });
+  }
+  chiedi(0);
+}
+if (trova('#prova')) preparaQuiz(trova('#prova'));

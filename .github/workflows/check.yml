@@ -27,7 +27,10 @@ jobs:
           test -f 404.html
           test -f GUIDA-CODICE.md
           test -f assets/css/site.css
-          test -z "$(git ls-files '*.js' '*.mjs' '*.py')"
+          python3 strumenti/indice.py
+          git diff --exit-code -- assets/js/indice.js
+          node --check assets/js/indice.js
+          node --check assets/js/strumenti.js
 
           for pagina in index.html 404.html pages/*.html; do
             grep -q '<title>' "$pagina"

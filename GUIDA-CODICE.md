@@ -1,6 +1,6 @@
 # Guida al codice
 
-**LLM ed Educazione Civica** è un sito statico. Il browser legge direttamente i file HTML e CSS. Le pagine sono navigabili con i collegamenti, mentre le schede si aprono con un elemento HTML nativo.
+**LLM ed Educazione Civica** è un sito statico. Il browser legge direttamente i file HTML, CSS e JavaScript. Le pagine sono navigabili con i collegamenti, mentre le schede si aprono con un elemento HTML nativo.
 
 ## Dove si trova il codice
 
@@ -13,6 +13,9 @@
 | `assets/css/site.css` | Colori, spaziatura, impaginazione e adattamento agli schermi piccoli |
 | `assets/css/fonts.css` | Caricamento dei font locali |
 | `assets/images/` | Illustrazioni e icona del sito |
+| `assets/css/strumenti.css` | Tema chiaro, finestre, grafici e animazioni |
+| `assets/js/strumenti.js` | Navigazione interattiva, ricerca, presentazione, grafici e quiz |
+| `strumenti/indice.py` | Estrae i testi e il glossario dai capitoli per generare `assets/js/indice.js` |
 | `404.html` | Pagina mostrata se un indirizzo è errato |
 | `.github/workflows/` | Controlli automatici e pubblicazione con GitHub Actions |
 
@@ -68,7 +71,7 @@ Le illustrazioni informative hanno un testo alternativo. Gli elementi `nav`, `ma
 
 1. Crea un branch `feature/` partendo da `main`.
 2. Modifica il capitolo in `pages/` oppure `index.html` se riguarda la homepage.
-3. Controlla che testi e collegamenti siano leggibili anche da smartphone.
+3. Esegui `python3 strumenti/indice.py` e aggiungi al commit anche l’indice aggiornato. Controlla che testi e collegamenti siano leggibili anche da smartphone.
 4. Fai il commit e apri una pull request verso `main`.
 5. Quando la versione è pronta, unisci la pull request dopo aver verificato i controlli.
 

@@ -4,7 +4,7 @@ Atlante in italiano dedicato all’intelligenza artificiale e ai suoi effetti su
 
 ## Come aprire il sito
 
-Estrai lo ZIP e apri `index.html` nel browser. Il sito è composto da pagine HTML, fogli di stile CSS, immagini e font locali. Le sezioni espandibili usano il controllo HTML `details`.
+Estrai lo ZIP e apri `index.html` nel browser. Il sito è composto da pagine HTML, fogli di stile CSS, script JavaScript, immagini e font locali. Le sezioni espandibili usano il controllo HTML `details`.
 
 ## Come modificare i contenuti
 
@@ -25,8 +25,12 @@ A ogni push su `main`, il workflow verifica i collegamenti e pubblica le pagine 
 
 Per la struttura delle pagine e gli esempi di codice, leggi la [guida al codice](GUIDA-CODICE.md).
 
-## Rispetto alla versione completa
+## Strumenti di lettura
 
-JavaScript gestiva simulazioni, ricerca interna, filtri, questionario, preferenze, segnalibri e avanzamento della lettura. La navigazione ora usa normali collegamenti e sezioni HTML espandibili. La ricerca di testo si può fare con **Ctrl+F** o **⌘F** nella pagina aperta.
+**Cerca** trova parole e frasi nei 15 capitoli. **Presentazione** parte dalla pagina corrente. Usa le frecce per cambiare diapositiva ed Esc per uscire. Il pulsante del tema alterna sfondo chiaro e scuro e salva la preferenza nel browser. La barra sotto il menu indica la posizione nella pagina. Tocca i termini sottolineati o raggiungili con Tab per leggere la definizione.
 
-Il file Python serviva per aggiungere indirizzi canonici, metadati di condivisione e sitemap dopo aver ottenuto l’URL pubblico. Il comando Python citato nelle vecchie istruzioni avviava inoltre un server di prova locale. Per leggere o pubblicare questa versione basta aprire i file o caricarli su GitHub Pages.
+- [Grafici ILO sul lavoro](pages/lavoro.html#grafici)
+- [AI Act e Costituzione](pages/societa.html#diritti)
+- [Quiz finale](pages/conclusioni.html#quiz)
+
+Dopo aver modificato i capitoli, esegui `python3 strumenti/indice.py` dalla radice del progetto e includi `assets/js/indice.js` nel commit. Python serve solo per rigenerare l’indice. La lettura e le interazioni funzionano anche senza un server.
