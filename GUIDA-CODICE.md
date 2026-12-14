@@ -1,0 +1,73 @@
+# Guida al codice
+
+**LLM ed Educazione Civica** è un sito statico. Il browser legge direttamente i file HTML e CSS. Le pagine sono navigabili con i collegamenti, mentre le schede si aprono con un elemento HTML nativo.
+
+## Dove si trova il codice
+
+| File o cartella | A cosa serve |
+| --- | --- |
+| `index.html` | Presentazione del progetto, introduzione e indice dei percorsi |
+| `pages/llm.html` | Capitolo sui modelli linguistici, dai token alla risposta |
+| `pages/lavoro.html` e `pages/futuro.html` | Schede sulle professioni e scenari futuri |
+| `pages/fonti.html` | Bibliografia, glossario e collegamenti alle fonti |
+| `assets/css/site.css` | Colori, spaziatura, impaginazione e adattamento agli schermi piccoli |
+| `assets/css/fonts.css` | Caricamento dei font locali |
+| `assets/images/` | Illustrazioni e icona del sito |
+| `404.html` | Pagina mostrata se un indirizzo è errato |
+| `.github/workflows/` | Controlli automatici e pubblicazione con GitHub Actions |
+
+## Come si collegano le pagine
+
+In `index.html`, questo collegamento porta al capitolo dedicato agli LLM.
+
+```html
+<a href="pages/llm.html">Dentro gli LLM</a>
+```
+
+Dall’interno del capitolo, `../` sale di una cartella. Il simbolo `#` indica una sezione all’interno del file di destinazione.
+
+```html
+<a href="../index.html#esplora">Indice</a>
+```
+
+I percorsi relativi funzionano anche quando GitHub Pages pubblica il sito sotto un indirizzo che contiene il nome del repository.
+
+## Come funzionano le schede
+
+In `pages/futuro.html`, ogni anno è racchiuso in un elemento `details`. Il browser mostra il testo di `summary` e apre la scheda quando lo si seleziona. Dalla tastiera si raggiunge il titolo con **Tab** e si apre con **Invio**.
+
+```html
+<details class="deep">
+  <summary>2030</summary>
+  <h3>Progresso rallentato</h3>
+  <p>I sistemi migliorano nel testo ma conservano alti costi di verifica.</p>
+</details>
+```
+
+## Come funziona lo stile
+
+Le classi CSS permettono di riutilizzare uno stile su più pagine. Per esempio, `.footer-credit` rende riconoscibile la riga dei crediti. I nomi sono nel footer dei file HTML e lo stile è in `assets/css/site.css`.
+
+```html
+<span class="footer-credit">Varisco Nicolò e Greco Manuel 5Bi</span>
+```
+
+Le regole `@media` cambiano l’impaginazione in base alla larghezza dello schermo. Su uno schermo stretto, le schede della homepage passano a una colonna.
+
+```css
+@media (max-width: 540px) {
+  .universe-grid { grid-template-columns: 1fr; }
+}
+```
+
+Le illustrazioni informative hanno un testo alternativo. Gli elementi `nav`, `main` e `footer` rendono riconoscibili le parti della pagina, anche con un lettore di schermo.
+
+## Per fare una modifica
+
+1. Crea un branch `feature/` partendo da `develop`.
+2. Modifica il capitolo in `pages/` oppure `index.html` se riguarda la homepage.
+3. Controlla che testi e collegamenti siano leggibili anche da smartphone.
+4. Fai il commit e apri una pull request verso `develop`.
+5. Quando la versione è pronta, integra `develop` in `main`.
+
+GitHub Actions controlla la struttura e i collegamenti locali. Su `main` può pubblicare la versione che supera i controlli quando GitHub Pages è attivo. Consulta il [README](README.md) per i dettagli.

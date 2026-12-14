@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fondamenti dell’intelligenza artificiale | LLM ed Educazione Civica</title>
+<meta name="description" content="Dalle regole scritte a mano ai sistemi che imparano dagli esempi.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fondamenti dell’intelligenza artificiale | LLM ed Educazione Civica">
+<meta property="og:description" content="Dalle regole scritte a mano ai sistemi che imparano dagli esempi.">
+<meta property="og:locale" content="it_IT">
+<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+
+</head>
+<body class="chapter">
+<a class="skip" href="#main">Salta al contenuto</a><header class="top"><div class="shell top-row">
+ <a class="brand" href="../index.html" aria-label="LLM ed Educazione Civica, homepage"><svg aria-hidden="true" width="27" height="27" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 22 12 12 22 2 12Zm0 0v20M2 12h20M6 6l12 12m0-12L6 18"></path></svg><span>LLM<span class="brand-light"> ED CIVICA</span></span></a>
+ <nav class="primary" aria-label="Navigazione principale"><a href="../index.html#esplora">Indice</a><a href="../pages/futuro.html">Scenari</a><a href="../pages/fonti.html">Fonti</a></nav>
+ 
+ </div></header>
+ 
+ <main id="main" tabindex="-1"><section class="chapter-hero"><div class="shell">
+ <nav class="crumb" aria-label="Percorso"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../index.html#esplora">Comprendere</a><span aria-hidden="true">/</span><span aria-current="page">Fondamenti dell’intelligenza artificiale</span></nav>
+ <div class="chapter-head">
+<div>
+<p class="eyebrow">Capitolo 02 / 16</p>
+<h1>Fondamenti dell’intelligenza artificiale</h1>
+<p>Dalle regole scritte a mano ai sistemi che imparano dagli esempi.</p>
+</div>
+<img class="chapter-art" src="../assets/images/neural.svg" alt="Rete di nodi e connessioni" width="640" height="360">
+</div>
+</div></section>
+ <div class="shell chapter-layout">
+<aside class="chapter-aside"><nav aria-label="Indice del capitolo"><p class="eyebrow">In questo capitolo</p>
+<ol>
+<li><a href="#lettura-1">Come impara una macchina?</a></li>
+<li><a href="#lettura-2">Dentro un neurone</a></li>
+<li><a href="#lettura-3">Generalizzare oltre gli esempi</a></li>
+<li><a href="#cronologia">Cronologia dell’IA</a></li>
+<li><a href="#domanda">Domanda aperta</a></li>
+</ol></nav></aside>
+ <article class="reading"><section class="chapter-section" id="lettura-1"><p class="eyebrow">Essenziale</p>
+<h2>Come impara una macchina?</h2>
+<p>Un algoritmo tradizionale esegue passi specificati in anticipo. Nel machine learning specifichiamo invece una classe di modelli, un criterio di successo e dati o esperienze da cui stimare i parametri. Una lista di regole può classificare messaggi con parole sospette. Un classificatore addestrato può imparare associazioni tra più indizi anche in assenza di una parola chiave.</p>
+<p>I primi filoni simbolici privilegiavano ricerca e rappresentazione esplicita di regole. I sistemi esperti codificavano decisioni di un dominio. I metodi statistici hanno spostato parte della costruzione del sistema verso la stima dai dati. Il deep learning combina più strati per apprendere rappresentazioni progressivamente trasformate.</p>
+<p>Nell’apprendimento supervisionato gli esempi hanno etichette o risultati attesi. Nel non supervisionato si cerca struttura, per esempio gruppi o rappresentazioni più compatte. Nell’apprendimento per rinforzo un agente sceglie azioni, riceve ricompense e mira a massimizzare il rendimento atteso nel tempo. La scelta dei dati e della ricompensa orienta quello che il sistema impara.</p>
+<div class="refs">
+<span>Fonti</span><a href="../pages/fonti.html#src-deep">Deep learning · 2015</a><a href="../pages/fonti.html#src-sutton">Reinforcement Learning: An Introduction · 2018</a>
+</div></section><section class="chapter-section" id="lettura-2"><p class="eyebrow">Approfondimento</p>
+<h2>Dentro un neurone</h2>
+<details class="deep"><summary>Apri la spiegazione tecnica</summary><p>Un neurone calcola z = w₁x₁ + w₂x₂ + b. I pesi w modulano i contributi degli input, il bias b sposta la soglia e l’attivazione g(z) introduce non linearità. Senza questa proprietà, impilare strati lineari equivale ancora a una trasformazione affine. A parità di input positivo, cambiare il segno del suo peso inverte il contributo di quell’input alla somma.</p>
+<p>Una funzione di perdita L misura lo scarto fra predizione e obiettivo. La backpropagation usa la regola della catena per calcolare le derivate a partire dall’uscita. Il gradient descent modifica ogni parametro θ con θ ← θ − η∇L(θ), dove η controlla la dimensione del passo. Con minibatch, la stima del gradiente varia in base agli esempi.</p>
+<div class="refs">
+<span>Fonti</span><a href="../pages/fonti.html#src-deep">Deep learning · 2015</a>
+</div></details></section><section class="chapter-section" id="lettura-3"><p class="eyebrow">Limiti</p>
+<h2>Generalizzare oltre gli esempi</h2>
+<p>Valutiamo le prestazioni su dati separati dall’addestramento. L’overfitting si manifesta quando un modello sfrutta dettagli del campione che non si ripetono altrove. Un nuovo ospedale, un altro dialetto o un sensore differente possono produrre un cambio di distribuzione anche quando la valutazione iniziale è buona.</p>
+<p>Una capacità può sembrare emergere improvvisamente se il test dà credito soltanto per una risposta interamente corretta. Metriche continue possono mostrare un miglioramento più graduale. Più calcolo può aiutare, ma memoria, dati appropriati, energia e qualità della valutazione sono vincoli distinti.</p>
+<div class="refs">
+<span>Fonti</span><a href="../pages/fonti.html#src-fc">Are Emergent Abilities of Large Language Models a Mirage? · 2023</a><a href="../pages/fonti.html#src-hope">Training Compute-Optimal Large Language Models · 2022</a>
+</div></section><section class="chapter-section" id="cronologia"><p class="eyebrow">Cronologia</p>
+<h2>Cronologia dell’IA</h2>
+<div class="timeline">
+<details><summary>1950 · Il gioco dell’imitazione</summary><p>Alan Turing rende operativa una domanda sul comportamento intelligente.</p>
+<div class="refs">
+<span>Fonti</span><a href="../pages/fonti.html#src-turing">Computing Machinery and Intelligence · 1950</a>
+</div></details><details><summary>1956 · Dartmouth</summary><p>Un progetto estivo a Dartmouth contribuisce a consolidare il nome «intelligenza artificiale».</p>
+<div class="refs">
+<span>Fonti</span><a href="../pages/fonti.html#src-dartmouth">A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence · 1955</a>
+</div></details><details><summary>1986 · Reti multistrato</summary><p>Il lavoro sulla backpropagation contribuisce a rendere pratico l’addestramento di reti con rappresentazioni interne.</p>
+<div class="refs">
+<span>Fonti</span><a href="../pages/fonti.html#src-deep">Deep learning · 2015</a>
+</div></details><details><summary>2012 · Visione con deep learning</summary><p>Le reti profonde addestrate su grandi raccolte di immagini mostrano progressi nella classificazione.</p>
+<div class="refs">
+<span>Fonti</span><a href="../pages/fonti.html#src-deep">Deep learning · 2015</a>
+</div></details><details><summary>2017 · Il Transformer</summary><p>L’attenzione diventa il meccanismo centrale di un’architettura per sequenze.</p>
+<div class="refs">
+<span>Fonti</span><a href="../pages/fonti.html#src-transformer">Attention Is All You Need · 2017</a>
+</div></details><details><summary>2022 · Istruzioni e feedback</summary><p>L’addestramento con preferenze umane migliora la capacità di seguire istruzioni nelle valutazioni degli autori.</p>
+<div class="refs">
+<span>Fonti</span><a href="../pages/fonti.html#src-instruct">Training language models to follow instructions with human feedback · 2022</a>
+</div></details><details><summary>2025 · Inferenza e verifica</summary><p>Studi sul calcolo all’inferenza mostrano vantaggi in problemi selezionati e una dipendenza dal verificatore.</p>
+<div class="refs">
+<span>Fonti</span><a href="../pages/fonti.html#src-llmcompute">Scaling LLM Test-Time Compute Optimally · 2025</a>
+</div></details>
+</div></section><section class="question chapter-section" id="domanda"><p class="eyebrow">Domanda aperta</p>
+<h2>Quale test convincerebbe che un sistema ha imparato una regola trasferibile?</h2>
+<div class="refs related">
+<span>Concetti correlati</span><a href="llm.html">Dentro gli LLM</a><a href="uomo-macchina.html">Intelligenza umana e artificiale</a>
+</div></section><nav class="next-prev" aria-label="Capitoli adiacenti"><a href="../index.html"><span>← Torna all’inizio</span>Homepage</a><a href="llm.html"><span>Capitolo successivo →</span>Dentro gli LLM</a></nav></article>
+</div></main><footer class="footer"><div class="shell footer-row">
+<a class="brand" href="../index.html"><svg aria-hidden="true" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 22 12 12 22 2 12Zm0 0v20M2 12h20M6 6l12 12m0-12L6 18"></path></svg><span>LLM<span class="brand-light"> ED CIVICA</span></span></a><span class="footer-credit">Varisco Nicolò e Greco Manuel 5Bi</span><nav aria-label="Risorse"><a href="../pages/fonti.html">Fonti e glossario</a></nav>
+</div></footer>
+</body>
+</html>

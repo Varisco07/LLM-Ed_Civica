@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L’infrastruttura invisibile | LLM ed Educazione Civica</title>
+<meta name="description" content="Dietro un token ci sono silicio, reti, acqua, energia e capitale.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="L’infrastruttura invisibile | LLM ed Educazione Civica">
+<meta property="og:description" content="Dietro un token ci sono silicio, reti, acqua, energia e capitale.">
+<meta property="og:locale" content="it_IT">
+<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+
+</head>
+<body class="chapter">
+<a class="skip" href="#main">Salta al contenuto</a><header class="top"><div class="shell top-row">
+ <a class="brand" href="../index.html" aria-label="LLM ed Educazione Civica, homepage"><svg aria-hidden="true" width="27" height="27" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 22 12 12 22 2 12Zm0 0v20M2 12h20M6 6l12 12m0-12L6 18"></path></svg><span>LLM<span class="brand-light"> ED CIVICA</span></span></a>
+ <nav class="primary" aria-label="Navigazione principale"><a href="../index.html#esplora">Indice</a><a href="../pages/futuro.html">Scenari</a><a href="../pages/fonti.html">Fonti</a></nav>
+ 
+ </div></header>
+ 
+ <main id="main" tabindex="-1"><section class="chapter-hero"><div class="shell">
+ <nav class="crumb" aria-label="Percorso"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../index.html#esplora">Tecnologia</a><span aria-hidden="true">/</span><span aria-current="page">L’infrastruttura invisibile</span></nav>
+ <div class="chapter-head">
+<div>
+<p class="eyebrow">Capitolo 06 / 16</p>
+<h1>L’infrastruttura invisibile</h1>
+<p>Dietro un token ci sono silicio, reti, acqua, energia e capitale.</p>
+</div>
+<img class="chapter-art" src="../assets/images/datacenter.svg" alt="File di rack di calcolo" width="640" height="360">
+</div>
+</div></section>
+ <div class="shell chapter-layout">
+<aside class="chapter-aside"><nav aria-label="Indice del capitolo"><p class="eyebrow">In questo capitolo</p>
+<ol>
+<li><a href="#lettura-1">Dal wafer al data center</a></li>
+<li><a href="#lettura-2">Addestramento e inferenza</a></li>
+<li><a href="#lettura-3">Chi può offrire calcolo?</a></li>
+<li><a href="#filiera">Due percorsi del calcolo</a></li>
+<li><a href="#domanda">Domanda aperta</a></li>
+</ol></nav></aside>
+ <article class="reading"><section class="chapter-section" id="lettura-1"><p class="eyebrow">Essenziale</p>
+<h2>Dal wafer al data center</h2>
+<p>GPU e TPU sono acceleratori capaci di eseguire in parallelo molte operazioni matriciali. I semiconduttori sono fabbricati e integrati in chip e moduli. La memoria ad alta banda alimenta gli acceleratori con pesi e attivazioni. Quando i dati si spostano troppo lentamente, aumentare le operazioni al secondo del chip può lasciare invariata la latenza.</p>
+<p>I data center combinano server, rete, alimentazione e raffreddamento. Il cloud rende queste risorse affittabili. Il carico elettrico e l’uso di acqua dipendono da sito, clima, rete e tecnologia di raffreddamento. Un confronto deve dichiarare se misura il singolo servizio o l’intera struttura.</p>
+<div class="refs">
+<span>Fonti</span><a href="../pages/fonti.html#src-iea">Energy and AI · 2025</a><a href="../pages/fonti.html#src-index">AI Index Report 2026 · 2026</a>
+</div></section><section class="chapter-section" id="lettura-2"><p class="eyebrow">Approfondimento</p>
+<h2>Addestramento e inferenza</h2>
+<details class="deep"><summary>Apri la spiegazione tecnica</summary><p>Nell’addestramento distribuito si possono ripartire gli esempi, gli strati, le matrici o gli esperti tra dispositivi. Le macchine sincronizzano risultati intermedi o gradienti. Il bilancio include dataset, preparazione dei dati, prove sperimentali, capacità occupata, personale e guasti. Una stima del puro calcolo lascia fuori parte di questi costi.</p>
+<p>In inferenza il prefill elabora il contesto iniziale e il decoding genera token uno alla volta. Riutilizzare le chiavi e i valori già calcolati riduce lavoro ma richiede memoria. Batching, lunghezza del contesto, precisione e requisito di latenza influenzano il costo di servizio.</p>
+<div class="refs">
+<span>Fonti</span><a href="../pages/fonti.html#src-transformer">Attention Is All You Need · 2017</a><a href="../pages/fonti.html#src-hope">Training Compute-Optimal Large Language Models · 2022</a><a href="../pages/fonti.html#src-quant">LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale · 2022</a><a href="../pages/fonti.html#src-index">AI Index Report 2026 · 2026</a>
+</div></details></section><section class="chapter-section" id="lettura-3"><p class="eyebrow">Evidenza scientifica</p>
+<h2>Chi può offrire calcolo?</h2>
+<p>Il rapporto Stanford AI Index 2026 documenta un ruolo rilevante dell’industria nello sviluppo dei modelli di frontiera. L’IEA studia la domanda elettrica dei data center e la relazione con reti e generazione. Queste fonti descrivono perimetri distinti. Quote di training, chip e capacità cloud richiedono dati separati.</p>
+<p>Nei servizi proprietari l’accesso può avvenire via interfaccia o API. Open-weight indica che i pesi sono distribuiti con una licenza da leggere. Dati, codice di addestramento e disponibilità di calcolo determinano in parte quanto lavoro sia replicabile.</p>
+<div class="refs">
+<span>Fonti</span><a href="../pages/fonti.html#src-index">AI Index Report 2026 · 2026</a><a href="../pages/fonti.html#src-iea">Energy and AI · 2025</a>
+</div></section><section class="chapter-section" id="filiera"><p class="eyebrow">Diagramma</p>
+<h2>Due percorsi del calcolo</h2>
+<h3>Addestramento</h3>
+<ol class="flow" aria-label="Sequenza dei passaggi">
+<li>Dataset</li>
+<li>Acceleratori e memoria</li>
+<li>Sincronizzazione in rete</li>
+<li>Checkpoint</li>
+</ol>
+<h3>Inferenza</h3>
+<ol class="flow" aria-label="Sequenza dei passaggi">
+<li>Richiesta</li>
+<li>Serving e prefill</li>
+<li>Cache e decoding</li>
+<li>Risposta</li>
+</ol></section><section class="question chapter-section" id="domanda"><p class="eyebrow">Domanda aperta</p>
+<h2>Che informazioni chiederesti per confrontare due servizi con lo stesso prezzo per richiesta?</h2>
+<div class="refs related">
+<span>Concetti correlati</span><a href="llm.html">Dentro gli LLM</a><a href="societa.html">Potere e società</a>
+</div></section><nav class="next-prev" aria-label="Capitoli adiacenti"><a href="agi-asi.html"><span>← Capitolo precedente</span>Oltre gli LLM: AGI e ASI</a><a href="lavoro.html"><span>Capitolo successivo →</span>Il futuro del lavoro</a></nav></article>
+</div></main><footer class="footer"><div class="shell footer-row">
+<a class="brand" href="../index.html"><svg aria-hidden="true" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 22 12 12 22 2 12Zm0 0v20M2 12h20M6 6l12 12m0-12L6 18"></path></svg><span>LLM<span class="brand-light"> ED CIVICA</span></span></a><span class="footer-credit">Varisco Nicolò e Greco Manuel 5Bi</span><nav aria-label="Risorse"><a href="../pages/fonti.html">Fonti e glossario</a></nav>
+</div></footer>
+</body>
+</html>
