@@ -29,8 +29,22 @@ for (const pulsante of document.querySelectorAll('.chiudi')) {
   pulsante.onclick = () => pulsante.closest('dialog').close();
 }
 
+// Riparte sempre dai percorsi originali, anche dopo più cambi di tema.
+function immagineDelTema(indirizzo) {
+  return radice.classList.contains('chiaro')
+    ? indirizzo.replaceAll('assets/images/', 'assets/images/chiaro/')
+    : indirizzo;
+}
+
 function impostaTema(chiaro) {
   radice.classList.toggle('chiaro', chiaro);
+  for (const elemento of document.querySelectorAll('main img, link[rel="icon"]')) {
+    for (const attributo of ['srcset', 'src', 'href']) {
+      if (!elemento.hasAttribute(attributo)) continue;
+      elemento.dataset[attributo] ??= elemento.getAttribute(attributo);
+      elemento.setAttribute(attributo, immagineDelTema(elemento.dataset[attributo]));
+    }
+  }
   trova('#tema').textContent = chiaro ? '☾ Scuro' : '☀ Chiaro';
   try { localStorage.setItem('tema', chiaro ? 'chiaro' : 'scuro'); } catch {}
 }
@@ -98,7 +112,7 @@ function mostraScheda(indice) {
   const {titolo,sintesi,immagine,sezioni} = schede[posizione];
   const domanda = sezioni?.find(([ancora]) => ancora === 'domanda')?.[1].match(/Domanda aperta\s*(.*?\?)/)?.[1];
   trova('#diapositiva').innerHTML = `<div><p class="eyebrow">${posizione+1} / ${schede.length}</p>
-    <h2></h2><p></p><strong></strong></div><img alt="" src="${percorso+immagine}">`;
+    <h2></h2><p></p><strong></strong></div><img alt="" src="${percorso+immagineDelTema(immagine)}">`;
   trova('#diapositiva h2').textContent = titolo;
   trova('#diapositiva h2 + p').textContent = sintesi;
   trova('#diapositiva strong').textContent = domanda || '';

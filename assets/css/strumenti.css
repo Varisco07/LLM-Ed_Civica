@@ -94,3 +94,13 @@ dialog::backdrop { background:#030813ca; backdrop-filter:blur(6px) }
 }
 @keyframes apparizione { from { opacity:.65; transform:translateY(9px) } }
 @keyframes crescita { from { transform:scaleX(0) } }
+
+/* Le illustrazioni chiare hanno una base bianca anche nelle diapositive. */
+.chiaro .hero { background:white }
+.chiaro .hero-art { mix-blend-mode:multiply }
+.chiaro .hero-art img { opacity:1 }
+.chiaro .chapter-art,.chiaro #diapositiva img { border:1px solid var(--colore-bordi); background:white }
+.chiaro .universe-image { background:white }
+@media (max-width:540px) {
+  .chiaro .hero::after { background:linear-gradient(0deg,#f7f9fd 25%,#fffffff2 58%,#ffffffb0 73%,transparent 94%) }
+}
