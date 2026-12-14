@@ -19,11 +19,9 @@ Per sviluppare, crea un ramo `feature/` da `main` e apri una pull request verso 
 
 ## Pubblicazione su GitHub Pages
 
-Il repository è destinato a rimanere privato. I controlli Actions funzionano con il repository privato. La pubblicazione è disattivata finché `PUBLISH_PAGES` non vale `true` nelle variabili del repository.
+Il repository resta privato. Il sito su GitHub Pages può essere pubblico e mostra i nomi degli autori e la classe. Per attivarlo serve un piano che supporti Pages per repository privati. In **Settings → Pages → Build and deployment → Source** seleziona **GitHub Actions**.
 
-Se il tuo piano consente un **sito Pages ad accesso privato**, in **Settings → Pages** seleziona **GitHub Actions** come sorgente e verifica l’accesso privato del sito. Poi crea la variabile `PUBLISH_PAGES` in **Settings → Secrets and variables → Actions → Variables**, impostala su `true` e avvia il workflow **Verifica e pubblica su GitHub Pages** dal branch `main`. L’indirizzo risultante compare in **Settings → Pages**.
-
-Per una consegna privata senza Pages, puoi condividere lo ZIP tramite i canali della scuola o usare il repository privato con gli accessi già autorizzati.
+A ogni push su `main`, il workflow verifica i collegamenti e pubblica le pagine HTML, le risorse e i crediti dalla cartella temporanea `_site`. Per avviarlo manualmente, seleziona **Actions → Verifica e pubblica su GitHub Pages → Run workflow** sul ramo `main`. Il collegamento al sito compare al termine della pubblicazione.
 
 Per la struttura delle pagine e gli esempi di codice, leggi la [guida al codice](GUIDA-CODICE.md).
 

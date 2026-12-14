@@ -15,7 +15,7 @@ jobs:
 
   deploy:
     needs: check
-    if: ${{ vars.PUBLISH_PAGES == 'true' }}
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -27,9 +27,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Copia solo i file destinati ai visitatori del sito.
+      - name: Prepara il sito
+        run: |
+          mkdir _site
+          cp -R index.html 404.html pages assets CREDITS.md _site/
+
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
       - name: Pubblica su GitHub Pages
         id: deployment
