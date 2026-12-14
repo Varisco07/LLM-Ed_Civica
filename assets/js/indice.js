@@ -4,13 +4,13 @@ const atlante = {
     {
       "numero": 2,
       "titolo": "Fondamenti dell’intelligenza artificiale",
-      "sintesi": "Dalle regole scritte a mano ai sistemi che imparano dagli esempi.",
+      "sintesi": "Come fa un filtro antispam a riconoscere un messaggio sospetto che non ha mai visto?",
       "pagina": "pages/fondamenti.html",
       "immagine": "assets/images/neural.svg",
       "sezioni": [
         [
           "lettura-1",
-          "Essenziale Come impara una macchina? Un algoritmo tradizionale esegue passi specificati in anticipo. Nel machine learning specifichiamo invece una classe di modelli, un criterio di successo e dati o esperienze da cui stimare i parametri. Una lista di regole può classificare messaggi con parole sospette. Un classificatore addestrato può imparare associazioni tra più indizi anche in assenza di una parola chiave. I primi filoni simbolici privilegiavano ricerca e rappresentazione esplicita di regole. I sistemi esperti codificavano decisioni di un dominio. I metodi statistici hanno spostato parte della costruzione del sistema verso la stima dai dati. Il deep learning combina più strati per apprendere rappresentazioni progressivamente trasformate. Nell’apprendimento supervisionato gli esempi hanno etichette o risultati attesi. Nel non supervisionato si cerca struttura, per esempio gruppi o rappresentazioni più compatte. Nell’apprendimento per rinforzo un agente sceglie azioni, riceve ricompense e mira a massimizzare il rendimento atteso nel tempo. La scelta dei dati e della ricompensa orienta quello che il sistema impara. Fonti Deep learning · 2015 Reinforcement Learning: An Introduction · 2018"
+          "Essenziale Come impara una macchina? Un filtro può bloccare tutte le mail che contengono la parola “gratis”. Così, però, rischia di scartare anche l’invito a un corso gratuito. Con il machine learning possiamo partire da esempi di messaggi già classificati. Scegliamo un modello e un criterio per misurare gli errori. Durante l’addestramento, un algoritmo regola i parametri del modello, che può così imparare a combinare indizi come il mittente, le parole e i link. I primi filoni simbolici privilegiavano ricerca e rappresentazione esplicita di regole. I sistemi esperti codificavano decisioni di un dominio. I metodi statistici hanno spostato parte della costruzione del sistema verso la stima dai dati. Il deep learning combina più strati per apprendere rappresentazioni progressivamente trasformate. Nell’apprendimento supervisionato gli esempi hanno etichette o risultati attesi. Nel non supervisionato si cerca struttura, per esempio gruppi o rappresentazioni più compatte. Nell’apprendimento per rinforzo un agente sceglie azioni, riceve ricompense e mira a massimizzare il rendimento atteso nel tempo. La scelta dei dati e della ricompensa orienta quello che il sistema impara. Fonti Deep learning · 2015 Reinforcement Learning: An Introduction · 2018"
         ],
         [
           "lettura-2",
@@ -26,20 +26,20 @@ const atlante = {
         ],
         [
           "domanda",
-          "Domanda aperta Quale test convincerebbe che un sistema ha imparato una regola trasferibile? Concetti correlati Dentro gli LLM Intelligenza umana e artificiale"
+          "Domanda aperta Come metteresti alla prova il filtro con messaggi diversi da quelli usati per addestrarlo? Concetti correlati Dentro gli LLM Intelligenza umana e artificiale"
         ]
       ]
     },
     {
       "numero": 3,
       "titolo": "Dentro gli LLM",
-      "sintesi": "Dalla prima parola al prossimo token. Anatomia di un modello linguistico.",
+      "sintesi": "Cosa succede tra il momento in cui premiamo Invio e la prima parola che compare sullo schermo?",
       "pagina": "pages/llm.html",
       "immagine": "assets/images/transformer.svg",
       "sezioni": [
         [
           "lettura-1",
-          "Essenziale Da una frase a una distribuzione Il tokenizer traduce il testo in identificativi di token, spesso parole, frammenti o byte. Una tabella di embedding associa ciascun identificativo a un vettore numerico appreso. Informazioni sulla posizione permettono di distinguere sequenze che contengono gli stessi token in ordini diversi. Nei Transformer autoregressivi l’input attraversa blocchi di attenzione causale e reti feed-forward, con connessioni residue e normalizzazione. La maschera causale impedisce a una posizione di leggere token futuri durante l’addestramento. I logit dell’ultima posizione diventano una distribuzione. Si seleziona un token, lo si aggiunge al contesto e si ripete fino al criterio di arresto. La finestra di contesto è il numero di token che possono essere considerati in una richiesta. Fonti Attention Is All You Need · 2017"
+          "Essenziale Da una frase a una distribuzione “Il cane segue il gatto” e “Il gatto segue il cane” contengono le stesse parole, ma chi segue chi? Per elaborare una frase, il tokenizer la divide in unità chiamate token, che possono essere parole intere, parti di parola o anche singoli byte. A ogni token corrisponde un numero identificativo. Il modello usa quel numero per recuperare un vettore di valori appresi, detto embedding. Tiene conto anche della posizione dei token, che in questo esempio cambia il senso della frase. Nei Transformer autoregressivi l’input attraversa blocchi di attenzione causale e reti feed-forward, con connessioni residue e normalizzazione. La maschera causale impedisce a una posizione di leggere token futuri durante l’addestramento. I logit dell’ultima posizione diventano una distribuzione. Si seleziona un token, lo si aggiunge al contesto e si ripete fino al criterio di arresto. La finestra di contesto è il numero di token che possono essere considerati in una richiesta. Fonti Attention Is All You Need · 2017"
         ],
         [
           "lettura-2",
@@ -59,20 +59,20 @@ const atlante = {
         ],
         [
           "domanda",
-          "Domanda aperta Come valuteresti una risposta plausibile quando il modello cita una fonte che non conosci? Concetti correlati Fondamenti dell’intelligenza artificiale L’infrastruttura invisibile AI Safety"
+          "Domanda aperta Il chatbot cita un articolo che non conosci. Come controlli che esista e che dica davvero quello che sostiene il chatbot? Concetti correlati Fondamenti dell’intelligenza artificiale L’infrastruttura invisibile AI Safety"
         ]
       ]
     },
     {
       "numero": 4,
       "titolo": "Intelligenza umana e artificiale",
-      "sintesi": "Un confronto fra meccanismi, contesti e forme di evidenza.",
+      "sintesi": "Se una persona e un chatbot danno la stessa risposta, come possiamo capire il ragionamento che c’è dietro?",
       "pagina": "pages/uomo-macchina.html",
       "immagine": "assets/images/mind.svg",
       "sezioni": [
         [
           "lettura-1",
-          "Essenziale Che cosa stiamo confrontando? L’intelligenza comprende capacità distinte, misurate con metodi differenti. Un sistema può eseguire rapidamente un compito formale pur gestendo male un cambiamento nelle istruzioni. Una persona può apprendere una nuova attività grazie a pochi esempi e all’esperienza accumulata. Il confronto dipende dal compito, dalle risorse e dall’ambiente. La distinzione operativa è fra comportamento osservabile, comprensione attribuita e coscienza. Una prova osservabile può verificare il trasferimento di una regola. Stabilire se un sistema possieda esperienza soggettiva richiede criteri ulteriori e rimane controverso. Fonti Computing Machinery and Intelligence · 1950 Consciousness in Artificial Intelligence · 2023 Levels of AGI: Operationalizing Progress on the Path to AGI · 2023"
+          "Essenziale Che cosa stiamo confrontando? Immagina di cambiare una sola condizione in un problema di matematica. Chi aveva imparato a memoria i passaggi potrebbe continuare a usare la formula di prima. Anche un modello può risolvere velocemente il problema originale e sbagliare la variante. Per confrontare i risultati dobbiamo specificare quali esempi, strumenti e tempi ha avuto a disposizione ciascuno. La distinzione operativa è fra comportamento osservabile, comprensione attribuita e coscienza. Una prova osservabile può verificare il trasferimento di una regola. Stabilire se un sistema possieda esperienza soggettiva richiede criteri ulteriori e rimane controverso. Fonti Computing Machinery and Intelligence · 1950 Consciousness in Artificial Intelligence · 2023 Levels of AGI: Operationalizing Progress on the Path to AGI · 2023"
         ],
         [
           "lettura-2",
@@ -84,20 +84,20 @@ const atlante = {
         ],
         [
           "domanda",
-          "Domanda aperta Quale capacità consideri indispensabile per parlare di comprensione? Concetti correlati Una macchina può essere cosciente? Prepararsi al futuro"
+          "Domanda aperta Come verificheresti se un compagno sa spiegare la soluzione di un esercizio? Faresti la stessa domanda a un chatbot? Concetti correlati Una macchina può essere cosciente? Prepararsi al futuro"
         ]
       ]
     },
     {
       "numero": 5,
       "titolo": "Oltre gli LLM: AGI e ASI",
-      "sintesi": "Capacità generali, autonomia e le condizioni del progresso.",
+      "sintesi": "Un programma può battere un campione di scacchi e trovarsi in difficoltà con un compito quotidiano. Quanto è generale la sua intelligenza?",
       "pagina": "pages/agi-asi.html",
       "immagine": "assets/images/robot.svg",
       "sezioni": [
         [
           "lettura-1",
-          "Essenziale Ampiezza, prestazioni e autonomia ANI indica sistemi specializzati. AGI è un termine controverso per sistemi capaci di affrontare un insieme ampio di compiti a un livello elevato. ASI indica, in scenari ipotetici, prestazioni superiori a quelle umane in un ampio ventaglio di attività. La capacità di completare un compito e il permesso di decidere quando e come eseguirlo sono dimensioni separate. Un agente sceglie azioni successive in base a obiettivi e feedback. Un sistema multiagente coordina componenti con ruoli differenti. Una macchina embodied interagisce con un ambiente fisico attraverso sensori e attuatori. I world models cercano di prevedere l’evoluzione di uno stato sotto azioni alternative. Fonti Levels of AGI: Operationalizing Progress on the Path to AGI · 2023 World Models · 2018 International AI Safety Report 2026 · 2026"
+          "Essenziale Ampiezza, prestazioni e autonomia Un programma che gioca a scacchi è un esempio di IA specializzata (ANI). Per parlare di intelligenza artificiale generale (AGI) dovremmo stabilire quanti compiti diversi un sistema dovrebbe saper svolgere e a quale livello. Su questa soglia non c’è accordo. Con ASI si indica l’ipotesi di una superintelligenza capace di superare le persone in molti ambiti. In tutti e tre i casi resta una scelta umana decidere quali azioni autorizzare. Un agente sceglie azioni successive in base a obiettivi e feedback. Un sistema multiagente coordina componenti con ruoli differenti. Una macchina embodied interagisce con un ambiente fisico attraverso sensori e attuatori. I world models cercano di prevedere l’evoluzione di uno stato sotto azioni alternative. Fonti Levels of AGI: Operationalizing Progress on the Path to AGI · 2023 World Models · 2018 International AI Safety Report 2026 · 2026"
         ],
         [
           "lettura-2",
@@ -109,20 +109,20 @@ const atlante = {
         ],
         [
           "domanda",
-          "Domanda aperta Quale collo di bottiglia resterebbe più difficile da automatizzare in un laboratorio reale? Concetti correlati AI Safety Scenari futuri"
+          "Domanda aperta Se un’IA sapesse progettare un esperimento, le affideresti anche la decisione di avviarlo? Concetti correlati AI Safety Scenari futuri"
         ]
       ]
     },
     {
       "numero": 6,
       "titolo": "L’infrastruttura invisibile",
-      "sintesi": "Dietro un token ci sono silicio, reti, acqua, energia e capitale.",
+      "sintesi": "Per rispondere a una domanda servono chip, reti ed energia. Anche il raffreddamento dei server ha un costo.",
       "pagina": "pages/infrastrutture.html",
       "immagine": "assets/images/datacenter.svg",
       "sezioni": [
         [
           "lettura-1",
-          "Essenziale Dal wafer al data center GPU e TPU sono acceleratori capaci di eseguire in parallelo molte operazioni matriciali. I semiconduttori sono fabbricati e integrati in chip e moduli. La memoria ad alta banda alimenta gli acceleratori con pesi e attivazioni. Quando i dati si spostano troppo lentamente, aumentare le operazioni al secondo del chip può lasciare invariata la latenza. I data center combinano server, rete, alimentazione e raffreddamento. Il cloud rende queste risorse affittabili. Il carico elettrico e l’uso di acqua dipendono da sito, clima, rete e tecnologia di raffreddamento. Un confronto deve dichiarare se misura il singolo servizio o l’intera struttura. Fonti Energy and AI · 2025 AI Index Report 2026 · 2026"
+          "Essenziale Dal wafer al data center Per generare una risposta, il modello esegue molti calcoli su matrici di numeri. GPU e TPU sono chip progettati per svolgere molte di queste operazioni in parallelo. La memoria deve fornire abbastanza rapidamente i pesi del modello e i risultati intermedi, chiamati attivazioni. Se il chip passa gran parte del tempo ad aspettare i dati, aumentare la sua potenza di calcolo può fare poca differenza per chi attende la risposta. I data center combinano server, rete, alimentazione e raffreddamento. Il cloud rende queste risorse affittabili. Il carico elettrico e l’uso di acqua dipendono da sito, clima, rete e tecnologia di raffreddamento. Un confronto deve dichiarare se misura il singolo servizio o l’intera struttura. Fonti Energy and AI · 2025 AI Index Report 2026 · 2026"
         ],
         [
           "lettura-2",
@@ -138,20 +138,20 @@ const atlante = {
         ],
         [
           "domanda",
-          "Domanda aperta Che informazioni chiederesti per confrontare due servizi con lo stesso prezzo per richiesta? Concetti correlati Dentro gli LLM Potere e società"
+          "Domanda aperta Due servizi costano uguale. Quali dati chiederesti per confrontare il loro impatto ambientale? Concetti correlati Dentro gli LLM Potere e società"
         ]
       ]
     },
     {
       "numero": 7,
       "titolo": "Il futuro del lavoro",
-      "sintesi": "I compiti cambiano prima dei titoli professionali.",
+      "sintesi": "Se un programma scrive una prima bozza di codice, cosa resta da fare a chi sviluppa il software?",
       "pagina": "pages/lavoro.html",
       "immagine": "assets/images/work.svg",
       "sezioni": [
         [
           "lettura-1",
-          "Evidenza scientifica Esposizione, adozione, occupazione L’ILO stima l’esposizione analizzando i compiti delle occupazioni. Una mansione esposta può essere assistita, automatizzata o riprogettata. Le aziende devono ancora integrare gli strumenti, sostenere i costi, verificare gli output e decidere come usare il tempo liberato. Una riduzione del lavoro necessario per unità può accompagnarsi a crescita della domanda, riduzione di orario, ricollocamento o tagli. Una professione può trasformarsi senza scomparire. Nuovi compiti possono compensare parte della domanda persa e avere requisiti di accesso diversi. Fonti Generative AI and Jobs: A Refined Global Index of Occupational Exposure · 2025 Automation and New Tasks: How Technology Displaces and Reinstates Labor · 2019"
+          "Evidenza scientifica Esposizione, adozione, occupazione Scrivere una funzione, capire cosa vuole un cliente e verificare che un aggiornamento non introduca errori fanno parte dello stesso lavoro. L’IA può aiutare in misura diversa in ciascuna attività. Per questo l’Organizzazione internazionale del lavoro (ILO) stima l’esposizione all’IA partendo dai singoli compiti. Spetta poi alle aziende decidere quali strumenti adottare, chi controllerà i risultati e come usare il tempo risparmiato. Una riduzione del lavoro necessario per unità può accompagnarsi a crescita della domanda, riduzione di orario, ricollocamento o tagli. Una professione può trasformarsi senza scomparire. Nuovi compiti possono compensare parte della domanda persa e avere requisiti di accesso diversi. Fonti Generative AI and Jobs: A Refined Global Index of Occupational Exposure · 2025 Automation and New Tasks: How Technology Displaces and Reinstates Labor · 2019"
         ],
         [
           "lettura-2",
@@ -167,20 +167,20 @@ const atlante = {
         ],
         [
           "domanda",
-          "Domanda aperta Come si forma una persona esperta quando le attività di ingresso cambiano? Concetti correlati Un’economia senza lavoro? Prepararsi al futuro"
+          "Domanda aperta Se l’IA svolge i compiti più semplici, come farà chi è alle prime armi a fare esperienza? Concetti correlati Un’economia senza lavoro? Prepararsi al futuro"
         ]
       ]
     },
     {
       "numero": 8,
       "titolo": "Un’economia senza lavoro?",
-      "sintesi": "Se la produzione cresce e la massa salariale cala, chi sostiene la domanda?",
+      "sintesi": "Se le imprese producono di più ma le famiglie guadagnano di meno, chi comprerà quei prodotti?",
       "pagina": "pages/economia.html",
       "immagine": "assets/images/city.svg",
       "sezioni": [
         [
           "lettura-1",
-          "Essenziale Produzione, reddito e domanda Il reddito delle famiglie può arrivare da salari, rendite, utili distribuiti, risparmi o trasferimenti. Un aumento della produttività può abbassare prezzi o aumentare margini. Se i guadagni vanno a chi spende una quota minore del reddito, la domanda può crescere meno dell’offerta, a parità di investimenti, spesa pubblica e commercio. La concentrazione del capitale determina chi beneficia di utili e rivalutazioni. Se contribuzione e pensioni dipendono dal monte salari, una sua riduzione può richiedere basi fiscali diverse. Imposte su reddito, consumo e capitale hanno effetti distributivi e incentivi distinti. Fonti Automation and New Tasks: How Technology Displaces and Reinstates Labor · 2019"
+          "Essenziale Produzione, reddito e domanda Immaginiamo una fabbrica che con le stesse ore di lavoro riesca a produrre il doppio. Potrebbe abbassare i prezzi, aumentare i salari o tenere per sé una quota maggiore dei ricavi. Le conseguenze cambiano a seconda di chi riceve quei soldi e di quanto ne spende. Se i guadagni vanno soprattutto a chi risparmia di più, la domanda può crescere meno dell’offerta, a parità di investimenti, spesa pubblica e scambi con l’estero. La concentrazione del capitale determina chi beneficia di utili e rivalutazioni. Se contribuzione e pensioni dipendono dal monte salari, una sua riduzione può richiedere basi fiscali diverse. Imposte su reddito, consumo e capitale hanno effetti distributivi e incentivi distinti. Fonti Automation and New Tasks: How Technology Displaces and Reinstates Labor · 2019"
         ],
         [
           "lettura-2",
@@ -188,20 +188,20 @@ const atlante = {
         ],
         [
           "domanda",
-          "Domanda aperta Quale combinazione di redditi e proprietà manterrebbe accessibili i beni essenziali? Concetti correlati Il futuro del lavoro Il significato dell’essere umano"
+          "Domanda aperta Se il lavoro retribuito diminuisse, come si potrebbero coprire spese come l’affitto e la spesa alimentare? Concetti correlati Il futuro del lavoro Il significato dell’essere umano"
         ]
       ]
     },
     {
       "numero": 9,
       "titolo": "Potere e società",
-      "sintesi": "La capacità tecnica cambia chi decide, chi può contestare e chi resta escluso.",
+      "sintesi": "Se un algoritmo scarta il nostro curriculum, a chi possiamo chiedere spiegazioni?",
       "pagina": "pages/societa.html",
       "immagine": "assets/images/city.svg",
       "sezioni": [
         [
           "lettura-1",
-          "Interpretazione Interdipendenza e concentrazione La sovranità tecnologica comprende competenze, standard, capacità di audit e alternative di fornitura. Se chip, cloud o distribuzione sono concentrati, il costo di cambiare fornitore può crescere. La competizione internazionale può accelerare gli investimenti e creare incentivi a condividere con ritardo prove di sicurezza. L’accesso dipende da infrastruttura digitale, prezzi, lingua e disponibilità di dati pertinenti. Standard interoperabili possono migliorare la sostituibilità. In applicazioni sensibili, accessibilità e qualità devono essere misurate per gruppi e contesti rappresentativi. Fonti AI Index Report 2026 · 2026 Recommendation on the Ethics of Artificial Intelligence · 2021 AI Risk Management Framework · 2023"
+          "Interpretazione Interdipendenza e concentrazione Se una scuola volesse cambiare piattaforma, riuscirebbe a trasferire i materiali delle classi? Chi saprebbe controllare come il nuovo servizio usa i dati? Sono due aspetti della sovranità tecnologica. Per poter scegliere davvero servono competenze, standard compatibili e fornitori alternativi. Quando poche imprese controllano i chip o i servizi cloud, cambiare fornitore può diventare molto costoso. L’accesso dipende da infrastruttura digitale, prezzi, lingua e disponibilità di dati pertinenti. Standard interoperabili possono migliorare la sostituibilità. In applicazioni sensibili, accessibilità e qualità devono essere misurate per gruppi e contesti rappresentativi. Fonti AI Index Report 2026 · 2026 Recommendation on the Ethics of Artificial Intelligence · 2021 AI Risk Management Framework · 2023"
         ],
         [
           "lettura-2",
@@ -213,20 +213,20 @@ const atlante = {
         ],
         [
           "domanda",
-          "Domanda aperta Quali decisioni dovrebbero sempre avere una procedura di ricorso comprensibile? Concetti correlati AI Safety L’infrastruttura invisibile"
+          "Domanda aperta Se un programma ti escludesse da un colloquio, quali informazioni ti servirebbero per contestare la decisione? Concetti correlati AI Safety L’infrastruttura invisibile"
         ]
       ]
     },
     {
       "numero": 10,
       "titolo": "AI Safety",
-      "sintesi": "Misurare, limitare e correggere sistemi che sbagliano in modi nuovi.",
+      "sintesi": "Un sistema funziona durante le prove. Come facciamo a capire se possiamo fidarci anche quando qualcosa va storto?",
       "pagina": "pages/ai-safety.html",
       "immagine": "assets/images/shield.svg",
       "sezioni": [
         [
           "lettura-1",
-          "Evidenza scientifica Affidabilità e supervisione La robustezza misura la tenuta sotto variazioni pertinenti. L’interpretabilità cerca elementi comprensibili o interventi che chiariscano il comportamento. La controllabilità richiede limiti verificabili, supervisione, interruzione e possibilità di riprendere il servizio con conseguenze prevedibili. In addestramento un agente può ottimizzare una ricompensa proxy ottenendo un risultato indesiderato, fenomeno chiamato reward hacking. Nella goal misgeneralization la capacità operativa si conserva fuori distribuzione, mentre il comportamento segue uno scopo diverso da quello previsto. Ci sono esempi sperimentali in ambienti controllati. Fonti AI Risk Management Framework · 2023 Goal Misgeneralization in Deep Reinforcement Learning · 2022"
+          "Evidenza scientifica Affidabilità e supervisione Un assistente legge una mail e propone una risposta. Se basta un refuso per fargli fraintendere il messaggio, abbiamo un problema di robustezza. Se vogliamo capire quali parole hanno pesato sulla risposta, ci occupiamo di interpretabilità. La controllabilità entra in gioco quando decidiamo se l’assistente possa inviare la mail da solo e come bloccare un invio sbagliato. In addestramento un agente può ottimizzare una ricompensa proxy ottenendo un risultato indesiderato, fenomeno chiamato reward hacking. Nella goal misgeneralization la capacità operativa si conserva fuori distribuzione, mentre il comportamento segue uno scopo diverso da quello previsto. Ci sono esempi sperimentali in ambienti controllati. Fonti AI Risk Management Framework · 2023 Goal Misgeneralization in Deep Reinforcement Learning · 2022"
         ],
         [
           "lettura-2",
@@ -234,20 +234,20 @@ const atlante = {
         ],
         [
           "domanda",
-          "Domanda aperta Quale prova useresti per stabilire che un supervisore può intervenire in tempo? Concetti correlati Oltre gli LLM: AGI e ASI Potere e società"
+          "Domanda aperta Come verificheresti che chi controlla il sistema abbia il tempo di fermarlo prima che faccia danni? Concetti correlati Oltre gli LLM: AGI e ASI Potere e società"
         ]
       ]
     },
     {
       "numero": 11,
       "titolo": "Una macchina può essere cosciente?",
-      "sintesi": "Il comportamento è osservabile. L’esperienza soggettiva pone un problema diverso.",
+      "sintesi": "Un chatbot scrive “ho paura”. Che cosa possiamo dedurre da quelle due parole?",
       "pagina": "pages/coscienza.html",
       "immagine": "assets/images/mind.svg",
       "sezioni": [
         [
           "lettura-1",
-          "Questione irrisolta Esperienza, intenzione, identità La coscienza fenomenica riguarda come si prova un’esperienza. Intenzionalità significa essere diretti verso qualcosa. Identità e libero arbitrio pongono problemi distinti di continuità personale e agency. Espressioni linguistiche di emozione sono osservabili, mentre la presenza di un vissuto richiede un’altra inferenza. Il test proposto da Turing riguarda il comportamento conversazionale. La stanza cinese di Searle chiede se la manipolazione di simboli secondo regole basti per la comprensione. La replica del sistema attribuisce l’eventuale comprensione all’insieme organizzato. Il disaccordo riguarda il criterio e l’unità di analisi. Fonti Computing Machinery and Intelligence · 1950 Minds, brains, and programs · 1980 Consciousness in Artificial Intelligence · 2023"
+          "Questione irrisolta Esperienza, intenzione, identità Possiamo leggere la frase “ho paura” e osservare come cambia la conversazione. Stabilire se chi la pronuncia provi davvero paura è più difficile. I filosofi chiamano coscienza fenomenica l’aspetto soggettivo di un’esperienza, cioè ciò che si prova a viverla. L’intenzionalità riguarda invece il fatto che un pensiero o un’emozione si riferisca a qualcosa, per esempio alla verifica di domani. Il test proposto da Turing riguarda il comportamento conversazionale. La stanza cinese di Searle chiede se la manipolazione di simboli secondo regole basti per la comprensione. La replica del sistema attribuisce l’eventuale comprensione all’insieme organizzato. Il disaccordo riguarda il criterio e l’unità di analisi. Fonti Computing Machinery and Intelligence · 1950 Minds, brains, and programs · 1980 Consciousness in Artificial Intelligence · 2023"
         ],
         [
           "lettura-2",
@@ -259,20 +259,20 @@ const atlante = {
         ],
         [
           "domanda",
-          "Domanda aperta Che osservazione ti farebbe rivedere la tua risposta sulla coscienza artificiale? Concetti correlati Intelligenza umana e artificiale Il significato dell’essere umano"
+          "Domanda aperta Quale osservazione ti farebbe cambiare idea sulla possibilità che una macchina provi qualcosa? Concetti correlati Intelligenza umana e artificiale Il significato dell’essere umano"
         ]
       ]
     },
     {
       "numero": 12,
       "titolo": "Il significato dell’essere umano",
-      "sintesi": "Identità, libertà e dignità quando il lavoro diventa meno centrale.",
+      "sintesi": "Quando ci presentiamo diciamo spesso cosa studiamo o che lavoro facciamo. Cos’altro ci definisce?",
       "pagina": "pages/umanita.html",
       "immagine": "assets/images/human.svg",
       "sezioni": [
         [
           "lettura-1",
-          "Interpretazione Valore, relazioni e possibilità Un ruolo lavorativo può offrire reddito, identità, amicizie e ritmo quotidiano. Educazione, cura, sport, arte e partecipazione politica sono altre fonti di realizzazione. Un cambiamento delle tecnologie può alterare la distribuzione delle opportunità di coltivarle. La dignità della persona è un principio etico indipendente dalla produttività. L’autonomia richiede possibilità effettive di comprendere, scegliere, contestare e cambiare direzione. La disponibilità di strumenti può ampliare queste possibilità oppure ridurle attraverso dipendenza e obblighi impliciti. Fonti Recommendation on the Ethics of Artificial Intelligence · 2021"
+          "Interpretazione Valore, relazioni e possibilità Si può suonare la chitarra per il piacere di imparare un pezzo, anche se online esistono già esecuzioni migliori. Lo stesso vale per tante attività a cui diamo valore. Il lavoro, oltre allo stipendio, può darci amicizie, abitudini e un ruolo nella comunità. Se le ore di lavoro diminuissero, chi avrebbe davvero il tempo e le risorse per dedicarsi ad altro? La dignità della persona è un principio etico indipendente dalla produttività. L’autonomia richiede possibilità effettive di comprendere, scegliere, contestare e cambiare direzione. La disponibilità di strumenti può ampliare queste possibilità oppure ridurle attraverso dipendenza e obblighi impliciti. Fonti Recommendation on the Ethics of Artificial Intelligence · 2021"
         ],
         [
           "lettura-2",
@@ -280,20 +280,20 @@ const atlante = {
         ],
         [
           "domanda",
-          "Domanda aperta Se una macchina producesse opere più apprezzate, che cosa vorresti comunque imparare a fare? Concetti correlati Un’economia senza lavoro? Conclusioni e dibattito"
+          "Domanda aperta Se una macchina sapesse fare meglio di te qualcosa che ami, continueresti a farlo? Concetti correlati Un’economia senza lavoro? Conclusioni e dibattito"
         ]
       ]
     },
     {
       "numero": 13,
       "titolo": "Scenari futuri",
-      "sintesi": "Trenta ipotesi per esplorare come capacità, accesso e istituzioni potrebbero cambiare nel tempo.",
+      "sintesi": "Trenta scenari per discutere cosa potrebbe cambiare e quali segnali osservare già oggi.",
       "pagina": "pages/futuro.html",
       "immagine": "assets/images/city.svg",
       "sezioni": [
         [
           "lettura-1",
-          "Scenario ipotetico Come leggere gli scenari Un anno definisce l’orizzonte di osservazione. Ogni scenario combina assunzioni esplicite su capacità tecniche, accesso alle risorse, adozione e risposta delle istituzioni. Le cinque famiglie possono coesistere in luoghi e settori diversi. Confronta i segnali anticipatori con le condizioni di invalidazione. Se un presupposto cambia, rivaluta anche le conseguenze. Gli scenari sono ipotesi redazionali prive di probabilità assegnate. Fonti Energy and AI · 2025 Generative AI and Jobs: A Refined Global Index of Occupational Exposure · 2025 International AI Safety Report 2026 · 2026"
+          "Scenario ipotetico Come leggere gli scenari Le date indicano quanto avanti proviamo a guardare. Per ogni anno proponiamo cinque possibili sviluppi. Un’azienda potrebbe adottare rapidamente nuovi strumenti mentre una scuola della stessa città potrebbe non avere i fondi per usarli. Ecco perché più scenari possono realizzarsi insieme, anche nello stesso luogo. Confronta i segnali anticipatori con le condizioni di invalidazione. Se un presupposto cambia, rivaluta anche le conseguenze. Gli scenari sono ipotesi redazionali prive di probabilità assegnate. Fonti Energy and AI · 2025 Generative AI and Jobs: A Refined Global Index of Occupational Exposure · 2025 International AI Safety Report 2026 · 2026"
         ],
         [
           "scenari",
@@ -301,20 +301,20 @@ const atlante = {
         ],
         [
           "domanda",
-          "Domanda aperta Quale indicatore ti farebbe cambiare scenario? Concetti correlati Oltre gli LLM: AGI e ASI Un’economia senza lavoro? Prepararsi al futuro"
+          "Domanda aperta Quale fatto ti farebbe scartare lo scenario che oggi ti sembra più probabile? Concetti correlati Oltre gli LLM: AGI e ASI Un’economia senza lavoro? Prepararsi al futuro"
         ]
       ]
     },
     {
       "numero": 14,
       "titolo": "Prepararsi al futuro",
-      "sintesi": "Scegli percorsi che insegnino a comprendere, costruire e verificare.",
+      "sintesi": "Un programma funziona sul tuo computer. Come dimostri a un’altra persona che risolve davvero il problema?",
       "pagina": "pages/competenze.html",
       "immagine": "assets/images/robot.svg",
       "sezioni": [
         [
           "lettura-1",
-          "Essenziale Fondamenti trasferibili Programmazione, algoritmi, probabilità, algebra lineare, sistemi, scrittura tecnica e verifica sperimentale combinano rigore e trasferibilità. Un progetto dimostrabile mostra risultati, vincoli e fallimenti. Confrontare un sistema con un riferimento semplice aiuta a capire il contributo effettivo di ciascuna scelta. Per valutare un corso, esamina prerequisiti, laboratori, opportunità di tirocinio e ruoli dei laureati. L’esposizione all’automazione dipende dalle attività svolte. Una preparazione robusta bilancia strumenti in evoluzione e principi applicabili a contesti differenti. Fonti Computer Science Curricula 2023 · 2024 Generative AI and Jobs: A Refined Global Index of Occupational Exposure · 2025 AI Risk Management Framework · 2023"
+          "Essenziale Fondamenti trasferibili Per capire se un filtro antispam basato sull’IA vale lo sforzo, confrontalo con una semplice lista di parole sospette. Provali sugli stessi messaggi, tenuti fuori dall’addestramento. Conta sia lo spam che passa sia le mail utili che finiscono nel cestino. Per spiegare il risultato servirà saper programmare, interpretare i dati e raccontare con chiarezza dove il filtro ha sbagliato. Per valutare un corso, esamina prerequisiti, laboratori, opportunità di tirocinio e ruoli dei laureati. L’esposizione all’automazione dipende dalle attività svolte. Una preparazione robusta bilancia strumenti in evoluzione e principi applicabili a contesti differenti. Fonti Computer Science Curricula 2023 · 2024 Generative AI and Jobs: A Refined Global Index of Occupational Exposure · 2025 AI Risk Management Framework · 2023"
         ],
         [
           "percorsi",
@@ -322,20 +322,20 @@ const atlante = {
         ],
         [
           "domanda",
-          "Domanda aperta Quale progetto ti permetterebbe di dimostrare un risultato e i suoi limiti? Concetti correlati Il futuro del lavoro Fondamenti dell’intelligenza artificiale"
+          "Domanda aperta Quale caso di prova useresti per mostrare un limite del tuo progetto? Concetti correlati Il futuro del lavoro Fondamenti dell’intelligenza artificiale"
         ]
       ]
     },
     {
       "numero": 15,
       "titolo": "Biblioteca",
-      "sintesi": "Pubblicazioni, rapporti, documentazione tecnica e lessico dell’intelligenza artificiale.",
+      "sintesi": "Qui trovi gli studi citati nei capitoli e un glossario per orientarti fra i termini tecnici.",
       "pagina": "pages/fonti.html",
       "immagine": "assets/images/transformer.svg",
       "sezioni": [
         [
           "lettura-1",
-          "Metodologia Come valutiamo le fonti Articoli e lavori di conferenza sostengono descrizioni tecniche. Rapporti istituzionali contestualizzano trend e regole. Preprint e working paper sono identificati come tali. Le evidenze riportate vicino al testo hanno un perimetro di applicazione. Esempi e simulazioni usano parametri dichiarati e ipotetici. Per ogni fonte consulta titolo, autori, ente, anno e tipologia. Per i risultati sperimentali chiediti quale compito, popolazione, periodo e gruppo di confronto siano stati studiati. Per un rapporto considera modelli, margini d’incertezza e disponibilità dei dati. Fonti AI Risk Management Framework · 2023 Generative AI and Jobs: A Refined Global Index of Occupational Exposure · 2025 AI Index Report 2026 · 2026"
+          "Metodologia Come valutiamo le fonti Quando incontri una percentuale, cerca nel documento originale l’anno, le persone coinvolte e la domanda a cui risponde lo studio. Per esempio, nel rapporto ILO la percentuale di occupazione esposta all’IA misura quanto possono cambiare i compiti. Usarla per prevedere quanti posti di lavoro spariranno sarebbe un errore. Controlla anche se stai leggendo un articolo già valutato da altri ricercatori o una versione preliminare. Per ogni fonte consulta titolo, autori, ente, anno e tipologia. Per i risultati sperimentali chiediti quale compito, popolazione, periodo e gruppo di confronto siano stati studiati. Per un rapporto considera modelli, margini d’incertezza e disponibilità dei dati. Fonti AI Risk Management Framework · 2023 Generative AI and Jobs: A Refined Global Index of Occupational Exposure · 2025 AI Index Report 2026 · 2026"
         ],
         [
           "bibliografia",
@@ -347,24 +347,36 @@ const atlante = {
         ],
         [
           "domanda",
-          "Domanda aperta Quale conclusione cambierebbe se lo studio fosse replicato in un altro contesto? Concetti correlati Fondamenti dell’intelligenza artificiale AI Safety"
+          "Domanda aperta Uno studio condotto in un solo Paese vale anche per l’Italia? Quali differenze controlleresti? Concetti correlati Fondamenti dell’intelligenza artificiale AI Safety"
         ]
       ]
     },
     {
       "numero": 16,
       "titolo": "Conclusioni e dibattito",
-      "sintesi": "Le risposte più importanti dipendono da scelte verificabili, non soltanto da capacità tecniche.",
+      "sintesi": "Per noi l’IA è un ottimo strumento. A scuola, però, avere sempre la soluzione pronta rischia di farci perdere la voglia di provare da soli.",
       "pagina": "pages/conclusioni.html",
       "immagine": "assets/images/human.svg",
       "sezioni": [
         [
           "lettura-1",
-          "Prospettive Tre prospettive sul cambiamento L’accelerazione mette a fuoco i miglioramenti misurati e i possibili cicli di ricerca assistita. Lo scetticismo chiede quali test distinguano competenza generale, variazione della metrica e trasferimento. L’analisi sistemica studia chi controlla le infrastrutture, sostiene i costi e incassa i benefici. Usa le domande finali per confrontare queste prospettive e formulare una posizione che potresti rivedere alla luce di nuove evidenze. Fonti Levels of AGI: Operationalizing Progress on the Path to AGI · 2023 Are Emergent Abilities of Large Language Models a Mirage? · 2023 International AI Safety Report 2026 · 2026 Automation and New Tasks: How Technology Displaces and Reinstates Labor · 2019"
+          "Prospettive Tre prospettive sul cambiamento Un nuovo modello ottiene un voto più alto in una prova di programmazione. È un progresso interessante, soprattutto se aiuta a risolvere problemi che prima richiedevano ore. Ma proviamo a cambiare la consegna o a usare esercizi mai pubblicati. Il risultato regge? E se per usare il modello serve un abbonamento costoso, quali studenti potranno approfittarne? Possiamo quindi discutere dello stesso risultato da tre punti di vista. Quanto tempo fa risparmiare? Quanto è affidabile la prova? Chi ha accesso allo strumento? Fonti Levels of AGI: Operationalizing Progress on the Path to AGI · 2023 Are Emergent Abilities of Large Language Models a Mirage? · 2023 International AI Safety Report 2026 · 2026 Automation and New Tasks: How Technology Displaces and Reinstates Labor · 2019"
+        ],
+        [
+          "punto-di-vista",
+          "L’IA a scuola Il nostro punto di vista Secondo noi l’IA è un ottimo strumento, ma va usata con criterio. Quando hai già tutto pronto, la tentazione di saltare la parte più faticosa è forte. Se diventa un’abitudine, rischi di perdere la voglia di provare anche quando potresti arrivarci da solo. Prendiamo un esercizio di informatica. Il programma funziona con dieci numeri, ma si blocca se la lista è vuota. Possiamo chiedere all’IA di riscriverci tutto il programma oppure farci spiegare perché la prima istruzione dà errore. Nel secondo caso tocca ancora a noi trovare la correzione e provarla. Per noi la differenza si vede all’esercizio successivo, quando cambia la consegna e dobbiamo capire da dove partire."
+        ],
+        [
+          "sviluppo",
+          "Le difficoltà dello sviluppo Il sito funzionava sul computer, ma online dava errore 404 GitHub Actions aveva controllato i collegamenti e preparato i file. L’ultimo passaggio, la pubblicazione, falliva. Nelle impostazioni di GitHub Pages abbiamo scoperto il motivo. Con il piano disponibile, il repository doveva essere pubblico. Dopo la conferma del cambio di visibilità, è stato possibile scegliere GitHub Actions come sorgente e verificare che le pagine si aprissero anche senza accedere a GitHub. La modalità chiara lasciava le immagini al buio Cambiando il colore della pagina, lo sfondo delle illustrazioni restava scuro. Il colore faceva parte delle immagini. Per questo la sfera iniziale ha ora una seconda versione su bianco. Per i diagrammi SVG è bastato cambiare i colori nel codice, mantenendo le stesse forme. Il pulsante del tema cambia le immagini anche nelle diapositive."
+        ],
+        [
+          "uso-ia",
+          "Come abbiamo usato l’IA Questo sito è anche un esempio di ciò di cui parliamo. Abbiamo scelto quali funzioni aggiungere, segnalato il problema delle immagini nel tema chiaro e spiegato come la pensiamo sull’uso dell’IA a scuola. Abbiamo usato ChatGPT e Codex per scrivere e rivedere i testi, sviluppare le funzioni interattive, eseguire prove nel browser e configurare la pubblicazione. ImageGen ha generato le due versioni della sfera in homepage. Anche il paragrafo con la nostra opinione è stato rielaborato con l’IA a partire dalle nostre parole. Chi vuole controllare i dati può partire dalla bibliografia . Per vedere come è cambiato il sito, si può consultare la cronologia delle modifiche ."
         ],
         [
           "dibattito",
-          "Tre domande per il dibattito Confronta le tue risposte con le prospettive del capitolo e chiediti quale evidenza potrebbe cambiare la tua posizione. Quale risultato ti convincerebbe che un sistema si adatta a compiti nuovi? Dove investiresti prima, nella ricerca, nella verifica indipendente o nella formazione? Come andrebbero distribuiti i vantaggi e i costi della transizione?"
+          "Tre domande per il dibattito Scegli una domanda e prova a difendere la tua risposta con un esempio. Poi lascia che un compagno proponga un caso in cui la tua idea potrebbe non funzionare. Quale risultato ti convincerebbe che un sistema si adatta a compiti nuovi? Dove investiresti prima, nella ricerca, nella verifica indipendente o nella formazione? Come andrebbero distribuiti i vantaggi e i costi della transizione?"
         ],
         [
           "quiz",
@@ -372,7 +384,7 @@ const atlante = {
         ],
         [
           "domanda",
-          "Domanda aperta Quali evidenze potrebbero farti cambiare idea sul futuro dell’intelligenza? Concetti correlati Scenari futuri Biblioteca"
+          "Domanda aperta Se domani dovessi rifare lo stesso esercizio senza IA, da dove cominceresti? Concetti correlati Scenari futuri Biblioteca"
         ]
       ]
     }

@@ -105,12 +105,12 @@ campo.oninput = cerca;
 trova('#cerca').onclick = () => { cerca(); trova('#ricerca').showModal(); campo.focus(); };
 
 const schermata = trova('#schermo');
-const schede = [{titolo:'LLM ed Educazione Civica', sintesi:'Quali decisioni siamo disposti a delegare a una macchina?',immagine:'assets/images/hero.webp'}, ...capitoli];
+const schede = [{titolo:'LLM ed Educazione Civica', sintesi:'Quando l’IA ci aiuta a imparare e quando fa il lavoro al posto nostro?',immagine:'assets/images/hero.webp'}, ...capitoli];
 let posizione = 0;
 function mostraScheda(indice) {
   posizione = Math.max(0, Math.min(indice, schede.length-1));
   const {titolo,sintesi,immagine,sezioni} = schede[posizione];
-  const domanda = sezioni?.find(([ancora]) => ancora === 'domanda')?.[1].match(/Domanda aperta\s*(.*?\?)/)?.[1];
+  const domanda = sezioni?.find(([ancora]) => ancora === 'domanda')?.[1].match(/Domanda aperta\s*(.*\?)/)?.[1];
   trova('#diapositiva').innerHTML = `<div><p class="eyebrow">${posizione+1} / ${schede.length}</p>
     <h2></h2><p></p><strong></strong></div><img alt="" src="${percorso+immagineDelTema(immagine)}">`;
   trova('#diapositiva h2').textContent = titolo;

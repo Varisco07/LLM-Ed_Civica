@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dentro gli LLM | LLM ed Educazione Civica</title>
-<meta name="description" content="Dalla prima parola al prossimo token. Anatomia di un modello linguistico.">
+<meta name="description" content="Cosa succede tra il momento in cui premiamo Invio e la prima parola che compare sullo schermo?">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dentro gli LLM | LLM ed Educazione Civica">
-<meta property="og:description" content="Dalla prima parola al prossimo token. Anatomia di un modello linguistico.">
+<meta property="og:description" content="Cosa succede tra il momento in cui premiamo Invio e la prima parola che compare sullo schermo?">
 <meta property="og:locale" content="it_IT">
 <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/fonts.css">
@@ -30,7 +30,7 @@
 <div>
 <p class="eyebrow">Capitolo 03 / 16</p>
 <h1>Dentro gli LLM</h1>
-<p>Dalla prima parola al prossimo token. Anatomia di un modello linguistico.</p>
+<p>Cosa succede tra il momento in cui premiamo Invio e la prima parola che compare sullo schermo?</p>
 </div>
 <img class="chapter-art" src="../assets/images/transformer.svg" alt="Flusso di connessioni tra due sequenze di token" width="640" height="360">
 </div>
@@ -47,7 +47,7 @@
 </ol></nav></aside>
  <article class="reading"><section class="chapter-section" id="lettura-1"><p class="eyebrow">Essenziale</p>
 <h2>Da una frase a una distribuzione</h2>
-<p>Il tokenizer traduce il testo in identificativi di token, spesso parole, frammenti o byte. Una tabella di embedding associa ciascun identificativo a un vettore numerico appreso. Informazioni sulla posizione permettono di distinguere sequenze che contengono gli stessi token in ordini diversi.</p>
+<p>“Il cane segue il gatto” e “Il gatto segue il cane” contengono le stesse parole, ma chi segue chi? Per elaborare una frase, il tokenizer la divide in unità chiamate token, che possono essere parole intere, parti di parola o anche singoli byte. A ogni token corrisponde un numero identificativo. Il modello usa quel numero per recuperare un vettore di valori appresi, detto embedding. Tiene conto anche della posizione dei token, che in questo esempio cambia il senso della frase.</p>
 <p>Nei Transformer autoregressivi l’input attraversa blocchi di attenzione causale e reti feed-forward, con connessioni residue e normalizzazione. La maschera causale impedisce a una posizione di leggere token futuri durante l’addestramento. I logit dell’ultima posizione diventano una distribuzione. Si seleziona un token, lo si aggiunge al contesto e si ripete fino al criterio di arresto. La finestra di contesto è il numero di token che possono essere considerati in una richiesta.</p>
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-transformer">Attention Is All You Need · 2017</a>
@@ -90,7 +90,7 @@ finché restano spazio e token da generare:
     se prossimo è il token di fine: interrompi
     aggiungi prossimo al contesto
 restituisci decodifica(token_generati)</code></pre></section><section class="question chapter-section" id="domanda"><p class="eyebrow">Domanda aperta</p>
-<h2>Come valuteresti una risposta plausibile quando il modello cita una fonte che non conosci?</h2>
+<h2>Il chatbot cita un articolo che non conosci. Come controlli che esista e che dica davvero quello che sostiene il chatbot?</h2>
 <div class="refs related">
 <span>Concetti correlati</span><a href="fondamenti.html">Fondamenti dell’intelligenza artificiale</a><a href="infrastrutture.html">L’infrastruttura invisibile</a><a href="ai-safety.html">AI Safety</a>
 </div></section><nav class="next-prev" aria-label="Capitoli adiacenti"><a href="fondamenti.html"><span>← Capitolo precedente</span>Fondamenti dell’intelligenza artificiale</a><a href="uomo-macchina.html"><span>Capitolo successivo →</span>Intelligenza umana e artificiale</a></nav></article>
