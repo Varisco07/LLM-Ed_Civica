@@ -80,7 +80,7 @@ dialog::backdrop { background:#030813ca; backdrop-filter:blur(6px) }
   .strumenti button { font-size:.76rem; padding:.55rem .65rem }
   .percorsi,#diapositiva { grid-template-columns:1fr }
   #diapositiva img { max-height:25vh }
-  .chiaro .hero::after { background:linear-gradient(0deg,#f7f9fd 22%,#ffffffe6 60%,#ffffff66) }
+  .chiaro .hero::after { background:linear-gradient(90deg,white 8%,#fffffff2 36%,transparent 78%) }
 }
 @media(max-width:430px) {
   :root { --altezza-intestazione:132px }
@@ -103,4 +103,92 @@ dialog::backdrop { background:#030813ca; backdrop-filter:blur(6px) }
 .chiaro .universe-image { background:white }
 @media (max-width:540px) {
   .chiaro .hero::after { background:linear-gradient(0deg,#f7f9fd 25%,#fffffff2 58%,#ffffffb0 73%,transparent 94%) }
+}
+
+/* Navigazione e copertina */
+.strumenti button { display:inline-flex; align-items:center; justify-content:center; gap:.45rem; min-height:42px; border-radius:14px }
+#tema::before { content:""; width:14px; height:14px; border:1.6px solid currentColor; border-radius:50%; background:linear-gradient(90deg,currentColor 50%,transparent 50%) }
+.hero h1 { font-size:clamp(3rem,6.35vw,6.6rem); line-height:1.04; letter-spacing:-.06em }
+.hero h1 span { font-size:1.65em; line-height:1; margin:0; width:fit-content }
+.hero .tagline { max-width:38ch; font:400 clamp(1.05rem,1.52vw,1.35rem)/1.55 var(--carattere-testo); color:var(--testo-secondario); letter-spacing:-.015em; text-wrap:pretty }
+.hero .actions .button { border-radius:100px; min-height:50px; padding-inline:1.35rem; font-size:.94rem }
+.primary-button { box-shadow:0 6px 36px #31dcfe25 }
+.riprendi { display:block; width:fit-content; color:var(--accento); font-size:.91rem; margin-top:1rem; text-underline-offset:4px }
+@media(prefers-reduced-motion:no-preference) {
+  .hero-art img { animation:respiro 12s ease-in-out forwards }
+  @keyframes respiro { to { transform:scale(1.045) } }
+  .universe { transition:transform .25s,border-color .25s }
+  .universe:hover { transform:translateY(-5px) }
+}
+/* Una prova guidata prima dell’indice */
+.esempio { display:grid; grid-template-columns: .9fr 1.1fr; gap:clamp(2rem,7vw,7rem); align-items:center; padding-block:clamp(3rem,7vw,7rem) }
+.esempio p:not(.eyebrow) { color:var(--testo-secondario); margin:1rem 0 }
+.esempio a { color:var(--accento); text-underline-offset:5px }
+.simulatore { padding:clamp(1.1rem,3vw,2.4rem); background:radial-gradient(ellipse at 100% 0%,#5482ff24,transparent 75%),var(--superficie); border:1px solid var(--colore-bordi); border-radius:26px }
+.esempio .simulatore p:first-child { font:500 clamp(1.3rem,2.2vw,2rem)/1.35 var(--carattere-titoli); color:var(--testo-principale); margin-top:0; letter-spacing:-.03em }
+#parola { color:var(--accento) }
+.simulatore div { display:flex; flex-wrap:wrap; gap:.5rem }
+.simulatore button { min-height:44px; border-radius:30px }
+.simulatore button[aria-pressed=true]:hover { color:var(--su-accento) }
+.esempio #spiegazione { border-top:1px solid var(--colore-bordi); padding-top:1rem; margin-bottom:0; font-size:.96rem }
+.universe,.chapter-art { border-radius:22px }
+.universe h3 { min-height:0 }
+.universe li a { min-height:50px; font-size:.93rem }
+.universe p { font-size:.95rem }
+/* Lettura */
+.chapter-head { padding-block:clamp(1.5rem,4vw,4rem) }
+.chapter-head h1 { font-size:clamp(2.4rem,4.8vw,5rem); text-wrap:balance }
+.chapter-head p:not(.eyebrow) { font-size:clamp(1.06rem,1.55vw,1.32rem); text-wrap:pretty }
+.chapter-art { box-shadow:0 18px 55px #041e4c15 }
+.chapter-aside button { display:none }
+.chapter-aside ol { padding:0; margin:0; border:none; counter-reset:passo }
+.chapter-aside li a { display:flex; align-items:baseline; gap:.65rem; padding:.78rem .6rem; border-radius:12px; counter-increment:passo }
+.chapter-aside li a::before { content:counter(passo,decimal-leading-zero); font: .74rem var(--carattere-monospaziato); color:var(--accento) }
+.chapter-aside li a[aria-current] { background:color-mix(in srgb,var(--accento) 11%,transparent); color:var(--accento) }
+.reading .chapter-section:not(.question) { padding:clamp(1.2rem,2.6vw,2.3rem); background:var(--superficie); border:1px solid var(--colore-bordi); border-radius:22px }
+.chapter-section + .chapter-section { margin-top:1.45rem }
+.chapter-section h2 { font-size:clamp(1.55rem,2.55vw,2.4rem); text-wrap:pretty }
+.chapter-section > p:not(.eyebrow) { line-height:1.7; font-size:clamp(1.04rem,1.35vw,1.18rem); max-width:64ch; text-wrap:pretty }
+.refs { margin-top:1.4rem }
+.refs a { border-radius:8px; padding:.36rem .62rem }
+@media(max-width:960px) {
+  :root { --altezza-intestazione:70px }
+  .top-row { flex-direction:row; justify-content:space-between; gap:.4rem }
+  .strumenti { flex-basis:auto }
+  .primary { gap:.8rem }
+  .hero .tagline { max-width:45vw }
+  .hero h1 { font-size:6.7vw }
+  .hero .actions .button { font-size:.85rem; padding-inline:1rem }
+  .esempio { gap:1.5rem }
+}
+@media(max-width:820px) {
+  :root { --altezza-intestazione:100px }
+  .top-row { gap:0 }
+  .primary { order:3; width:100%; justify-content:space-between }
+  .primary a { padding:.48rem .3rem; font-size:.9rem }
+  .chapter-aside { padding:0; margin-bottom:1rem }
+  .chapter-aside button { display:flex; width:100%; justify-content:space-between; align-items:center; min-height:46px }
+  .chapter-aside button::after { content:"+"; font-size:1.3rem }
+  .chapter-aside button[aria-expanded=true]::after { content:"−" }
+  .chapter-aside nav:has(button) .eyebrow,.chapter-aside button[aria-expanded=false] + ol { display:none }
+  .esempio { grid-template-columns:1fr }
+  .hero h1 { font-size:7vw }
+  .hero .actions { gap:.5rem }
+  .hero .actions .button { font-size:.82rem; padding-inline:.8rem }
+}
+@media(max-width:600px) {
+  .strumenti button { font-size:0; gap:0; width:42px; padding:0 }
+  .hero { display:block; min-height:0 }
+  .hero-inner { padding-block:clamp(174px,48vw,260px) 5rem }
+  .hero-art { width:130vw; top:-11vw; right:-8vw; transform:none; opacity:1 }
+  .hero::after { background:linear-gradient(0deg,#05070c 42%,transparent 82%) }
+  .chiaro .hero::after { background:linear-gradient(0deg,white 42%,transparent 82%) }
+  .hero h1 { font-size:11.5vw }
+  .hero h1 span { font-size:1.45em }
+  .hero .tagline { max-width:100% }
+  .hero-label { margin-bottom:.75rem; background:var(--sfondo); width:fit-content; padding:.45rem .7rem; border-radius:10px }
+  .hero .actions .button { flex:1; padding-inline:.45rem; font-size:.79rem }
+  .chapter-art { max-height:none; object-fit:contain }
+  .simulatore button { padding:.5rem .72rem; font-size:.85rem }
+  .reading .chapter-section:not(.question) { padding:1rem }
 }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dentro gli LLM | LLM ed Educazione Civica</title>
+<title>Come scrive un chatbot? | LLM ed Educazione Civica</title>
 <meta name="description" content="Scriviamo una domanda e premiamo Invio. Come fa il chatbot a costruire la risposta?">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dentro gli LLM | LLM ed Educazione Civica">
@@ -25,11 +25,11 @@
  </div></header>
  
  <main id="main" tabindex="-1"><section class="chapter-hero"><div class="shell">
- <nav class="crumb" aria-label="Percorso"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../index.html#esplora">Tecnologia</a><span aria-hidden="true">/</span><span aria-current="page">Dentro gli LLM</span></nav>
+ <nav class="crumb" aria-label="Percorso"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../index.html#esplora">Tecnologia</a><span aria-hidden="true">/</span><span aria-current="page">Come scrive un chatbot?</span></nav>
  <div class="chapter-head">
 <div>
 <p class="eyebrow">Capitolo 03 / 17</p>
-<h1>Dentro gli LLM</h1>
+<h1>Come scrive un chatbot?</h1>
 <p>Scriviamo una domanda e premiamo Invio. Come fa il chatbot a costruire la risposta?</p>
 </div>
 <img class="chapter-art" src="../assets/images/transformer.svg" alt="Flusso di connessioni tra due sequenze di token" width="640" height="360">
@@ -46,15 +46,15 @@
 <li><a href="#domanda">Domanda aperta</a></li>
 </ol></nav></aside>
  <article class="reading"><section class="chapter-section" id="lettura-1"><h2>Come funziona un LLM?</h2>
-<p>LLM sta per <em>Large Language Model</em>, cioè modello linguistico di grandi dimensioni. Il testo viene diviso in piccoli pezzi chiamati token. Un token può essere una parola o anche solo una parte. Il modello stima quanto è probabile ciascun token successivo. Ne viene scelto uno e il procedimento si ripete.</p>
+<p>Dietro molti chatbot c’è un LLM, un programma che impara da grandi quantità di testo. Scrive la risposta un pezzo alla volta. Ogni pezzo si chiama token e può essere anche solo una parte di una parola.</p>
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-transformer">Attention Is All You Need · 2017</a>
 </div></section><section class="chapter-section" id="lettura-2"><h2>Perché serve il contesto?</h2>
-<p>In “ho mangiato una pesca” e “sono andato a pesca” la parola pesca è identica. A cambiare il significato sono le altre parole. Nei modelli basati sul Transformer, un meccanismo chiamato attenzione aiuta a capire quali parti della frase contano di più.</p>
+<p>“Mangio una pesca” e “vado a pesca”. Come capiamo cosa vuol dire “pesca”? Guardiamo il verbo. Anche il modello dà più peso ad alcune parole della frase. Questo meccanismo si chiama attenzione.</p>
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-transformer">Attention Is All You Need · 2017</a><a href="../pages/fonti.html#src-moe">Switch Transformers · 2022</a>
 </div></section><section class="chapter-section" id="lettura-3"><h2>Come impara e perché sbaglia</h2>
-<p>Durante l’addestramento il modello fa pratica su grandi quantità di testo. Impara così bene a scrivere risposte plausibili che può inventarsi persino un libro con tanto di autore ed editore. Se dobbiamo citarlo in una ricerca, meglio controllare il catalogo della biblioteca.</p>
+<p>Il modello prova a scegliere un seguito che abbia senso. Può perfino inventare il titolo di un libro e il suo autore. Prima di citarlo, cerchiamolo nel catalogo di una biblioteca.</p>
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-instruct">Training language models to follow instructions with human feedback · 2022</a><a href="../pages/fonti.html#src-transformer">Attention Is All You Need · 2017</a>
 </div></section><section class="chapter-section" id="flusso"><h2>Dal testo alla risposta</h2>
@@ -62,8 +62,8 @@
 </section><section class="question chapter-section" id="domanda"><p class="eyebrow">Domanda aperta</p>
 <h2>Un chatbot ti consiglia un libro per la tesina. Come controlli che esista davvero?</h2>
 <div class="refs related">
-<span>Concetti correlati</span><a href="fondamenti.html">Fondamenti dell’intelligenza artificiale</a><a href="infrastrutture.html">L’infrastruttura invisibile</a><a href="ai-safety.html">AI Safety</a>
-</div></section><nav class="next-prev" aria-label="Capitoli adiacenti"><a href="fondamenti.html"><span>← Capitolo precedente</span>Fondamenti dell’intelligenza artificiale</a><a href="uomo-macchina.html"><span>Capitolo successivo →</span>Intelligenza umana e artificiale</a></nav></article>
+<span>Concetti correlati</span><a href="fondamenti.html">Come impara l’IA?</a><a href="infrastrutture.html">Dove gira un chatbot?</a><a href="ai-safety.html">Come evitiamo gli errori?</a>
+</div></section><nav class="next-prev" aria-label="Capitoli adiacenti"><a href="fondamenti.html"><span>← Capitolo precedente</span>Come impara l’IA?</a><a href="uomo-macchina.html"><span>Capitolo successivo →</span>Chi trova l’errore?</a></nav></article>
 </div></main><footer class="footer"><div class="shell footer-row">
 <a class="brand" href="../index.html"><svg aria-hidden="true" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 22 12 12 22 2 12Zm0 0v20M2 12h20M6 6l12 12m0-12L6 18"></path></svg><span>LLM<span class="brand-light"> ED CIVICA</span></span></a><span class="footer-credit">Varisco Nicolò e Greco Manuel 5Bi</span><nav aria-label="Risorse"><a href="../pages/fonti.html">Fonti e glossario</a></nav>
 </div></footer>

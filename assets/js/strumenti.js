@@ -7,8 +7,8 @@ const {capitoli, termini} = atlante;
 
 trova('.top-row').insertAdjacentHTML('beforeend', `
   <div class="strumenti">
-    <button id="cerca">Cerca</button>
-    <button id="presenta">Presentazione</button>
+    <button id="cerca"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6"/></svg>Cerca</button>
+    <button id="presenta"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 4h18v13H3zM12 17v4M8 21h8M10 8l4 2.5-4 2.5z"/></svg>Presentazione</button>
     <button id="tema"></button>
   </div>`);
 intestazione.insertAdjacentHTML('beforeend','<progress aria-label="Avanzamento della lettura" max="1" value="0"></progress>');
@@ -139,7 +139,7 @@ schermata.onkeydown = evento => {
 function preparaGlossario() {
   const nota = trova('#definizione');
   const dizionario = new Map(Object.entries(termini).map(([nome,testo]) => [normalizza(nome),testo]));
-  dizionario.set('llm','Modello linguistico di grandi dimensioni che stima la probabilità dei token successivi.');
+  dizionario.set('llm','LLM significa Large Language Model. È un modello che impara dai testi e prova a prevedere il pezzo successivo.');
   const modello = new RegExp('(?<![\\\\p{L}\\\\d])('+[...dizionario.keys()].join('|')+')(?![\\\\p{L}\\\\d])','giu');
   function mostraNota(pulsante) {
     const area = pulsante.getBoundingClientRect();
@@ -207,11 +207,11 @@ if (trova('#confronto')) preparaGrafici(trova('#confronto'));
 
 function preparaQuiz(prova) {
   const domande = [
-    ['Che cosa prevede un LLM quando genera testo?', ['La fonte più affidabile','Il token successivo','Il voto del lettore'],1,'Il modello usa il testo che ha già letto per stimare quale token potrebbe venire dopo.'],
+    ['Quando scrive, cosa prova a prevedere un LLM?', ['La fonte più affidabile','Il token successivo','Il voto del lettore'],1,'Il modello usa quello che ha già letto per scegliere il pezzo di testo successivo.'],
     ['Un chatbot cita uno studio. Come controlli il dato?', ['Cerco il documento originale e confronto i risultati','Chiedo al chatbot di ripetersi','Controllo solo se il titolo sembra plausibile'],0,'Anche se il titolo sembra vero, il chatbot potrebbe aver inventato lo studio.'],
     ['Che cosa misura l’ILO quando parla di esposizione all’IA generativa?', ['I licenziamenti previsti','I salari persi','Quanti lavoratori svolgono compiti che l’IA può fare almeno in parte'],2,'Un programma può aiutare un docente a preparare esercizi. Questo non vuol dire che possa gestire la classe al suo posto.'],
-    ['Quale uso è normalmente ad alto rischio secondo l’AI Act?', ['Selezionare automaticamente i candidati da scartare','Cambiare il colore di una foto','Correggere la punteggiatura'],0,'La selezione automatizzata può incidere sull’accesso al lavoro. È inclusa nell’allegato III.'],
-    ['Quale articolo della Costituzione richiama il principio di uguaglianza?', ['Articolo 41','Articolo 3','Articolo 35'],1,'L’articolo 3 riconosce pari dignità sociale e uguaglianza davanti alla legge.'],
+    ['Quale uso è normalmente ad alto rischio secondo l’AI Act?', ['Selezionare automaticamente i candidati da scartare','Cambiare il colore di una foto','Correggere la punteggiatura'],0,'Un programma che scarta un curriculum può togliere a una persona la possibilità di fare un colloquio.'],
+    ['Quale articolo della Costituzione parla di uguaglianza?', ['Articolo 41','Articolo 3','Articolo 35'],1,'L’articolo 3 riconosce pari dignità sociale e uguaglianza davanti alla legge.'],
     ['Quando possiamo dire che una persona ha davvero il controllo?', ['Quando una persona firma senza leggere','Quando il modello è veloce','Quando chi controlla può capire e correggere la decisione'],2,'Se un assistente sta per spedire una mail al destinatario sbagliato, dobbiamo poter bloccare l’invio.']
   ];
   let punti = 0;
@@ -244,3 +244,66 @@ function preparaQuiz(prova) {
   chiedi(0);
 }
 if (trova('#prova')) preparaQuiz(trova('#prova'));
+
+// Ricorda solo il capitolo sul dispositivo, anche se il sito è in una sottocartella.
+function aggiornaRipresa() {
+  trova('.riprendi')?.remove();
+  const attuale = capitoli.find(voce => location.pathname.endsWith('/' + voce.pagina));
+  try {
+    const ultimo = capitoli.find(voce => voce.pagina === localStorage.getItem('ultimoCapitolo'));
+    if (attuale) localStorage.setItem('ultimoCapitolo', attuale.pagina);
+    if (ultimo && trova('.hero-copy')) {
+      const riprendi = document.createElement('a');
+      riprendi.className = 'riprendi';
+      riprendi.href = ultimo.pagina;
+      riprendi.textContent = 'Riprendi da “' + ultimo.titolo + '”';
+      trova('.hero-copy').append(riprendi);
+    }
+  } catch {}
+}
+addEventListener('pageshow', aggiornaRipresa);
+
+if (trova('.simulatore')) {
+  const spiegazioni = {
+    recuperarla: 'Ha senso. Se hai dimenticato la password, puoi chiederne una nuova.',
+    ricordarla: 'Anche questa funziona. La stessa frase può continuare in più modi.',
+    stamparla: 'La grammatica va bene, ma come fai a stamparla se non la ricordi? Anche un chatbot può scrivere una frase corretta che non ha senso.'
+  };
+  const opzioni = document.querySelectorAll('.simulatore button');
+  for (const scelta of opzioni) {
+    scelta.onclick = () => {
+      for (const opzione of opzioni) opzione.setAttribute('aria-pressed', opzione === scelta);
+      trova('#parola').textContent = scelta.textContent + '.';
+      trova('#spiegazione').textContent = spiegazioni[scelta.textContent];
+    };
+  }
+}
+
+if (trova('.chapter-aside')) {
+  const elenco = trova('.chapter-aside ol');
+  const voci = Array.from(elenco.querySelectorAll('a'));
+  const sezioni = voci.map(voce => document.getElementById(voce.hash.slice(1)));
+  const apri = document.createElement('button');
+  apri.textContent = 'In questo capitolo';
+  elenco.id = 'sezioni';
+  apri.setAttribute('aria-controls', elenco.id);
+  apri.setAttribute('aria-expanded', 'false');
+  elenco.before(apri);
+  apri.onclick = () => apri.setAttribute('aria-expanded', apri.getAttribute('aria-expanded') !== 'true');
+  elenco.onclick = () => apri.setAttribute('aria-expanded', 'false');
+
+  // Evidenzia l’ultimo titolo che ha superato il primo terzo dello schermo.
+  let precedente;
+  function indicaSezione() {
+    let indice = 0;
+    sezioni.forEach((sezione, posizione) => {
+      if (sezione && sezione.getBoundingClientRect().top <= innerHeight / 3) indice = posizione;
+    });
+    if (precedente === voci[indice]) return;
+    precedente?.removeAttribute('aria-current');
+    precedente = voci[indice];
+    precedente?.setAttribute('aria-current', 'location');
+  }
+  addEventListener('scroll', indicaSezione, {passive:true});
+  indicaSezione();
+}
