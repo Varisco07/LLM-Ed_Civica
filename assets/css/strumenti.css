@@ -14,12 +14,9 @@
 .chiaro :is(.top,.universe,.footer,.deep,.timeline details,.flow li,.formula,pre,thead th,.question,.refs a,.source-list li:target,.secondary) {
   background:white; border-color:var(--colore-bordi); color:var(--testo-principale)
 }
-.chiaro :is(.closing,.chapter-hero,.hero) { background:linear-gradient(110deg,#fff,#deebff) }
-.chiaro :is(.brand-light,.primary a,.hero-question,.hero-bottom,.intro-layout p,.section-head p,.eras span,.footer-credit,.closing p:not(.eyebrow),.crumb,.crumb a,.chapter-head p:not(.eyebrow),.chapter-aside li a,.chapter-section p:not(.eyebrow),.refs span,.deep summary,.timeline summary,td,.next-prev a span,.source-list li p,.terms dt,.terms dd,.card-no,.card-arrow,.source-type) { color:#334967 }
+.chiaro :is(.closing,.chapter-hero) { background:linear-gradient(110deg,#fff,#deebff) }
+.chiaro :is(.brand-light,.primary a,.intro-layout p,.section-head p,.eras span,.footer-credit,.closing p:not(.eyebrow),.crumb,.crumb a,.chapter-head p:not(.eyebrow),.chapter-aside li a,.chapter-section p:not(.eyebrow),.refs span,.deep summary,.timeline summary,td,.next-prev a span,.source-list li p,.terms dt,.terms dd,.card-no,.card-arrow,.source-type) { color:#334967 }
 .chiaro :is(.eyebrow,.source-list span,.refs a,.chapter-aside li a:hover,.deep[open] summary,.timeline details[open] summary) { color:var(--accento) }
-.chiaro .hero-art { mix-blend-mode:normal }
-.chiaro .hero::after { background:linear-gradient(90deg,white 8%,#fffffff2 33%,transparent 84%),linear-gradient(0deg,#edf4ff,transparent 30%) }
-.chiaro .hero h1 span { background:linear-gradient(100deg,#12336e,#006777,#4f369b); background-clip:text }
 .chiaro .card-no,.chiaro .card-arrow { background:white; border-color:var(--colore-bordi) }
 .chiaro .skip { color:white }
 .chiaro .universe li { border-color:var(--colore-bordi) }
@@ -80,7 +77,6 @@ dialog::backdrop { background:#030813ca; backdrop-filter:blur(6px) }
   .strumenti button { font-size:.76rem; padding:.55rem .65rem }
   .percorsi,#diapositiva { grid-template-columns:1fr }
   #diapositiva img { max-height:25vh }
-  .chiaro .hero::after { background:linear-gradient(90deg,white 8%,#fffffff2 36%,transparent 78%) }
 }
 @media(max-width:430px) {
   :root { --altezza-intestazione:132px }
@@ -96,31 +92,17 @@ dialog::backdrop { background:#030813ca; backdrop-filter:blur(6px) }
 @keyframes crescita { from { transform:scaleX(0) } }
 
 /* Le illustrazioni chiare hanno una base bianca anche nelle diapositive. */
-.chiaro .hero { background:white }
-.chiaro .hero-art { mix-blend-mode:multiply }
-.chiaro .hero-art img { opacity:1 }
 .chiaro .chapter-art,.chiaro #diapositiva img { border:1px solid var(--colore-bordi); background:white }
 .chiaro .universe-image { background:white }
-@media (max-width:540px) {
-  .chiaro .hero::after { background:linear-gradient(0deg,#f7f9fd 25%,#fffffff2 58%,#ffffffb0 73%,transparent 94%) }
-}
 
 /* Navigazione e copertina */
 .strumenti button { display:inline-flex; align-items:center; justify-content:center; gap:.45rem; min-height:42px; border-radius:14px }
-#tema::before { content:""; width:14px; height:14px; border:1.6px solid currentColor; border-radius:50%; background:linear-gradient(90deg,currentColor 50%,transparent 50%) }
-.hero h1 { font-size:clamp(3rem,6.35vw,6.6rem); line-height:1.04; letter-spacing:-.06em }
-.hero h1 span { font-size:1.65em; line-height:1; margin:0; width:fit-content }
-.hero .tagline { max-width:38ch; font:400 clamp(1.05rem,1.52vw,1.35rem)/1.55 var(--carattere-testo); color:var(--testo-secondario); letter-spacing:-.015em; text-wrap:pretty }
-.hero .actions .button { border-radius:100px; min-height:50px; padding-inline:1.35rem; font-size:.94rem }
-.primary-button { box-shadow:0 6px 36px #31dcfe25 }
 .riprendi { display:block; width:fit-content; color:var(--accento); font-size:.91rem; margin-top:1rem; text-underline-offset:4px }
 @media(prefers-reduced-motion:no-preference) {
-  .hero-art img { animation:respiro 12s ease-in-out forwards }
-  @keyframes respiro { to { transform:scale(1.045) } }
   .universe { transition:transform .25s,border-color .25s }
   .universe:hover { transform:translateY(-5px) }
 }
-/* Una prova guidata prima dell’indice */
+/* Una prova guidata */
 .esempio { display:grid; grid-template-columns: .9fr 1.1fr; gap:clamp(2rem,7vw,7rem); align-items:center; padding-block:clamp(3rem,7vw,7rem) }
 .esempio p:not(.eyebrow) { color:var(--testo-secondario); margin:1rem 0 }
 .esempio a { color:var(--accento); text-underline-offset:5px }
@@ -156,9 +138,6 @@ dialog::backdrop { background:#030813ca; backdrop-filter:blur(6px) }
   .top-row { flex-direction:row; justify-content:space-between; gap:.4rem }
   .strumenti { flex-basis:auto }
   .primary { gap:.8rem }
-  .hero .tagline { max-width:45vw }
-  .hero h1 { font-size:6.7vw }
-  .hero .actions .button { font-size:.85rem; padding-inline:1rem }
   .esempio { gap:1.5rem }
 }
 @media(max-width:820px) {
@@ -172,22 +151,9 @@ dialog::backdrop { background:#030813ca; backdrop-filter:blur(6px) }
   .chapter-aside button[aria-expanded=true]::after { content:"−" }
   .chapter-aside nav:has(button) .eyebrow,.chapter-aside button[aria-expanded=false] + ol { display:none }
   .esempio { grid-template-columns:1fr }
-  .hero h1 { font-size:7vw }
-  .hero .actions { gap:.5rem }
-  .hero .actions .button { font-size:.82rem; padding-inline:.8rem }
 }
 @media(max-width:600px) {
   .strumenti button { font-size:0; gap:0; width:42px; padding:0 }
-  .hero { display:block; min-height:0 }
-  .hero-inner { padding-block:clamp(174px,48vw,260px) 5rem }
-  .hero-art { width:130vw; top:-11vw; right:-8vw; transform:none; opacity:1 }
-  .hero::after { background:linear-gradient(0deg,#05070c 42%,transparent 82%) }
-  .chiaro .hero::after { background:linear-gradient(0deg,white 42%,transparent 82%) }
-  .hero h1 { font-size:11.5vw }
-  .hero h1 span { font-size:1.45em }
-  .hero .tagline { max-width:100% }
-  .hero-label { margin-bottom:.75rem; background:var(--sfondo); width:fit-content; padding:.45rem .7rem; border-radius:10px }
-  .hero .actions .button { flex:1; padding-inline:.45rem; font-size:.79rem }
   .chapter-art { max-height:none; object-fit:contain }
   .simulatore button { padding:.5rem .72rem; font-size:.85rem }
   .reading .chapter-section:not(.question) { padding:1rem }

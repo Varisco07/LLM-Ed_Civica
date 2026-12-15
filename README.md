@@ -1,6 +1,6 @@
 # LLM ed Educazione Civica
 
-Atlante in italiano dedicato all’intelligenza artificiale e ai suoi effetti su lavoro, economia e società. Comprende 17 pagine, cronologia, 6 schede professionali, 6 scenari futuri e 27 riferimenti bibliografici.
+Atlante in italiano dedicato all’intelligenza artificiale e ai suoi effetti su lavoro, economia e società. Comprende 18 pagine, cronologia, 6 schede professionali, 6 scenari futuri e 27 riferimenti bibliografici.
 
 ## Come aprire il sito
 
@@ -9,6 +9,7 @@ Estrai lo ZIP e apri `index.html` nel browser. Il sito è composto da pagine HTM
 ## Come modificare i contenuti
 
 - `index.html` contiene la homepage e l’indice generale.
+- [Laboratorio](pages/laboratorio.html) simula la generazione di una frase con pesi didattici locali. Si può cambiare il soggetto, nasconderlo e regolare la temperatura.
 - `pages/` contiene i capitoli. Fonti e glossario si trovano in `pages/fonti.html`.
 - `assets/css/site.css` contiene gli stili condivisi.
 - `assets/images/` e `assets/fonts/` contengono le risorse grafiche e tipografiche. Attribuzioni in `CREDITS.md`.

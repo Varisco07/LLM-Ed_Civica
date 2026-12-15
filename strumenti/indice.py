@@ -12,6 +12,8 @@ def testo(frammento):
 capitoli = []
 termini = {}
 for pagina in Path('pages').glob('*.html'):
+    if pagina.stem == 'laboratorio':  # Simulazione indipendente dai capitoli e dalle slide.
+        continue
     codice = pagina.read_text(encoding='utf8')
     numero = int(re.search(r'Capitolo (\d+)', codice)[1])
     titolo = testo(re.search('<h1>(.*?)</h1>', codice)[1])

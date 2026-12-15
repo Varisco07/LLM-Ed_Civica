@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio | LLM ed Educazione Civica</title>
+<meta name="description" content="Prova a generare una frase un token alla volta e osserva che cosa cambia con il contesto e la temperatura.">
+<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+
+<link rel="stylesheet" href="../assets/css/strumenti.css">
+<script defer src="../assets/js/indice.js"></script>
+<script defer src="../assets/js/strumenti.js"></script>
+<link rel="stylesheet" href="../assets/css/atlante.css">
+<script defer src="../assets/js/laboratorio.js"></script>
+</head>
+<body class="chapter">
+<a class="skip" href="#main">Salta al contenuto</a><header class="top"><div class="shell top-row">
+ <a class="brand" href="../index.html" aria-label="LLM ed Educazione Civica, homepage"><svg aria-hidden="true" width="38" height="38" viewBox="-20 -20 40 40" fill="none" stroke="currentColor" stroke-width="1.65"><ellipse rx="17.5" ry="8" transform="rotate(0)"/><ellipse rx="17.5" ry="8" transform="rotate(30)"/><ellipse rx="17.5" ry="8" transform="rotate(60)"/><ellipse rx="17.5" ry="8" transform="rotate(90)"/><ellipse rx="17.5" ry="8" transform="rotate(120)"/><ellipse rx="17.5" ry="8" transform="rotate(150)"/></svg><span>LLM<span class="brand-light"> Ed. Civica</span></span></a>
+ <nav class="primary" aria-label="Navigazione principale"><a href="../index.html">Home</a><a href="../index.html#esplora">Capitoli</a><a href="../pages/laboratorio.html" aria-current="page">Laboratorio</a><a href="../pages/conclusioni.html#quiz">Quiz</a><a href="../pages/fonti.html">Fonti</a></nav>
+
+ </div></header>
+
+ <main id="main" class="lab" tabindex="-1">
+<div class="shell">
+<p class="edizione">Laboratorio interattivo</p>
+<h1>Un token <span>alla volta.</span></h1>
+<p class="sommario">Come sceglie la prossima parola un chatbot? Cambia il soggetto e osserva le probabilità. Poi genera una frase in tre mosse.</p>
+<noscript>Attiva JavaScript per provare la simulazione. <a href="llm.html">Leggi come funziona un modello linguistico</a>.</noscript>
+<div id="banco" hidden>
+<section class="pannello">
+<div class="titoli"><h2><small>01</small> Il contesto</h2>
+<button id="azzera"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg> Ricomincia</button></div>
+<div class="soggetti" role="group" aria-label="Scegli il soggetto della frase">
+<button aria-pressed="true">Il gatto</button>
+<button aria-pressed="false">Il cuoco</button>
+<button aria-pressed="false">Il robot</button>
+</div>
+<div class="sequenza">
+<div class="etichette">Testo in token</div>
+<div id="frase" aria-live="polite" aria-atomic="true"></div>
+<label><input type="checkbox" id="oscura"> Nascondi il soggetto al simulatore</label>
+</div>
+<p id="osservazione"></p>
+</section>
+<section class="pannello">
+<div class="titoli"><h2><small>02</small> Il prossimo token</h2><span class="etichette" id="passo"></span></div>
+<div id="previsioni"></div>
+<div id="regolatore">
+<label for="temperatura">Temperatura <output for="temperatura" id="valore"></output></label>
+<input id="temperatura" type="range" min="0.3" max="2" value="1" step="0.1">
+<p id="effetto"></p>
+</div>
+<div class="azioni">
+<button class="button primary-button" id="genera">Genera token <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m10 4 2.2 7L19 13l-6.8 2L10 22l-2.2-7L1 13l6.8-2zM19 1v7m-3.5-3.5h7"/></svg></button>
+<button class="button secondary" id="annulla" disabled>Indietro</button>
+</div>
+<p role="status" id="esito"></p>
+</section>
+</div>
+<p class="nota">Simulazione didattica con pesi di esempio. Tutti i calcoli avvengono nel browser, senza collegarsi a un’IA.</p>
+<section class="spiegazioni">
+<h2>Cosa succede nel modello?</h2>
+<details class="deep"><summary>Una parola è sempre un token?</summary>
+<p>Qui ogni parola vale un token e aggiungiamo il punto alla fine. Un vero modello divide il testo in base al suo vocabolario. Per esempio, potrebbe leggere “gattino” come “gatt” e “ino”. Anche spazi e punteggiatura possono far parte dei token.</p></details>
+<details class="deep"><summary>Come cambia la previsione con il contesto?</summary>
+<p>Prova “Il cuoco” e poi “Il gatto”. Il verbo più probabile cambia. Nascondi il soggetto e ripeti il confronto. Ora il simulatore vede solo “Il” e usa gli stessi pesi per tutti.</p>
+<p>Qui abbiamo scritto i pesi a mano. Un modello linguistico li impara da moltissimi testi e usa un meccanismo chiamato attenzione per combinare le informazioni dei token precedenti. Nascondere il soggetto serve a mostrare l’effetto di un’informazione mancante.</p></details>
+<details class="deep"><summary>Come si passa dai numeri alla frase?</summary>
+<p>Ogni candidato occupa una parte di una linea lunga 100. Se “insegue” ha il 60%, occupa 60 spazi su 100. Generare significa estrarre un punto a caso sulla linea e scegliere la parola che lo contiene. Il modello aggiunge la scelta al testo e ripete il calcolo.</p>
+<p>La temperatura cambia lo spazio di ogni candidato. Una temperatura bassa favorisce quelli già in testa. Una più alta rende le probabilità più simili. Prova a generare più volte con lo stesso soggetto.</p></details>
+<details class="deep"><summary>Una risposta probabile è anche vera?</summary>
+<p>“Il gatto insegue un topo” suona naturale. Non sappiamo però se ci sia davvero un gatto nella stanza. La probabilità riguarda il testo che potrebbe seguire. Per verificare un fatto serve una fonte indipendente.</p></details>
+<a class="button secondary" href="llm.html">Leggi il capitolo sui chatbot →</a>
+</section>
+</div>
+</main>
+<footer class="footer"><div class="shell footer-row">
+<a class="brand" href="../index.html"><svg aria-hidden="true" width="38" height="38" viewBox="-20 -20 40 40" fill="none" stroke="currentColor" stroke-width="1.65"><ellipse rx="17.5" ry="8" transform="rotate(0)"/><ellipse rx="17.5" ry="8" transform="rotate(30)"/><ellipse rx="17.5" ry="8" transform="rotate(60)"/><ellipse rx="17.5" ry="8" transform="rotate(90)"/><ellipse rx="17.5" ry="8" transform="rotate(120)"/><ellipse rx="17.5" ry="8" transform="rotate(150)"/></svg><span>LLM<span class="brand-light"> Ed. Civica</span></span></a><span class="footer-credit">Varisco Nicolò e Greco Manuel 5Bi</span><nav aria-label="Risorse"><a href="../pages/fonti.html">Fonti e glossario</a></nav>
+</div></footer>
+</body>
+</html>

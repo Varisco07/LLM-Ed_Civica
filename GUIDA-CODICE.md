@@ -14,6 +14,9 @@
 | `assets/css/fonts.css` | Caricamento dei font locali |
 | `assets/images/` | Illustrazioni e icona del sito |
 | `assets/css/strumenti.css` | Tema chiaro, finestre, grafici e animazioni |
+| `assets/css/atlante.css` | Navigazione, copertina, capitoli e laboratorio |
+| `assets/js/rete.js` | Disegno su canvas e animazione della rete in copertina |
+| `pages/laboratorio.html` e `assets/js/laboratorio.js` | Simulazione locale con pesi di esempio, separata dai capitoli indicizzati e dalle slide |
 | `assets/js/strumenti.js` | Navigazione interattiva, ricerca, presentazione, grafici e quiz |
 | `strumenti/indice.py` | Estrae i testi e il glossario dai capitoli per generare `assets/js/indice.js` |
 | `404.html` | Pagina mostrata se un indirizzo è errato |

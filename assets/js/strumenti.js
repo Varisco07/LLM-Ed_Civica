@@ -7,8 +7,8 @@ const {capitoli, termini} = atlante;
 
 trova('.top-row').insertAdjacentHTML('beforeend', `
   <div class="strumenti">
-    <button id="cerca"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6"/></svg>Cerca</button>
-    <button id="presenta"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 4h18v13H3zM12 17v4M8 21h8M10 8l4 2.5-4 2.5z"/></svg>Presentazione</button>
+    <button id="cerca" title="Cerca" aria-label="Cerca"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6"/></svg></button>
+    <button id="presenta" aria-label="Presentazione" title="Presentazione"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 4l13 8-13 8z"/></svg>Presentazione</button>
     <button id="tema"></button>
   </div>`);
 intestazione.insertAdjacentHTML('beforeend','<progress aria-label="Avanzamento della lettura" max="1" value="0"></progress>');
@@ -45,7 +45,10 @@ function impostaTema(chiaro) {
       elemento.setAttribute(attributo, immagineDelTema(elemento.dataset[attributo]));
     }
   }
-  trova('#tema').textContent = chiaro ? 'Scuro' : 'Chiaro';
+  const tema = trova('#tema');
+  tema.title = chiaro ? 'Tema scuro' : 'Tema chiaro';
+  tema.setAttribute('aria-label',tema.title);
+  tema.innerHTML = `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="${chiaro ? 'M20 15a9 9 0 0 1-11-11A9 9 0 1 0 20 15Z' : 'M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5'}"/></svg>`;
   try { localStorage.setItem('tema', chiaro ? 'chiaro' : 'scuro'); } catch {}
 }
 let preferenza;
@@ -106,6 +109,13 @@ function cerca() {
 }
 campo.oninput = cerca;
 trova('#cerca').onclick = () => { cerca(); trova('#ricerca').showModal(); campo.focus(); };
+if (trova('#elenco')) {
+  trova('#elenco').hidden = false;
+  trova('#elenco').onclick = () => {
+    campo.value = '';
+    trova('#cerca').click();
+  };
+}
 
 const schermata = trova('#schermo');
 const schede = [{titolo:'LLM ed Educazione Civica', sintesi:'Un chatbot può scrivere un programma in pochi secondi. Partiamo da come costruisce la risposta per capire quando possiamo fidarci e cosa dobbiamo controllare noi.',immagine:'assets/images/hero.webp'}, ...capitoli];

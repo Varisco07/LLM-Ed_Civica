@@ -51,7 +51,7 @@ const atlante = {
         ],
         [
           "flusso",
-          "Dal testo alla risposta Scriviamo “La capitale italiana è”. Il modello può continuare con “Roma”. A quel punto tiene conto anche di “Roma” per scegliere cosa scrivere dopo. Ripete questo passaggio fino alla fine della risposta. Domanda Divisione in token Quali parole contano? Risposta, un pezzo alla volta"
+          "Dal testo alla risposta Scriviamo “La capitale italiana è”. Il modello può continuare con “Roma”. A quel punto tiene conto anche di “Roma” per scegliere cosa scrivere dopo. Ripete questo passaggio fino alla fine della risposta. Domanda Divisione in token Quali parole contano? Risposta, un pezzo alla volta Prova nel laboratorio"
         ],
         [
           "domanda",
