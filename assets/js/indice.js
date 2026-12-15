@@ -1,4 +1,4 @@
-// Generato da strumenti/indice.py
+// Dati di capitoli e glossario (file statico)
 const atlante = {
   "capitoli": [
     {
@@ -51,7 +51,7 @@ const atlante = {
         ],
         [
           "flusso",
-          "Dal testo alla risposta Dall’ultimo strato il modello ricava un punteggio per ogni token del vocabolario. Una funzione chiamata softmax trasforma questi punteggi in probabilità che, sommate, danno il 100%. Il programma può scegliere il token più probabile oppure estrarne uno in base alle probabilità. La temperatura regola quanto pesano le differenze tra i punteggi prima della conversione. Abbassandola si favoriscono i primi candidati, alzandola si rendono più probabili anche le alternative. Il token scelto diventa parte del contesto. Il modello ricalcola le probabilità per la posizione successiva. Questo ciclo, chiamato generazione autoregressiva, termina quando viene generato un segnale di fine o si raggiunge un limite impostato dal programma. Token e vettori Attenzione al contesto Probabilità dei token Scelta e nuovo contesto Prova nel laboratorio"
+          "Dal testo alla risposta Dall’ultimo strato il modello ricava un punteggio per ogni token del vocabolario. Una funzione chiamata softmax trasforma questi punteggi in probabilità che, sommate, danno il 100%. Il programma può scegliere il token più probabile oppure estrarne uno in base alle probabilità. La temperatura regola quanto pesano le differenze tra i punteggi prima della conversione. Abbassandola si favoriscono i primi candidati, alzandola si rendono più probabili anche le alternative. Il token scelto diventa parte del contesto. Il modello ricalcola le probabilità per la posizione successiva. Questo ciclo, chiamato generazione autoregressiva, termina quando viene generato un segnale di fine o si raggiunge un limite impostato dal programma. Token e vettori Attenzione al contesto Probabilità dei token Scelta e nuovo contesto"
         ],
         [
           "domanda",

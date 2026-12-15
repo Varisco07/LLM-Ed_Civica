@@ -17,17 +17,15 @@
 <script defer src="assets/js/indice.js"></script>
 <script defer src="assets/js/strumenti.js"></script>
 <link rel="stylesheet" href="assets/css/atlante.css">
-<script defer src="assets/js/rete.js"></script>
 </head>
 <body class="homepage">
 <a class="skip" href="#main">Salta al contenuto</a><header class="top"><div class="shell top-row">
  <a class="brand" href="index.html" aria-label="LLM ed Educazione Civica, homepage"><svg aria-hidden="true" width="38" height="38" viewBox="-20 -20 40 40" fill="none" stroke="currentColor" stroke-width="1.65"><ellipse rx="17.5" ry="8" transform="rotate(0)"/><ellipse rx="17.5" ry="8" transform="rotate(30)"/><ellipse rx="17.5" ry="8" transform="rotate(60)"/><ellipse rx="17.5" ry="8" transform="rotate(90)"/><ellipse rx="17.5" ry="8" transform="rotate(120)"/><ellipse rx="17.5" ry="8" transform="rotate(150)"/></svg><span>LLM<span class="brand-light"> Ed. Civica</span></span></a>
- <nav class="primary" aria-label="Navigazione principale"><a href="index.html" aria-current="page">Home</a><a href="index.html#esplora">Capitoli</a><a href="pages/etica.html">Etica</a><a href="pages/laboratorio.html">Laboratorio</a><a href="pages/fonti.html">Fonti</a></nav>
+ <nav class="primary" aria-label="Navigazione principale"><a href="index.html" aria-current="page">Home</a><a href="index.html#esplora">Capitoli</a><a href="pages/etica.html">Etica</a><a href="pages/fonti.html">Fonti</a></nav>
 
  </div></header>
  
  <main id="main" tabindex="-1"><section class="copertina" aria-labelledby="titolo">
-<div class="cosmo" aria-hidden="true"><canvas id="rete" width="1920" height="1200"></canvas><canvas id="segnali" width="960" height="600"></canvas></div>
 <div class="shell">
 <div class="hero-copy">
 <p class="edizione">Educazione civica <span>/</span> 5Bi</p>
@@ -35,18 +33,15 @@
 <p class="sommario">Come funzionano i modelli linguistici e come cambiano il nostro modo di imparare, lavorare e vivere insieme.</p>
 <div class="azioni">
 <a class="button primary-button" href="pages/fondamenti.html">Inizia il percorso <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-<a class="button secondary" href="pages/laboratorio.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></svg> Laboratorio</a>
 </div>
 </div>
 <div class="piede">
 <a href="#esplora"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-6-6 6 6 6-6"/></svg> Scorri per esplorare</a>
-<button id="pausa" hidden><span class="onda" aria-hidden="true"></span> Rete neurale <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6v12m6-12v12"/></svg></button>
 </div>
 </div></section>
 <section class="pathways" id="esplora"><div class="shell section-pad">
 <div class="titoli">
 <h2>Esplora i capitoli</h2>
-<button id="elenco" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.1M3 12h.1M3 18h.1"/></svg> Tutti i capitoli</button>
 </div>
 <div class="universe-grid">
 <article class="universe"><a class="universe-image" href="pages/fondamenti.html" aria-label="Le basi — Come impara l’IA?"><img class="" src="assets/images/neural.svg" alt="Rete di nodi e connessioni" width="640" height="360" loading="lazy"><span class="card-no">01 / Comprendere</span><span class="card-arrow"><svg aria-hidden="true" width="19" height="19" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"></path></svg></span></a><div class="universe-body">
@@ -102,13 +97,12 @@
 </div>
 <p role="status" id="spiegazione">Scegli una delle tre parole.</p>
 </div></section>
- <section class="shell laboratorio" aria-labelledby="titolo-lab">
-<p class="eyebrow">Laboratorio di educazione civica</p>
-<h2 id="titolo-lab">Mettiamoci alla prova</h2>
+ <section class="shell attivita" aria-labelledby="titolo-attivita">
+<p class="eyebrow">Attività di educazione civica</p>
+<h2 id="titolo-attivita">Mettiamoci alla prova</h2>
 <div class="percorsi">
 <a href="pages/lavoro.html#grafici"><small>01 / Dati</small>Confronta i dati sul lavoro</a>
 <a href="pages/societa.html#diritti"><small>02 / Diritti</small>Esplora AI Act e Costituzione</a>
-<a href="pages/laboratorio.html"><small>03 / Laboratorio</small>Genera una frase token per token</a>
 </div></section>
 <section class="closing"><div class="shell">
 <p class="eyebrow">Una domanda aperta</p>

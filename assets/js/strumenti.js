@@ -7,18 +7,12 @@ const {capitoli, termini} = atlante;
 
 trova('.top-row').insertAdjacentHTML('beforeend', `
   <div class="strumenti">
-    <button id="cerca" title="Cerca" aria-label="Cerca"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6"/></svg></button>
     <button id="presenta" aria-label="Presentazione" title="Presentazione"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 4l13 8-13 8z"/></svg>Presentazione</button>
     <button id="tema"></button>
   </div>`);
 intestazione.insertAdjacentHTML('beforeend','<progress aria-label="Avanzamento della lettura" max="1" value="0"></progress>');
 document.body.insertAdjacentHTML('beforeend', `
   <button id="cima" hidden aria-label="Torna in cima" title="Torna in cima">↑</button>
-  <dialog id="ricerca" aria-label="Ricerca nei capitoli">
-    <button class="chiudi">Chiudi</button><h2>Cerca</h2>
-    <input autofocus type="search" aria-label="Cerca nei capitoli" placeholder="Es. etica, lavoro, AI Act">
-    <p id="conteggio" role="status"></p><div id="risultati"></div>
-  </dialog>
   <dialog id="schermo" aria-label="Presentazione">
     <button class="chiudi">Esci</button>
     <div id="diapositiva" aria-live="polite"></div>
@@ -76,46 +70,11 @@ if ('IntersectionObserver' in window) {
       osservatore.unobserve(voce.target);
     }
   });
-  document.querySelectorAll('.chapter-section,.universe,.laboratorio').forEach(elemento => osservatore.observe(elemento));
+  document.querySelectorAll('.chapter-section,.universe,.attivita').forEach(elemento => osservatore.observe(elemento));
 }
 
-// Ignora accenti e maiuscole e porta il lettore alla sezione pertinente.
+// Ignora accenti e maiuscole nel confronto con i termini del glossario.
 const normalizza = testo => testo.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
-const campo = trova('#ricerca input');
-function cerca() {
-  const elenco = trova('#risultati');
-  elenco.replaceChildren();
-  const richiesta = normalizza(campo.value.trim());
-  // Una corrispondenza esatta con il titolo precede le citazioni nel testo.
-  const priorita = capitolo => normalizza(capitolo.titolo) === richiesta ? 2
-    : Number(normalizza(capitolo.titolo + " " + capitolo.sintesi).includes(richiesta));
-  for (const capitolo of [...capitoli].sort((a,b) => priorita(b)-priorita(a))) {
-    const {titolo,sintesi,pagina,sezioni} = capitolo;
-    const inTitolo = normalizza(titolo+' '+sintesi).includes(richiesta);
-    const sezione = sezioni.find(([,testo]) => normalizza(testo).includes(richiesta));
-    if (!inTitolo && !sezione) continue;
-    const collegamento = document.createElement('a');
-    collegamento.href = percorso + pagina + (inTitolo ? '' : '#'+sezione[0]);
-    const estratto = document.createElement('small');
-    const testo = inTitolo ? sintesi : sezione[1];
-    const inizio = Math.max(0, normalizza(testo).indexOf(richiesta)-45);
-    estratto.textContent = (inizio ? '…' : '') + testo.slice(inizio,inizio+135) + (testo.length>inizio+135?'…':'');
-    collegamento.append(titolo,estratto);
-    collegamento.onclick = () => trova('#ricerca').close();
-    elenco.append(collegamento);
-  }
-  trova('#conteggio').textContent = elenco.childElementCount ? 'Capitoli trovati · '+elenco.childElementCount : 'Nessun risultato. Prova con un altro termine.';
-  trova('#ricerca').scrollTop = 0;
-}
-campo.oninput = cerca;
-trova('#cerca').onclick = () => { cerca(); trova('#ricerca').showModal(); campo.focus(); };
-if (trova('#elenco')) {
-  trova('#elenco').hidden = false;
-  trova('#elenco').onclick = () => {
-    campo.value = '';
-    trova('#cerca').click();
-  };
-}
 
 const schermata = trova('#schermo');
 const schede = [{titolo:'LLM ed Educazione Civica', sintesi:'Come impara una rete neurale, come genera una risposta e quali responsabilità abbiamo quando usiamo le sue previsioni per prendere decisioni.',immagine:'assets/images/hero.webp'}, ...capitoli];

@@ -34,8 +34,7 @@ LLM-Ed_Civica/
 │   ├── futuro.html
 │   ├── competenze.html
 │   ├── fonti.html
-│   ├── conclusioni.html
-│   └── laboratorio.html         Simulazione indipendente
+│   └── conclusioni.html
 ├── assets/
 │   ├── css/
 │   │   ├── fonts.css
@@ -43,103 +42,36 @@ LLM-Ed_Civica/
 │   │   ├── strumenti.css
 │   │   └── atlante.css
 │   ├── js/
-│   │   ├── indice.js            Generato da Python
-│   │   ├── strumenti.js         Funzioni condivise
-│   │   ├── laboratorio.js       Probabilità e generazione
-│   │   └── rete.js              Animazione della home
+│   │   ├── indice.js            Testi di capitoli e glossario
+│   │   └── strumenti.js         Funzioni condivise
 │   ├── fonts/                   Font WOFF2 e licenze OFL
 │   ├── images/                  Illustrazioni SVG e WebP
 │   │   └── chiaro/              Varianti per il tema chiaro
 │   └── presentazione.pdf
-└── strumenti/
-    └── indice.py                Estrazione dei contenuti
 ```
 
-## Dal capitolo alla ricerca e alle slide
+## Dall’indice alle slide e al glossario
 
 ```text
-pages/*.html → strumenti/indice.py → assets/js/indice.js
-                                         │
-                              assets/js/strumenti.js
-                               ├── ricerca e ripresa
-                               ├── glossario
-                               └── presentazione nel browser
+assets/js/indice.js (dati statici)
+        │
+assets/js/strumenti.js
+ ├── presentazione nel browser
+ ├── glossario
+ └── ripresa della lettura
 ```
 
-Il primo passaggio avviene sul computer di chi aggiorna il sito. Il browser riceve già i dati pronti. Per questo la ricerca funziona anche aprendo i file offline.
-
-[Indice Python](strumenti/indice.py) legge il numero del capitolo, il titolo, il primo paragrafo dopo il titolo, l’immagine e le sezioni con un identificatore. Da `fonti.html` estrae anche le coppie termine e definizione. Salta il laboratorio, ordina i capitoli per numero e scrive l’oggetto JavaScript `atlante`.
-
-Lo script usa espressioni regolari che dipendono dalla struttura dell’HTML. Se cambi il tag del titolo o sposti la sintesi, verifica anche le espressioni in Python. Un errore come `NoneType ... is not subscriptable` può indicare che una ricerca non ha trovato il markup previsto. Correggi la pagina o il modello di estrazione prima di rigenerare il file.
+`assets/js/indice.js` è un file di dati statico: definisce l’oggetto `atlante` con `capitoli` (numero, titolo, sintesi, pagina, immagine, sezioni) e `termini` (le voci del glossario di `fonti.html`). Non viene più generato da uno script: se modifichi il titolo o la sintesi di un capitolo, aggiorna a mano la voce corrispondente.
 
 Il browser esegue gli script con `defer` dopo aver letto l’HTML e nell’ordine in cui compaiono. `indice.js` deve precedere [strumenti.js](assets/js/strumenti.js), che legge `atlante`. La presentazione usa le sintesi e le domande aperte. Il PDF è indipendente da questo processo.
 
-### Perché “etica” trova anche “Etica”
+### Perché “etica” corrisponde anche a “Etica”
 
 ```js
 const normalizza = testo => testo.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
 ```
 
-`NFD` separa le lettere dai segni diacritici. La sostituzione elimina i segni combinanti e `toLowerCase()` uniforma le maiuscole. La ricerca confronta le forme normalizzate e mostra il testo originale. Se il termine compare solo in una sezione, il risultato aggiunge al percorso il simbolo `#` seguito dall’identificatore della sezione.
-
-## Laboratorio, dalla scelta del soggetto alla frase
-
-Apri [laboratorio.js](assets/js/laboratorio.js) accanto a [laboratorio.html](pages/laboratorio.html). La funzione `distribuzione()` prepara i candidati, `mostraProbabilita()` disegna le barre e `aggiorna()` sincronizza frase, pulsanti e riepilogo.
-
-### 1. Selezione dei pesi
-
-```js
-const indice = campo('oscura').checked ? 3 : soggetto;
-```
-
-Il punto interrogativo sceglie quale valore assegnare. Se la casella è attiva si usa la quarta riga della tabella, con indice 3 perché gli array iniziano da zero. Altrimenti si usa la riga del soggetto selezionato. Nascondere il soggetto cambia quindi il calcolo oltre al testo visibile.
-
-L’array `storia` conserva i token estratti e la loro probabilità al momento della scelta. Quando è vuoto si sceglie un verbo. Dopo il verbo viene un articolo. Per il nome, il programma moltiplica i pesi del soggetto per quelli associati al verbo. Dopo tre scelte mostra il riepilogo. Il pulsante Indietro rimuove l’ultima voce con `pop()` e ricalcola le alternative.
-
-### 2. Temperatura e probabilità
-
-```js
-const valori = pesi.map(p => p ** (1 / Number(campo('temperatura').value)));
-const totale = valori.reduce((a,b) => a+b);
-```
-
-`map` trasforma ogni peso elevandolo a 1 diviso la temperatura. `reduce` somma i risultati. Dividendo ogni valore per il totale si ottengono probabilità che sommano a uno. La temperatura minima è positiva per evitare la divisione per zero.
-
-Con due pesi ipotetici 4 e 1 si vede l’effetto del cursore.
-
-| Temperatura | Valori trasformati | Probabilità del primo |
-| --- | --- | --- |
-| 0,5 | 16 e 1 | 16/17 ≈ 94% |
-| 1 | 4 e 1 | 4/5 = 80% |
-| 2 | 2 e 1 | 2/3 ≈ 67% |
-
-La temperatura modifica la distanza tra le probabilità. L’ordine dei candidati resta lo stesso. In un modello linguistico reale i punteggi derivano dalla rete. Qui partiamo da pesi positivi prestabiliti.
-
-### 3. Estrazione casuale
-
-```js
-let punto = Math.random();
-storia.push(candidati.find(c => (punto -= c.prob) < 0) ?? candidati.at(-1));
-```
-
-`Math.random()` produce un numero da zero incluso a uno escluso. `find` visita i candidati in ordine e sottrae la probabilità di ciascuno. Si ferma appena il residuo diventa negativo.
-
-Con un punto iniziale di 0,72 e probabilità 0,60, 0,22, 0,14 e 0,04, la prima sottrazione lascia 0,12. La seconda porta il residuo a −0,10. Vince il secondo candidato. Se gli arrotondamenti lasciano un piccolo residuo e `find` restituisce `undefined`, `??` seleziona l’ultimo elemento tramite `at(-1)`. Infine `push` registra il risultato.
-
-## Come funziona la rete animata
-
-[rete.js](assets/js/rete.js) sovrappone due elementi `canvas`. Il primo disegna una volta la sfera, i nodi e i filamenti. Il secondo cancella e ridisegna solo gli impulsi luminosi. In questo modo ogni fotogramma richiede molti meno calcoli.
-
-La funzione `superficie(u,v)` usa due angoli per individuare un punto sulla sfera. Varia il raggio tramite seno e coseno per dare alla superficie un andamento ondulato. La coordinata `z` distingue i punti vicini da quelli lontani, che vengono disegnati con minore opacità. È un’illustrazione della rete, indipendente dai calcoli del laboratorio.
-
-```js
-if (ora-ultimo<32) return;
-tempo += Math.min(60,ora-ultimo);
-```
-
-Il codice passa a `requestAnimationFrame` una funzione da eseguire prima del prossimo aggiornamento dello schermo. Se sono trascorsi meno di 32 millisecondi, la funzione salta il disegno. Il limite di 60 millisecondi impedisce agli impulsi di fare un salto molto grande quando si torna su una scheda inattiva.
-
-`IntersectionObserver` segnala se il disegno è visibile. Quando esce dallo schermo, `aggiorna()` annulla il fotogramma programmato. Alla riapparizione verifica anche la pausa scelta dall’utente. La preferenza di sistema per il movimento ridotto imposta la pausa iniziale.
+`NFD` separa le lettere dai segni diacritici. La sostituzione elimina i segni combinanti e `toLowerCase()` uniforma le maiuscole. Il glossario confronta le forme normalizzate dei termini e del testo dei paragrafi, così le sottolineature compaiono anche con accenti o maiuscole diverse.
 
 ## Dove si trova il codice
 
@@ -153,11 +85,8 @@ Il codice passa a `requestAnimationFrame` una funzione da eseguire prima del pro
 | `assets/css/fonts.css` | Caricamento dei font locali |
 | `assets/images/` | Illustrazioni e icona del sito |
 | `assets/css/strumenti.css` | Tema chiaro, finestre, grafici e animazioni |
-| `assets/css/atlante.css` | Navigazione, copertina, capitoli e laboratorio |
-| `assets/js/rete.js` | Disegno su canvas e animazione della rete in copertina |
-| `pages/laboratorio.html` e `assets/js/laboratorio.js` | Simulazione locale con pesi di esempio, separata dai capitoli indicizzati e dalle slide |
-| `assets/js/strumenti.js` | Navigazione interattiva, ricerca, presentazione, grafici e glossario |
-| `strumenti/indice.py` | Estrae i testi e il glossario dai capitoli per generare `assets/js/indice.js` |
+| `assets/css/atlante.css` | Navigazione, copertina e capitoli |
+| `assets/js/strumenti.js` | Navigazione interattiva, presentazione, grafici e glossario |
 | `404.html` | Pagina mostrata se un indirizzo è errato |
 | `.github/workflows/` | Controlli automatici e pubblicazione con GitHub Actions |
 
@@ -213,7 +142,7 @@ Le illustrazioni informative hanno un testo alternativo. Gli elementi `nav`, `ma
 
 1. Crea un branch `feature/` partendo da `main`.
 2. Modifica il capitolo in `pages/` oppure `index.html` se riguarda la homepage.
-3. Esegui `python3 strumenti/indice.py` e aggiungi al commit anche l’indice aggiornato. Controlla che testi e collegamenti siano leggibili anche da smartphone.
+3. Se cambi titolo o sintesi di un capitolo, aggiorna la voce corrispondente in `assets/js/indice.js`. Controlla che testi e collegamenti siano leggibili anche da smartphone.
 4. Fai il commit e apri una pull request verso `main`.
 5. Quando la versione è pronta, unisci la pull request dopo aver verificato i controlli.
 

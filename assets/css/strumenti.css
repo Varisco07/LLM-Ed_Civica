@@ -36,8 +36,8 @@ button:disabled { opacity:.62; cursor:default }
 button[aria-pressed=true],#cima { background:var(--accento); color:var(--su-accento); opacity:1 }
 #cima { position:fixed; z-index:4; bottom:1rem; right:1rem; border-radius:50%; width:46px; height:46px; padding:0; font-size:1.45rem; box-shadow:0 6px 24px #05102a44 }
 .strumenti button { font-size:.8rem; padding:.54rem .72rem }
-.laboratorio { padding-block:4rem }
-.percorsi { margin-top:1.6rem; display:grid; grid-template-columns:repeat(3,1fr); gap:1rem }
+.attivita { padding-block:4rem }
+.percorsi { margin-top:1.6rem; display:grid; grid-template-columns:repeat(2,1fr); gap:1rem }
 .percorsi a,#confronto { background:var(--superficie); border:1px solid var(--colore-bordi); border-radius:1rem; padding:clamp(1rem,3vw,2rem) }
 .percorsi a { text-decoration:none; font:600 1.3rem/1.25 var(--carattere-titoli) }
 .percorsi a:hover { border-color:var(--accento) }
@@ -54,11 +54,6 @@ body:has(dialog[open]) { overflow:hidden }
 dialog { background:var(--sfondo); color:var(--testo-principale); border:1px solid var(--colore-bordi); border-radius:1rem; padding:clamp(1rem,4vw,2.4rem); width:min(94vw,680px); max-height:88dvh; overscroll-behavior:contain }
 dialog::backdrop { background:#030813ca; backdrop-filter:blur(6px) }
 .chiudi { float:right }
-#ricerca h2 { font-size:2rem }
-#ricerca input { margin-top:1rem; width:100%; font-size:1rem; cursor:text }
-#conteggio { color:var(--testo-secondario); margin:1rem 0 }
-#risultati a { display:block; padding:.9rem 0; color:var(--accento); border-top:1px solid var(--colore-bordi); text-decoration:none; font-weight:600 }
-#risultati small { display:block; color:var(--testo-secondario); font-weight:400; overflow-wrap:anywhere }
 #schermo { width:100%; height:100dvh; max-height:100dvh; max-width:100%; border:0; border-radius:0 }
 #schermo[open] { display:flex; flex-direction:column; gap:1.5rem }
 #schermo .chiudi { align-self:flex-end }
