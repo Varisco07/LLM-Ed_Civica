@@ -61,7 +61,7 @@ assets/js/strumenti.js
  └── ripresa della lettura
 ```
 
-`assets/js/indice.js` è un file di dati statico: definisce l’oggetto `atlante` con `capitoli` (numero, titolo, sintesi, pagina, immagine, sezioni) e `termini` (le voci del glossario di `fonti.html`). Non viene più generato da uno script: se modifichi il titolo o la sintesi di un capitolo, aggiorna a mano la voce corrispondente.
+`assets/js/indice.js` è un file di dati statico: definisce l’oggetto `atlante` con `capitoli` (numero, titolo, sintesi, pagina, immagine, domanda) e `termini` (le voci del glossario di `fonti.html`). Non viene più generato da uno script: se modifichi il titolo, la sintesi o la domanda aperta di un capitolo, aggiorna a mano la voce corrispondente.
 
 Il browser esegue gli script con `defer` dopo aver letto l’HTML e nell’ordine in cui compaiono. `indice.js` deve precedere [strumenti.js](assets/js/strumenti.js), che legge `atlante`. La presentazione usa le sintesi e le domande aperte. Il PDF è indipendente da questo processo.
 
@@ -142,7 +142,7 @@ Le illustrazioni informative hanno un testo alternativo. Gli elementi `nav`, `ma
 
 1. Crea un branch `feature/` partendo da `main`.
 2. Modifica il capitolo in `pages/` oppure `index.html` se riguarda la homepage.
-3. Se cambi titolo o sintesi di un capitolo, aggiorna la voce corrispondente in `assets/js/indice.js`. Controlla che testi e collegamenti siano leggibili anche da smartphone.
+3. Se cambi titolo, sintesi o domanda aperta di un capitolo, aggiorna la voce corrispondente in `assets/js/indice.js`. Controlla che testi e collegamenti siano leggibili anche da smartphone.
 4. Fai il commit e apri una pull request verso `main`.
 5. Quando la versione è pronta, unisci la pull request dopo aver verificato i controlli.
 

@@ -32,7 +32,7 @@ for file in assets/js/*.js; do node --check "$file" || exit 1; done
 git diff --check
 ```
 
-`assets/js/indice.js` è un file di dati statico: contiene titoli, sintesi, sezioni e glossario usati da presentazione, glossario e ripresa della lettura. Se cambi il titolo o la sintesi di un capitolo, aggiorna a mano le voci corrispondenti. Il PDF è un file separato e va aggiornato a parte se cambiano le slide. Apri una pull request verso `main`. [GitHub Actions](https://github.com/Varisco07/LLM-Ed_Civica/actions) verifica pagine, percorsi, ancore e indice. Su `main` pubblica il sito su GitHub Pages dopo i controlli.
+`assets/js/indice.js` è un file di dati statico: contiene titoli, sintesi, domande aperte e definizioni usati da presentazione, glossario e ripresa della lettura. Se cambi il titolo, la sintesi o la domanda aperta di un capitolo, aggiorna a mano le voci corrispondenti. Il PDF è un file separato e va aggiornato a parte se cambiano le slide. Apri una pull request verso `main`. [GitHub Actions](https://github.com/Varisco07/LLM-Ed_Civica/actions) verifica pagine, percorsi, ancore e indice. Su `main` pubblica il sito su GitHub Pages dopo i controlli.
 
 ## Autori e materiali
 

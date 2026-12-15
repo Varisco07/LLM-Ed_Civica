@@ -81,8 +81,7 @@ const schede = [{titolo:'LLM ed Educazione Civica', sintesi:'Come impara una ret
 let posizione = 0;
 function mostraScheda(indice) {
   posizione = Math.max(0, Math.min(indice, schede.length-1));
-  const {titolo,sintesi,immagine,sezioni} = schede[posizione];
-  const domanda = sezioni?.find(([ancora]) => ancora === 'domanda')?.[1].match(/Domanda aperta\s*(.*\?)/)?.[1];
+  const {titolo,sintesi,immagine,domanda} = schede[posizione];
   trova('#diapositiva').innerHTML = `<div><p class="eyebrow">${posizione+1} / ${schede.length}</p>
     <h2></h2><p></p><strong></strong></div><img alt="" src="${percorso+immagineDelTema(immagine)}">`;
   trova('#diapositiva h2').textContent = titolo;
