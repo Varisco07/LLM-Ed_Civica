@@ -16,45 +16,13 @@ function setupLab(section){
   function choose(i){
    buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
    output.textContent=explain(i);
+   if(section.id==='esplora')section.querySelector('.dock').dataset.label=labels[i];
   }
   choose(start);
  }
- function drawLayers(active){
-  const graph=document.createElementNS('http://www.w3.org/2000/svg','svg');
-  graph.setAttribute('viewBox','0 0 420 125');
-  graph.setAttribute('aria-hidden','true');
-  for(let i=0;i<7;i++){
-   const x=30+i*60;
-   const group=document.createElementNS(graph.namespaceURI,'g');
-   group.setAttribute('transform','translate('+x+' 62)');
-   group.setAttribute('color',active===i?'#234bff':'#58678d');
-   group.onclick=()=>controls.querySelectorAll('button')[i].click();
-   function stroke(d){
-    const path=document.createElementNS(graph.namespaceURI,'path');
-    path.setAttribute('d',d);path.setAttribute('fill','none');
-    path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width',active===i?2:1);
-    group.append(path);
-   }
-   if(i<6)stroke('M21 0h18');
-   if(i===0||i===6){
-    for(let n=0;n<5;n++)stroke('M-18 '+(n*10-20)+'h'+(n===4?20:36));
-   }else if(i===1){
-    for(let n=-1;n<=1;n++)stroke('M-17 '+(n*25-8)+'h34v16h-34Z');
-   }else if(i===2||i===5){
-    for(let n=-2;n<=2;n++)stroke('M-18 '+n*14+'h'+(i===2?18+14*Math.sin(n*2):35/(n*n+1)));
-   }else if(i===3){
-    for(let n=-2;n<=2;n++)stroke('M-22 '+(n*15)+'l22 -10 22 10 -22 10Z');
-   }else{
-    for(let n=-2;n<=2;n++)for(let m=-1;m<=1;m++)stroke('M-17 '+n*16+'L17 '+m*30);
-   }
-   graph.append(group);
-  }
-  box.querySelector('svg')?.remove();
-  box.prepend(graph);
- }
  switch(section.id){
  case 'esplora':
- choices(['01 Input','02 Token','03 Embedding','04 Modello','05 Attention','06 Previsione','07 Risposta'],i=>{drawLayers(i);return [
+ choices(['01 Input','02 Token','03 Embedding','04 Modello','05 Attention','06 Previsione','07 Risposta'],i=>{section.dataset.phase=i;section.dispatchEvent(new Event("layerchange"));return [
  '«Il cielo è» entra come testo insieme alle istruzioni disponibili.',
  'Il tokenizer converte i frammenti in identificatori numerici.',
  'Ogni identificatore richiama un vettore. Il modello incorpora anche informazioni sulla posizione.',
@@ -171,6 +139,9 @@ function setupLab(section){
  }
  case 'contesto': {
   const queue=['Destinazione Roma','Partenza lunedì'];
+  const slots=document.createElement('ol');
+  slots.className='memory';slots.setAttribute('aria-hidden','true');
+  controls.append(slots);
   const messages=['Due persone','In treno','Rientro venerdì','Visita al museo','Pranzo al parco','Arrivo alle 10'];
   let n=0;
   const meter=document.createElement('progress');meter.max=4;meter.setAttribute('aria-label','Spazio occupato');
@@ -178,16 +149,28 @@ function setupLab(section){
   function refresh(){
    const lost=queue.length>4?queue.shift():'';
    meter.value=queue.length;
+   slots.replaceChildren();
+   for(let i=0;i<4;i++){
+    const slot=document.createElement('li');
+    slot.textContent=queue[i]||'—';
+    slots.append(slot);
+   }
    output.textContent=queue.length+'/4 · '+queue.join(' → ')+(lost?' · Fuori contesto: '+lost:'');
   }
   button('+ Messaggio',()=>{queue.push(messages[n++%messages.length]);refresh()});refresh();break;
  }
  case 'training': {
   let w=0;
+  const graph=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  graph.setAttribute('viewBox','0 0 360 136');
+  graph.setAttribute('aria-hidden','true');
+  graph.innerHTML='<path d="M20 6V115H338M20 61H338M20 7H338" stroke="currentColor" opacity=".3" fill="none"/><path d="M20 7Q178 223 336 7" stroke="var(--blue)" stroke-width="2.5" fill="none"/><g fill="currentColor" font-size="10"><text x="1" y="12">4</text><text x="1" y="65">2</text><text x="1" y="118">0</text><text x="17" y="133">0</text><text x="154" y="133">peso = 2</text><text x="332" y="133">4</text><text x="144" y="18">Errore</text></g><circle cx="20" cy="7" r="6" fill="var(--amber)" stroke="white"/>';
+  controls.append(graph);
   const meter=document.createElement('progress');meter.max=4;meter.setAttribute('aria-label','Errore di addestramento');
   controls.append(meter);
   function evaluateWeight(){
    meter.value=(w-2)**2;
+   graph.querySelector('circle').style.transform='translate('+(w*79)+'px,'+(108-27*meter.value)+'px)';
    output.textContent='Peso e previsione per x = 1: '+w.toFixed(3)+' su 2. Errore quadratico: '+meter.value.toFixed(5)+'. Prova su x = 3: '+(3*w).toFixed(3)+' su 6.';
   }
   button('Aggiorna il peso',()=>{w-=.5*(w-2);evaluateWeight()});evaluateWeight();break;
@@ -199,7 +182,12 @@ function setupLab(section){
   const statements=['Il lavoro è del 2017','Lo ha scritto Vaswani','Ha vinto il Nobel per il Transformer nel 2018'];
   const answers=['Corretto. La prima versione su arXiv risale a giugno 2017.','Incompleto. Ashish Vaswani è il primo di otto autori.','Inventato. Nessun Nobel del 2018 è stato assegnato per il Transformer.'];
   output.textContent='Controlla anno, elenco degli autori e premi.';
-  statements.forEach((text,i)=>button(text,()=>output.textContent=answers[i]));
+  statements.forEach((text,i)=>{
+   const claim=button(text,()=>{
+    controls.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',el===claim));
+    output.textContent=answers[i];
+   });
+  });
   const nobel=link.cloneNode();nobel.href='https://www.nobelprize.org/all-nobel-prizes-2018/';nobel.textContent='Premi del 2018 ↗';box.append(nobel);break;
  }
  case 'persone':

@@ -1,11 +1,11 @@
 :root:not(.chiaro) {
-  --sfondo:#060811;
-  --sfondo-sezioni:#090c17;
-  --superficie:#101423;
-  --colore-bordi:#272d40;
-  --testo-secondario:#b2b9cf;
-  --accento:#a7adff;
-  --ciano:#9caaff;
+  --sfondo:#050608;
+  --sfondo-sezioni:#0b0e13;
+  --superficie:#10161b;
+  --colore-bordi:#383d43;
+  --testo-secondario:#c2c7cb;
+  --accento:#ffb454;
+  --ciano:#55dde0;
   --su-accento:#070920;
 }
 :root { --carattere-titoli:'Inter',sans-serif }
@@ -20,7 +20,7 @@
 .primary a[aria-current] { color:var(--testo-principale) }
 .primary a[aria-current]::after {
   content:""; position:absolute; inset:auto 0 -.36rem; height:2px;
-  background:linear-gradient(90deg,#67cfff,#ac86ff); border-radius:4px;
+  background:var(--accento); border-radius:4px;
 }
 .strumenti { gap:4px }
 .strumenti button { background:transparent; border-radius:50%; width:42px; padding:0; border-color:transparent }
@@ -56,13 +56,13 @@
 .titoli { display:flex; align-items:center; justify-content:space-between }
 .titoli h2 { font-size:clamp(1.7rem,2.5vw,2.55rem); font-weight:630; letter-spacing:-.055em }
 .universe-grid { margin-top:1.5rem; gap:1.2rem }
-.universe { border-radius:18px; border-color:var(--colore-bordi); background:var(--superficie) }
+.universe { border-radius:0; border-color:var(--colore-bordi); background:var(--superficie) }
 .universe:hover { border-color:var(--accento) }
 .card-no,.card-arrow { top:1rem; border-radius:30px }
 .card-arrow { right:1rem }
 .card-no { left:1rem; padding:.45rem .7rem }
 .universe-body { padding:1.3rem }
-.chapter-head h1 { font-weight:650; letter-spacing:-.06em }
+.chapter-head h1 { font-weight:550; letter-spacing:-.063em }
 .chapter-hero { background:radial-gradient(ellipse at 76% 10%,#1b2045,transparent 60%),var(--sfondo-sezioni) }
 .chapter-art { border:1px solid var(--colore-bordi) }
 .chapter-section .button { margin-top:1rem }
@@ -113,4 +113,25 @@
 @media(max-width:370px) {
   /* Il logo resta il collegamento alla home. */
   .primary a:first-child { display:none }
+}
+
+/* Atlante e lettura dei capitoli */
+.brand img{width:1.55em;height:auto}
+.chiaro .brand img{filter:brightness(.08)}
+.location-0{--place:url(../images/viaggio/0.webp)}
+.location-1{--place:url(../images/viaggio/1.webp)}
+.location-2{--place:url(../images/viaggio/2.webp)}
+.location-3{--place:url(../images/viaggio/3.webp)}
+.location-4{--place:url(../images/viaggio/4.webp)}
+.location-5{--place:url(../images/viaggio/5.webp)}
+:root:not(.chiaro) .chapter-hero{background:linear-gradient(90deg,#06090df5,#070b10bc 66%,#070b1066),var(--place) center/cover}
+:root:not(.chiaro) .chapter-head p:not(.eyebrow){color:#e6e7ea}
+.chapter-head .chapter-art{border-radius:0}
+.crumb .backlink{border-right:1px solid var(--colore-bordi);padding-right:1.1rem;margin-right:.6rem;color:var(--accento)}
+:root:not(.chiaro) .copertina{background:linear-gradient(90deg,#080b11f5,#080b115e 70%),url(../images/viaggio/lago.webp) center/cover}
+.copertina h1 span,.chiaro .copertina h1 span{color:inherit;background:none;font:italic 1.06em/.95 Georgia,serif;letter-spacing:-.06em}
+.button.primary-button{background:var(--accento);border:0;color:var(--su-accento);box-shadow:none}
+@media(max-width:700px){
+ .copertina .shell{padding-bottom:7rem}
+ .crumb .backlink{flex-basis:100%;border:0;margin-bottom:.5rem}
 }

@@ -29,6 +29,7 @@ jobs:
           test -f assets/css/site.css
           node --check assets/js/viaggio.js
           node --check assets/js/lab.js
+          node --check assets/js/modello.js
           node --check assets/js/indice.js
           node --check assets/js/strumenti.js
 

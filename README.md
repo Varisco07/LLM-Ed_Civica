@@ -6,6 +6,14 @@ Apri [index.html](index.html). In **Esplora** scorri o usa le frecce in basso. L
 
 Per due schermi apri Indice → Apri regia, sposta la finestra sul monitor del relatore e avvia Presentazione nella finestra principale. La regia usa il riferimento diretto alla finestra della stessa origine. Richiede popup consentiti e non funziona tra computer diversi. Il timer parte all’apertura. Oscura / mostra copre lo schermo. Chiudendo la regia la copertura si disattiva.
 
+## Come esplorare il modello
+
+All’inizio scorri dal lago verso il modello oppure premi **Inizia il viaggio**. Seleziona un piano del solido o uno dei sette pulsanti. Ogni fase mostra cosa accade alla frase. Su telefono il testo segue il disegno. I due passaggi panoramici si attraversano scorrendo oppure si saltano con le frecce. Usa **Approfondisci** per raggiungere la versione completa del capitolo. Il collegamento **Torna al viaggio** riporta alla scena associata nella mappa.
+
+Il profilo Balanced limita la risoluzione del disegno. Cinematic aumenta il dettaglio. Lightweight mostra stati fermi. La preferenza di movimento ridotto del dispositivo viene rispettata. Le simulazioni lavorano nel browser su esempi didattici. Le frasi digitate restano nella pagina. Non serve un account o un servizio di intelligenza artificiale.
+
+Il percorso principale si trova in `index.html`. Le regole grafiche sono in `assets/css/viaggio.css`. Il disegno viene da `assets/js/modello.js`, gli esperimenti da `assets/js/lab.js` e la navigazione da `assets/js/viaggio.js`. Le immagini di scena e le alternative statiche sono in `assets/images/viaggio/`. Le figure dei capitoli conservano i due temi originali.
+
 ## Copia locale e GitHub Pages
 
 Estrai tutto lo ZIP, inclusa la cartella nascosta .github. Da questa cartella puoi usare un server statico, per esempio `python3 -m http.server 4173 --bind 127.0.0.1`, e aprire http://127.0.0.1:4173/ anche senza rete. Nessuna compilazione. Le sole fonti esterne richiedono internet. Il test locale è stato svolto via HTTP.

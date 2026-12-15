@@ -1,5 +1,36 @@
-# Origine · Il nodo di particelle si apre allo scorrimento.
-Ogni atto accosta domanda e prova, in colonna su mobile. Lo scorrimento avvicina la prova e lascia spazio alla successiva. In proiezione si procede a comando. In lettura le spiegazioni sono espanse. Controlli nativi anche da tastiera.
+# Dentro un LLM · Regia e storyboard
+
+## Tre riferimenti osservati
+
+Tempi approssimativi dei video del portatile. I filmati mostrano le interazioni dall’esterno. Il codice dei siti e le curve di movimento originali non sono visibili.
+
+- Nel primo video, tra 0 e 3 secondi, l’oggetto sul piano scuro si apre in verticale. I singoli ingredienti conservano la posizione relativa e si leggono su fondo chiaro. Intorno ai 4 secondi la scena diventa una composizione completa, poi compare un titolo molto grande. Nel viaggio, l’oggetto sospeso sul lago si apre in sette fasi numerate. Le linee seguono i pezzi anche durante la rotazione. Scegliendo una fase si sposta lo strato e cambia il testo. Proseguendo, i piani tornano insieme e si passa a un dettaglio del circuito su una pagina chiara.
+- Nel secondo video, tra 0 e 6 secondi, le montagne emergono da una foschia chiara. Tra 7 e 12 secondi l’inquadratura passa a un’imbarcazione e alla Terra. La luce diventa scura e poi ritorna tra gli alberi verso il secondo 15. Il viaggio alterna acqua, roccia, silicio, infrastrutture, città e bosco. Il campo si restringe sul paesaggio all’ingresso e sul corridoio dei server quando si parla del contesto.
+- Nel terzo video, nei primi 8 secondi si passa dalla città all’interno di un appartamento, con le parole in basso a sinistra. Fra 9 e 17 secondi i dettagli architettonici si alternano a pagine tipografiche, con caratteri di grande formato e accenti corsivi. Nel viaggio la camera avanza verso il centro dei server e della città. Nei due passaggi, il titolo esce mentre entra il laboratorio. «Token» e «Affidabilità» lasciano luce attorno al testo, con una fotografia disassata sul lato della prova.
+
+Nessun fotogramma dei riferimenti è incorporato nel sito. I luoghi sono illustrazioni generate, le superfici del modello sono disegnate nel browser. Le sette fasi rappresentano un percorso concettuale durante l’inferenza. Non corrispondono al numero di strati fisici di un processore o di blocchi di una rete. L’attenzione opera all’interno dei blocchi.
+
+## Movimento e accessibilità
+
+La domanda iniziale riguarda la prossima parola. Il testo «Il cielo è» diventa una sequenza, una serie di vettori e una scelta tra continuazioni. La seconda parte segue gli effetti della risposta su memoria, verifica e decisioni. La pagina usa lo scorrimento normale. Tornare indietro inverte la trasformazione. Il modello si orienta anche con il puntatore. Sul telefono si sposta sopra il titolo e le sette fasi restano disponibili come pulsanti.
+
+| Atto | Entrata, composizione e uscita | Prova |
+|---|---|---|
+| 00 Origine | Lago all’alba, oggetto sospeso, avvicinamento | Inizia il viaggio |
+| 01 Dentro il modello | Il paesaggio si oscura, il solido si apre e si ricompone | Sette fasi di inferenza |
+| 02 Linguaggio | Dettaglio del circuito su carta chiara | Frammenti selezionabili |
+| 03 Significato | Dalla scala dei circuiti alla vista aerea | Mappa di vettori con zoom |
+| 04 Relazioni | Restano i collegamenti, diagramma a sinistra | Pesi di attenzione |
+| 05 Generazione | Pagina chiara con barre proporzionali | Softmax e temperatura |
+| 06 Memoria | La camera avanza nel corridoio, la didascalia esce | Coda di quattro messaggi |
+| 07 Apprendimento | Sala server laterale, grafico in primo piano | Aggiornamento di un parametro |
+| 08 Affidabilità | Spazio illuminato, confronti a destra | Affermazioni con fonti |
+| 09 Cittadinanza | Dall’edificio al paesaggio urbano, titolo in basso | Responsabilità in quattro ambiti |
+| 10 Scelte | Il bosco sostituisce le luci urbane, chiusura sul dibattito | Tre scenari scolastici |
+
+In proiezione si procede su comando, con un atto alla volta. In lettura le spiegazioni sono espanse. La soluzione statica usa due immagini locali del modello e i controlli di fase. Senza JavaScript restano le domande, le spiegazioni apribili e i collegamenti. Le figure non comunicano dati indispensabili in modo esclusivamente visivo.
+
+## Schede degli atti e alternative testuali
 
 ### 01 esplora · Dentro il modello
 Come nasce una risposta? Segui una frase attraverso un modello linguistico. A ogni passaggio cambia la forma dell’informazione. Seleziona una fase del percorso. Alternativa lineare — Durante l’inferenza il modello usa i parametri appresi per calcolare una continuazione. Ripete il calcolo includendo ogni nuovo token, fino a un criterio di arresto. Eventuali ricerche in archivi richiedono strumenti aggiuntivi.
