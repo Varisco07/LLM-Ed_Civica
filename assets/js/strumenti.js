@@ -8,7 +8,7 @@ const {capitoli, termini} = atlante;
 trova('.top-row').insertAdjacentHTML('beforeend', `
   <div class="strumenti">
     <button id="cerca">Cerca</button>
-    <button id="presenta">▷ Presentazione</button>
+    <button id="presenta">Presentazione</button>
     <button id="tema"></button>
   </div>`);
 intestazione.insertAdjacentHTML('beforeend','<progress aria-label="Avanzamento della lettura" max="1" value="0"></progress>');
@@ -45,7 +45,7 @@ function impostaTema(chiaro) {
       elemento.setAttribute(attributo, immagineDelTema(elemento.dataset[attributo]));
     }
   }
-  trova('#tema').textContent = chiaro ? '☾ Scuro' : '☀ Chiaro';
+  trova('#tema').textContent = chiaro ? 'Scuro' : 'Chiaro';
   try { localStorage.setItem('tema', chiaro ? 'chiaro' : 'scuro'); } catch {}
 }
 let preferenza;
