@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fondamenti dell’intelligenza artificiale | LLM ed Educazione Civica</title>
-<meta name="description" content="Come fa un filtro antispam a riconoscere un messaggio sospetto che non ha mai visto?">
+<meta name="description" content="Come fa la posta elettronica a capire che una mail è spam?">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Fondamenti dell’intelligenza artificiale | LLM ed Educazione Civica">
-<meta property="og:description" content="Come fa un filtro antispam a riconoscere un messaggio sospetto che non ha mai visto?">
+<meta property="og:description" content="Come fa la posta elettronica a capire che una mail è spam?">
 <meta property="og:locale" content="it_IT">
 <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/fonts.css">
@@ -30,7 +30,7 @@
 <div>
 <p class="eyebrow">Capitolo 02 / 17</p>
 <h1>Fondamenti dell’intelligenza artificiale</h1>
-<p>Come fa un filtro antispam a riconoscere un messaggio sospetto che non ha mai visto?</p>
+<p>Come fa la posta elettronica a capire che una mail è spam?</p>
 </div>
 <img class="chapter-art" src="../assets/images/neural.svg" alt="Rete di nodi e connessioni" width="640" height="360">
 </div>
@@ -46,36 +46,36 @@
 </ol></nav></aside>
  <article class="reading"><section class="chapter-section" id="lettura-1"><p class="eyebrow">Essenziale</p>
 <h2>Come impara una macchina?</h2>
-<p>Un filtro può bloccare tutte le mail che contengono la parola “gratis”. Così, però, rischia di scartare anche l’invito a un corso gratuito. Con il machine learning possiamo partire da esempi di messaggi già classificati. Scegliamo un modello e un criterio per misurare gli errori. Durante l’addestramento, un algoritmo regola i parametri del modello, che può così imparare a combinare indizi come il mittente, le parole e i link.</p>
+<p>Potremmo scrivere un <code>if</code> che blocca tutte le mail con la parola “gratis”. Funzionerebbe anche troppo bene. Finirebbe nello spam pure l’invito della scuola a un corso gratis.</p>
 
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-deep">Deep learning · 2015</a><a href="../pages/fonti.html#src-sutton">Reinforcement Learning: An Introduction · 2018</a>
 </div></section><section class="chapter-section" id="lettura-2"><h2>Le reti neurali</h2>
-<p>Una rete neurale è formata da più strati di unità che elaborano numeri. Durante l’addestramento la rete confronta le proprie risposte con quelle attese e modifica i pesi, cioè i valori che regolano quanto conta ogni collegamento.</p>
+<p>Con il machine learning partiamo da esempi di mail già divise tra spam e posta normale. Una rete neurale elabora i dati in più strati. Durante l’addestramento, in base agli errori, cambiano i pesi che regolano quanto contano i collegamenti tra le varie unità.</p>
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-deep">Deep learning · 2015</a>
 </div></section><section class="chapter-section" id="lettura-3"><h2>Come si verifica se ha imparato?</h2>
-<p>Si prova il filtro su email che non ha mai visto. Se riconosce lo spam solo negli esempi già studiati, ha imparato troppo a memoria. Questo problema si chiama <strong>overfitting</strong>.</p>
+<p>La proviamo su altre mail. Se va benissimo sugli esempi usati per allenarla e male su quelli nuovi, potrebbe esserci <strong>overfitting</strong>. Un po’ come imparare a memoria gli esercizi e bloccarsi appena il prof cambia i dati.</p>
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-fc">Are Emergent Abilities of Large Language Models a Mirage? · 2023</a><a href="../pages/fonti.html#src-hope">Training Compute-Optimal Large Language Models · 2022</a>
 </div></section><section class="chapter-section" id="cronologia"><p class="eyebrow">Cronologia</p>
 <h2>Cronologia dell’IA</h2>
 <div class="timeline">
-<details><summary>1950 · Il gioco dell’imitazione</summary><p>Alan Turing rende operativa una domanda sul comportamento intelligente.</p>
+<details><summary>1950 · Il gioco dell’imitazione</summary><p>Alan Turing propone una prova. Riusciamo a distinguere una persona da una macchina scambiando solo messaggi scritti?</p>
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-turing">Computing Machinery and Intelligence · 1950</a>
-</div></details><details><summary>1956 · Dartmouth</summary><p>Un progetto estivo a Dartmouth contribuisce a consolidare il nome «intelligenza artificiale».</p>
+</div></details><details><summary>1956 · Dartmouth</summary><p>Al convegno di Dartmouth prende piede il termine “intelligenza artificiale”.</p>
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-dartmouth">A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence · 1955</a>
-</div></details><details><summary>2017 · Il Transformer</summary><p>L’attenzione diventa il meccanismo centrale di un’architettura per sequenze.</p>
+</div></details><details><summary>2017 · Il Transformer</summary><p>Viene presentato il Transformer, l’architettura alla base di molti chatbot di oggi.</p>
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-transformer">Attention Is All You Need · 2017</a>
-</div></details><details><summary>2022 · Istruzioni e feedback</summary><p>L’addestramento con preferenze umane migliora la capacità di seguire istruzioni nelle valutazioni degli autori.</p>
+</div></details><details><summary>2022 · Istruzioni e feedback</summary><p>I ricercatori usano le valutazioni delle persone per insegnare ai modelli a seguire meglio le istruzioni.</p>
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-instruct">Training language models to follow instructions with human feedback · 2022</a>
 </div></details>
 </div></section><section class="question chapter-section" id="domanda"><p class="eyebrow">Domanda aperta</p>
-<h2>Come metteresti alla prova il filtro con messaggi diversi da quelli usati per addestrarlo?</h2>
+<h2>Come proveresti il filtro su mail che non ha mai visto?</h2>
 <div class="refs related">
 <span>Concetti correlati</span><a href="llm.html">Dentro gli LLM</a><a href="uomo-macchina.html">Intelligenza umana e artificiale</a>
 </div></section><nav class="next-prev" aria-label="Capitoli adiacenti"><a href="../index.html"><span>← Torna all’inizio</span>Homepage</a><a href="llm.html"><span>Capitolo successivo →</span>Dentro gli LLM</a></nav></article>

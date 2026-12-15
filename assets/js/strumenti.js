@@ -207,12 +207,12 @@ if (trova('#confronto')) preparaGrafici(trova('#confronto'));
 
 function preparaQuiz(prova) {
   const domande = [
-    ['Che cosa prevede un LLM quando genera testo?', ['La fonte più affidabile','Il token successivo','Il voto del lettore'],1,'Il modello stima probabilità a partire dal contesto disponibile.'],
-    ['Un chatbot cita uno studio. Come controlli il dato?', ['Cerco il documento originale e confronto i risultati','Chiedo al chatbot di ripetersi','Controllo solo se il titolo sembra plausibile'],0,'Una citazione plausibile può essere inventata o riportata fuori contesto.'],
-    ['Che cosa misura l’ILO quando parla di esposizione all’IA generativa?', ['I licenziamenti previsti','I salari persi','La quota di occupazione esposta almeno in parte all’IA generativa'],2,'L’esposizione misura quali compiti possono cambiare. Il suo effetto sull’occupazione dipende anche dalle scelte delle imprese.'],
+    ['Che cosa prevede un LLM quando genera testo?', ['La fonte più affidabile','Il token successivo','Il voto del lettore'],1,'Il modello usa il testo che ha già letto per stimare quale token potrebbe venire dopo.'],
+    ['Un chatbot cita uno studio. Come controlli il dato?', ['Cerco il documento originale e confronto i risultati','Chiedo al chatbot di ripetersi','Controllo solo se il titolo sembra plausibile'],0,'Anche se il titolo sembra vero, il chatbot potrebbe aver inventato lo studio.'],
+    ['Che cosa misura l’ILO quando parla di esposizione all’IA generativa?', ['I licenziamenti previsti','I salari persi','Quanti lavoratori svolgono compiti che l’IA può fare almeno in parte'],2,'Un programma può aiutare un docente a preparare esercizi. Questo non vuol dire che possa gestire la classe al suo posto.'],
     ['Quale uso è normalmente ad alto rischio secondo l’AI Act?', ['Selezionare automaticamente i candidati da scartare','Cambiare il colore di una foto','Correggere la punteggiatura'],0,'La selezione automatizzata può incidere sull’accesso al lavoro. È inclusa nell’allegato III.'],
     ['Quale articolo della Costituzione richiama il principio di uguaglianza?', ['Articolo 41','Articolo 3','Articolo 35'],1,'L’articolo 3 riconosce pari dignità sociale e uguaglianza davanti alla legge.'],
-    ['Quando la supervisione umana è effettiva?', ['Quando una persona firma senza leggere','Quando il modello è veloce','Quando chi controlla può capire e correggere la decisione'],2,'Il controllo richiede competenze e la possibilità concreta di intervenire.']
+    ['Quando possiamo dire che una persona ha davvero il controllo?', ['Quando una persona firma senza leggere','Quando il modello è veloce','Quando chi controlla può capire e correggere la decisione'],2,'Se un assistente sta per spedire una mail al destinatario sbagliato, dobbiamo poter bloccare l’invio.']
   ];
   let punti = 0;
   function chiedi(indice) {

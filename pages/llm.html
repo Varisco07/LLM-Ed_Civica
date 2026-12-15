@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dentro gli LLM | LLM ed Educazione Civica</title>
-<meta name="description" content="Cosa succede tra il momento in cui premiamo Invio e la prima parola che compare sullo schermo?">
+<meta name="description" content="Scriviamo una domanda e premiamo Invio. Come fa il chatbot a costruire la risposta?">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dentro gli LLM | LLM ed Educazione Civica">
-<meta property="og:description" content="Cosa succede tra il momento in cui premiamo Invio e la prima parola che compare sullo schermo?">
+<meta property="og:description" content="Scriviamo una domanda e premiamo Invio. Come fa il chatbot a costruire la risposta?">
 <meta property="og:locale" content="it_IT">
 <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/fonts.css">
@@ -30,7 +30,7 @@
 <div>
 <p class="eyebrow">Capitolo 03 / 17</p>
 <h1>Dentro gli LLM</h1>
-<p>Cosa succede tra il momento in cui premiamo Invio e la prima parola che compare sullo schermo?</p>
+<p>Scriviamo una domanda e premiamo Invio. Come fa il chatbot a costruire la risposta?</p>
 </div>
 <img class="chapter-art" src="../assets/images/transformer.svg" alt="Flusso di connessioni tra due sequenze di token" width="640" height="360">
 </div>
@@ -46,21 +46,21 @@
 <li><a href="#domanda">Domanda aperta</a></li>
 </ol></nav></aside>
  <article class="reading"><section class="chapter-section" id="lettura-1"><h2>Come funziona un LLM?</h2>
-<p>Un LLM è un modello linguistico di grandi dimensioni. Divide il testo in <strong>token</strong>, che possono essere parole o parti di una parola. Per scrivere una risposta, calcola quali token potrebbero venire dopo, ne sceglie uno e ripete il procedimento.</p>
+<p>LLM sta per <em>Large Language Model</em>, cioè modello linguistico di grandi dimensioni. Il testo viene diviso in piccoli pezzi chiamati token. Un token può essere una parola o anche solo una parte. Il modello stima quanto è probabile ciascun token successivo. Ne viene scelto uno e il procedimento si ripete.</p>
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-transformer">Attention Is All You Need · 2017</a>
 </div></section><section class="chapter-section" id="lettura-2"><h2>Perché serve il contesto?</h2>
-<p>“Ho mangiato una pesca” e “Sono andato a pesca” usano la stessa parola con due significati diversi. Il meccanismo di attenzione del Transformer permette al modello di dare un peso diverso alle parole del contesto.</p>
+<p>In “ho mangiato una pesca” e “sono andato a pesca” la parola pesca è identica. A cambiare il significato sono le altre parole. Nei modelli basati sul Transformer, un meccanismo chiamato attenzione aiuta a capire quali parti della frase contano di più.</p>
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-transformer">Attention Is All You Need · 2017</a><a href="../pages/fonti.html#src-moe">Switch Transformers · 2022</a>
 </div></section><section class="chapter-section" id="lettura-3"><h2>Come impara e perché sbaglia</h2>
-<p>Durante l’addestramento il modello impara a prevedere il token successivo su grandi quantità di testo. Quando lo usiamo, può generare una frase convincente anche se contiene un errore. Per esempio, può inventare il titolo di un libro. Per questo conviene verificare le fonti che cita.</p>
+<p>Durante l’addestramento il modello fa pratica su grandi quantità di testo. Impara così bene a scrivere risposte plausibili che può inventarsi persino un libro con tanto di autore ed editore. Se dobbiamo citarlo in una ricerca, meglio controllare il catalogo della biblioteca.</p>
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-instruct">Training language models to follow instructions with human feedback · 2022</a><a href="../pages/fonti.html#src-transformer">Attention Is All You Need · 2017</a>
 </div></section><section class="chapter-section" id="flusso"><h2>Dal testo alla risposta</h2>
 <ol class="flow"><li>Domanda</li><li>Divisione in token</li><li>Analisi del contesto</li><li>Generazione della risposta</li></ol>
 </section><section class="question chapter-section" id="domanda"><p class="eyebrow">Domanda aperta</p>
-<h2>Il chatbot cita un articolo che non conosci. Come controlli che esista e che dica davvero quello che sostiene il chatbot?</h2>
+<h2>Un chatbot ti consiglia un libro per la tesina. Come controlli che esista davvero?</h2>
 <div class="refs related">
 <span>Concetti correlati</span><a href="fondamenti.html">Fondamenti dell’intelligenza artificiale</a><a href="infrastrutture.html">L’infrastruttura invisibile</a><a href="ai-safety.html">AI Safety</a>
 </div></section><nav class="next-prev" aria-label="Capitoli adiacenti"><a href="fondamenti.html"><span>← Capitolo precedente</span>Fondamenti dell’intelligenza artificiale</a><a href="uomo-macchina.html"><span>Capitolo successivo →</span>Intelligenza umana e artificiale</a></nav></article>
