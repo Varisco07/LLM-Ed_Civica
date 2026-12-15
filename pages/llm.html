@@ -46,21 +46,21 @@
 <li><a href="#domanda">Domanda aperta</a></li>
 </ol></nav></aside>
  <article class="reading"><section class="chapter-section" id="lettura-1"><h2>Come funziona un LLM?</h2>
-<p>Dietro molti chatbot c’è un LLM, un programma che impara da grandi quantità di testo. Scrive la risposta un pezzo alla volta. Ogni pezzo si chiama token e può essere anche solo una parte di una parola.</p>
+<p>Quando scriviamo a un chatbot, il modello divide il messaggio in piccoli pezzi chiamati token. Un token può essere una parola intera o solo una parte. Il modello usa i pezzi che ha già letto per scegliere come iniziare la risposta.</p>
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-transformer">Attention Is All You Need · 2017</a>
 </div></section><section class="chapter-section" id="lettura-2"><h2>Perché serve il contesto?</h2>
-<p>“Mangio una pesca” e “vado a pesca”. Come capiamo cosa vuol dire “pesca”? Guardiamo il verbo. Anche il modello dà più peso ad alcune parole della frase. Questo meccanismo si chiama attenzione.</p>
+<p>Leggiamo “mangio una pesca” e “vado a pesca”. La parola “pesca” è la stessa, ma dal verbo capiamo se si parla di un frutto o di un’attività. Anche il modello tiene conto delle parole intorno. Il sistema che gli permette di dare più importanza ad alcune parole si chiama attenzione.</p>
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-transformer">Attention Is All You Need · 2017</a><a href="../pages/fonti.html#src-moe">Switch Transformers · 2022</a>
 </div></section><section class="chapter-section" id="lettura-3"><h2>Come impara e perché sbaglia</h2>
-<p>Durante l’addestramento, il modello prova a prevedere come continua un testo. Confronta la previsione con il seguito originale e corregge i suoi calcoli. Ripete questa prova su moltissimi esempi.</p>
-<p>Il modello prova a scegliere un seguito che abbia senso. Può perfino inventare il titolo di un libro e il suo autore. Prima di citarlo, cerchiamolo nel catalogo di una biblioteca.</p>
+<p>Per imparare, il modello si esercita su tanti testi. Immaginiamo di coprire l’ultima parola di una frase e provare a indovinarla. Il modello fa qualcosa di simile. Ogni volta confronta la sua previsione con il testo originale e usa gli errori per migliorare.</p>
+<p>Una frase può suonare bene anche se è falsa. Per esempio, un chatbot può inventarsi il titolo di un libro e il nome di chi lo ha scritto. Prima di citarlo in una ricerca, controlliamo se esiste davvero nel catalogo di una biblioteca.</p>
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-instruct">Training language models to follow instructions with human feedback · 2022</a><a href="../pages/fonti.html#src-transformer">Attention Is All You Need · 2017</a>
 </div></section><section class="chapter-section" id="flusso"><h2>Dal testo alla risposta</h2>
-<p>Scriviamo “La capitale italiana è”. Il modello può scegliere “Roma” come seguito probabile. Poi rilegge anche il pezzo appena aggiunto per decidere se mettere un punto o continuare la frase.</p>
-<ol class="flow"><li>Domanda</li><li>Divisione in token</li><li>Analisi del contesto</li><li>Generazione della risposta</li></ol>
+<p>Scriviamo “La capitale italiana è”. Il modello può continuare con “Roma”. A quel punto tiene conto anche di “Roma” per scegliere cosa scrivere dopo. Ripete questo passaggio fino alla fine della risposta.</p>
+<ol class="flow"><li>Domanda</li><li>Divisione in token</li><li>Quali parole contano?</li><li>Risposta, un pezzo alla volta</li></ol>
 </section><section class="question chapter-section" id="domanda"><p class="eyebrow">Domanda aperta</p>
 <h2>Un chatbot ti consiglia un libro per la tesina. Come controlli che esista davvero?</h2>
 <div class="refs related">

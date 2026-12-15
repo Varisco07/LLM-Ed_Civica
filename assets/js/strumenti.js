@@ -177,11 +177,11 @@ preparaGlossario();
 
 function preparaGrafici(contenitore) {
   const confronti = [
-    ['Per reddito','Occupazione con almeno un grado di esposizione',
+    ['Per reddito','Quante persone fanno un lavoro che l’IA potrebbe cambiare?',
       [['Paesi a basso reddito',11],['Paesi ad alto reddito',34]]],
-    ['Per genere','Occupazione nella fascia di esposizione massima nel mondo',
+    ['Per genere','Nel mondo, quante persone fanno i lavori che l’IA potrebbe cambiare di più?',
       [['Donne',4.7],['Uomini',2.4]]],
-    ['Genere e reddito','Occupazione nella fascia di esposizione massima nei Paesi ad alto reddito',
+    ['Genere e reddito','Nei Paesi ad alto reddito, quante persone fanno i lavori che l’IA potrebbe cambiare di più?',
       [['Donne',9.6],['Uomini',3.5]]]
   ];
   contenitore.innerHTML = '<div class="comandi"></div><div id="barre" aria-live="polite"></div>';
@@ -209,9 +209,9 @@ if (trova('#confronto')) preparaGrafici(trova('#confronto'));
 function preparaQuiz(prova) {
   const domande = [
     ['Quando scrive, cosa prova a prevedere un LLM?', ['La fonte più affidabile','Il token successivo','Il voto del lettore'],1,'Il modello usa quello che ha già letto per scegliere il pezzo di testo successivo.'],
-    ['Un chatbot cita uno studio. Come controlli il dato?', ['Cerco il documento originale e confronto i risultati','Chiedo al chatbot di ripetersi','Controllo solo se il titolo sembra plausibile'],0,'Anche se il titolo sembra vero, il chatbot potrebbe aver inventato lo studio.'],
-    ['Che cosa misura l’ILO quando parla di esposizione all’IA generativa?', ['I licenziamenti previsti','I salari persi','Quanti lavoratori svolgono compiti che l’IA può fare almeno in parte'],2,'Un programma può aiutare un docente a preparare esercizi. Questo non vuol dire che possa gestire la classe al suo posto.'],
-    ['Quale uso è normalmente ad alto rischio secondo l’AI Act?', ['Selezionare automaticamente i candidati da scartare','Cambiare il colore di una foto','Correggere la punteggiatura'],0,'Un programma che scarta un curriculum può togliere a una persona la possibilità di fare un colloquio.'],
+    ['Un chatbot cita uno studio. Come controlli il dato?', ['Cerco il documento originale e confronto i risultati','Chiedo al chatbot di ripetersi','Guardo solo se il titolo sembra vero'],0,'Anche se il titolo sembra vero, il chatbot potrebbe aver inventato lo studio.'],
+    ['Quando l’ILO studia come l’IA può cambiare il lavoro, cosa conta?', ['I licenziamenti previsti','I salari persi','Quanti lavoratori svolgono compiti che l’IA può fare almeno in parte'],2,'Un programma può aiutare un docente a preparare esercizi. Questo non vuol dire che possa gestire la classe al suo posto.'],
+    ['Secondo l’AI Act, quale uso dell’IA è di solito ad alto rischio?', ['Decidere chi escludere da un colloquio','Cambiare il colore di una foto','Correggere la punteggiatura'],0,'Un programma che scarta un curriculum può togliere a una persona la possibilità di fare un colloquio.'],
     ['Quale articolo della Costituzione parla di uguaglianza?', ['Articolo 41','Articolo 3','Articolo 35'],1,'L’articolo 3 riconosce pari dignità sociale e uguaglianza davanti alla legge.'],
     ['Quando possiamo dire che una persona ha davvero il controllo?', ['Quando una persona firma senza leggere','Quando il modello è veloce','Quando chi controlla può capire e correggere la decisione'],2,'Se un assistente sta per spedire una mail al destinatario sbagliato, dobbiamo poter bloccare l’invio.']
   ];
