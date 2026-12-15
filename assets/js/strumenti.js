@@ -108,7 +108,7 @@ campo.oninput = cerca;
 trova('#cerca').onclick = () => { cerca(); trova('#ricerca').showModal(); campo.focus(); };
 
 const schermata = trova('#schermo');
-const schede = [{titolo:'LLM ed Educazione Civica', sintesi:'Quando l’IA ci aiuta a imparare e quando fa il lavoro al posto nostro?',immagine:'assets/images/hero.webp'}, ...capitoli];
+const schede = [{titolo:'LLM ed Educazione Civica', sintesi:'Un chatbot può scrivere un programma in pochi secondi. Partiamo da come costruisce la risposta per capire quando possiamo fidarci e cosa dobbiamo controllare noi.',immagine:'assets/images/hero.webp'}, ...capitoli];
 let posizione = 0;
 function mostraScheda(indice) {
   posizione = Math.max(0, Math.min(indice, schede.length-1));

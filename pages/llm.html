@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Come scrive un chatbot? | LLM ed Educazione Civica</title>
-<meta name="description" content="Scriviamo una domanda e premiamo Invio. Come fa il chatbot a costruire la risposta?">
+<meta name="description" content="LLM significa Large Language Model, cioè modello linguistico di grandi dimensioni. È il sistema che permette a molti chatbot di costruire una risposta in base a quello che scriviamo.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dentro gli LLM | LLM ed Educazione Civica">
-<meta property="og:description" content="Scriviamo una domanda e premiamo Invio. Come fa il chatbot a costruire la risposta?">
+<meta property="og:description" content="LLM significa Large Language Model, cioè modello linguistico di grandi dimensioni. È il sistema che permette a molti chatbot di costruire una risposta in base a quello che scriviamo.">
 <meta property="og:locale" content="it_IT">
 <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/fonts.css">
@@ -30,7 +30,7 @@
 <div>
 <p class="eyebrow">Capitolo 03 / 17</p>
 <h1>Come scrive un chatbot?</h1>
-<p>Scriviamo una domanda e premiamo Invio. Come fa il chatbot a costruire la risposta?</p>
+<p>LLM significa Large Language Model, cioè modello linguistico di grandi dimensioni. È il sistema che permette a molti chatbot di costruire una risposta in base a quello che scriviamo.</p>
 </div>
 <img class="chapter-art" src="../assets/images/transformer.svg" alt="Flusso di connessioni tra due sequenze di token" width="640" height="360">
 </div>
@@ -54,10 +54,12 @@
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-transformer">Attention Is All You Need · 2017</a><a href="../pages/fonti.html#src-moe">Switch Transformers · 2022</a>
 </div></section><section class="chapter-section" id="lettura-3"><h2>Come impara e perché sbaglia</h2>
+<p>Durante l’addestramento, il modello prova a prevedere come continua un testo. Confronta la previsione con il seguito originale e corregge i suoi calcoli. Ripete questa prova su moltissimi esempi.</p>
 <p>Il modello prova a scegliere un seguito che abbia senso. Può perfino inventare il titolo di un libro e il suo autore. Prima di citarlo, cerchiamolo nel catalogo di una biblioteca.</p>
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-instruct">Training language models to follow instructions with human feedback · 2022</a><a href="../pages/fonti.html#src-transformer">Attention Is All You Need · 2017</a>
 </div></section><section class="chapter-section" id="flusso"><h2>Dal testo alla risposta</h2>
+<p>Scriviamo “La capitale italiana è”. Il modello può scegliere “Roma” come seguito probabile. Poi rilegge anche il pezzo appena aggiunto per decidere se mettere un punto o continuare la frase.</p>
 <ol class="flow"><li>Domanda</li><li>Divisione in token</li><li>Analisi del contesto</li><li>Generazione della risposta</li></ol>
 </section><section class="question chapter-section" id="domanda"><p class="eyebrow">Domanda aperta</p>
 <h2>Un chatbot ti consiglia un libro per la tesina. Come controlli che esista davvero?</h2>
