@@ -1,6 +1,6 @@
 # LLM ed Educazione Civica
 
-Atlante in italiano dedicato all’intelligenza artificiale e ai suoi effetti su lavoro, economia e società. Comprende 16 pagine, cronologia, 18 schede professionali, 30 scenari futuri e 33 riferimenti bibliografici.
+Atlante in italiano dedicato all’intelligenza artificiale e ai suoi effetti su lavoro, economia e società. Comprende 16 pagine, cronologia, 18 schede professionali, 30 scenari futuri e 34 riferimenti bibliografici.
 
 ## Come aprire il sito
 
@@ -30,6 +30,7 @@ Per la struttura delle pagine e gli esempi di codice, leggi la [guida al codice]
 **Cerca** trova parole e frasi nei 15 capitoli. **Presentazione** parte dalla pagina corrente. Usa le frecce per cambiare diapositiva ed Esc per uscire. Il pulsante del tema alterna sfondo chiaro e scuro e salva la preferenza nel browser. La barra sotto il menu indica la posizione nella pagina. Tocca i termini sottolineati o raggiungili con Tab per leggere la definizione.
 
 - [Grafici ILO sul lavoro](pages/lavoro.html#grafici)
+- [Etica dell’IA e privacy](pages/societa.html#etica)
 - [AI Act e Costituzione](pages/societa.html#diritti)
 - [Quiz finale](pages/conclusioni.html#quiz)
 
