@@ -38,46 +38,20 @@
  <div class="shell chapter-layout">
 <aside class="chapter-aside"><nav aria-label="Indice del capitolo"><p class="eyebrow">In questo capitolo</p>
 <ol>
-<li><a href="#lettura-1">Dal wafer al data center</a></li>
+<li><a href="#lettura-1">I centri dati</a></li>
 <li><a href="#lettura-2">Addestramento e inferenza</a></li>
-<li><a href="#lettura-3">Chi può offrire calcolo?</a></li>
-<li><a href="#filiera">Due percorsi del calcolo</a></li>
+
 <li><a href="#domanda">Domanda aperta</a></li>
 </ol></nav></aside>
- <article class="reading"><section class="chapter-section" id="lettura-1"><p class="eyebrow">Essenziale</p>
-<h2>Dal wafer al data center</h2>
-<p>Per generare una risposta, il modello esegue molti calcoli su matrici di numeri. GPU e TPU sono chip progettati per svolgere molte di queste operazioni in parallelo. La memoria deve fornire abbastanza rapidamente i pesi del modello e i risultati intermedi, chiamati attivazioni. Se il chip passa gran parte del tempo ad aspettare i dati, aumentare la sua potenza di calcolo può fare poca differenza per chi attende la risposta.</p>
-<p>I data center combinano server, rete, alimentazione e raffreddamento. Il cloud rende queste risorse affittabili. Il carico elettrico e l’uso di acqua dipendono da sito, clima, rete e tecnologia di raffreddamento. Un confronto deve dichiarare se misura il singolo servizio o l’intera struttura.</p>
+ <article class="reading"><section class="chapter-section" id="lettura-1"><h2>I centri dati</h2>
+<p>Le richieste inviate a un chatbot online arrivano a un centro dati, dove lavorano molti computer. Le GPU sono processori capaci di svolgere tanti calcoli in parallelo. I server consumano energia e producono calore. Alcuni sistemi di raffreddamento usano anche acqua.</p>
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-iea">Energy and AI · 2025</a><a href="../pages/fonti.html#src-index">AI Index Report 2026 · 2026</a>
-</div></section><section class="chapter-section" id="lettura-2"><p class="eyebrow">Approfondimento</p>
-<h2>Addestramento e inferenza</h2>
-<details class="deep"><summary>Apri la spiegazione tecnica</summary><p>Nell’addestramento distribuito si possono ripartire gli esempi, gli strati, le matrici o gli esperti tra dispositivi. Le macchine sincronizzano risultati intermedi o gradienti. Il bilancio include dataset, preparazione dei dati, prove sperimentali, capacità occupata, personale e guasti. Una stima del puro calcolo lascia fuori parte di questi costi.</p>
-<p>In inferenza il prefill elabora il contesto iniziale e il decoding genera token uno alla volta. Riutilizzare le chiavi e i valori già calcolati riduce lavoro ma richiede memoria. Batching, lunghezza del contesto, precisione e requisito di latenza influenzano il costo di servizio.</p>
+</div></section><section class="chapter-section" id="lettura-2"><h2>Addestramento e inferenza</h2>
+<p>Durante l’addestramento il modello impara dagli esempi. Quando usa ciò che ha imparato per rispondere a una richiesta, si parla di inferenza. Anche questa fase consuma energia, soprattutto se le richieste sono milioni.</p>
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-transformer">Attention Is All You Need · 2017</a><a href="../pages/fonti.html#src-hope">Training Compute-Optimal Large Language Models · 2022</a><a href="../pages/fonti.html#src-quant">LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale · 2022</a><a href="../pages/fonti.html#src-index">AI Index Report 2026 · 2026</a>
-</div></details></section><section class="chapter-section" id="lettura-3"><p class="eyebrow">Evidenza scientifica</p>
-<h2>Chi può offrire calcolo?</h2>
-<p>Il rapporto Stanford AI Index 2026 documenta un ruolo rilevante dell’industria nello sviluppo dei modelli di frontiera. L’IEA studia la domanda elettrica dei data center e la relazione con reti e generazione. Queste fonti descrivono perimetri distinti. Quote di training, chip e capacità cloud richiedono dati separati.</p>
-<p>Nei servizi proprietari l’accesso può avvenire via interfaccia o API. Open-weight indica che i pesi sono distribuiti con una licenza da leggere. Dati, codice di addestramento e disponibilità di calcolo determinano in parte quanto lavoro sia replicabile.</p>
-<div class="refs">
-<span>Fonti</span><a href="../pages/fonti.html#src-index">AI Index Report 2026 · 2026</a><a href="../pages/fonti.html#src-iea">Energy and AI · 2025</a>
-</div></section><section class="chapter-section" id="filiera"><p class="eyebrow">Diagramma</p>
-<h2>Due percorsi del calcolo</h2>
-<h3>Addestramento</h3>
-<ol class="flow" aria-label="Sequenza dei passaggi">
-<li>Dataset</li>
-<li>Acceleratori e memoria</li>
-<li>Sincronizzazione in rete</li>
-<li>Checkpoint</li>
-</ol>
-<h3>Inferenza</h3>
-<ol class="flow" aria-label="Sequenza dei passaggi">
-<li>Richiesta</li>
-<li>Serving e prefill</li>
-<li>Cache e decoding</li>
-<li>Risposta</li>
-</ol></section><section class="question chapter-section" id="domanda"><p class="eyebrow">Domanda aperta</p>
+</div></section><section class="question chapter-section" id="domanda"><p class="eyebrow">Domanda aperta</p>
 <h2>Due servizi costano uguale. Quali dati chiederesti per confrontare il loro impatto ambientale?</h2>
 <div class="refs related">
 <span>Concetti correlati</span><a href="llm.html">Dentro gli LLM</a><a href="societa.html">Potere e società</a>

@@ -41,9 +41,9 @@ In `pages/futuro.html`, ogni anno è racchiuso in un elemento `details`. Il brow
 
 ```html
 <details class="deep">
-  <summary>2030</summary>
-  <h3>Progresso rallentato</h3>
-  <p>I sistemi migliorano nel testo ma conservano alti costi di verifica.</p>
+  <summary>2030 · Scuola</summary>
+  <h3>Scenario A</h3>
+  <p>Un tutor digitale propone esercizi diversi in base agli errori di ogni studente. Il docente controlla i progressi.</p>
 </details>
 ```
 

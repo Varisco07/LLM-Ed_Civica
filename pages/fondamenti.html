@@ -39,28 +39,23 @@
 <aside class="chapter-aside"><nav aria-label="Indice del capitolo"><p class="eyebrow">In questo capitolo</p>
 <ol>
 <li><a href="#lettura-1">Come impara una macchina?</a></li>
-<li><a href="#lettura-2">Dentro un neurone</a></li>
-<li><a href="#lettura-3">Generalizzare oltre gli esempi</a></li>
+<li><a href="#lettura-2">Le reti neurali</a></li>
+<li><a href="#lettura-3">Come si verifica se ha imparato?</a></li>
 <li><a href="#cronologia">Cronologia dell’IA</a></li>
 <li><a href="#domanda">Domanda aperta</a></li>
 </ol></nav></aside>
  <article class="reading"><section class="chapter-section" id="lettura-1"><p class="eyebrow">Essenziale</p>
 <h2>Come impara una macchina?</h2>
 <p>Un filtro può bloccare tutte le mail che contengono la parola “gratis”. Così, però, rischia di scartare anche l’invito a un corso gratuito. Con il machine learning possiamo partire da esempi di messaggi già classificati. Scegliamo un modello e un criterio per misurare gli errori. Durante l’addestramento, un algoritmo regola i parametri del modello, che può così imparare a combinare indizi come il mittente, le parole e i link.</p>
-<p>I primi filoni simbolici privilegiavano ricerca e rappresentazione esplicita di regole. I sistemi esperti codificavano decisioni di un dominio. I metodi statistici hanno spostato parte della costruzione del sistema verso la stima dai dati. Il deep learning combina più strati per apprendere rappresentazioni progressivamente trasformate.</p>
-<p>Nell’apprendimento supervisionato gli esempi hanno etichette o risultati attesi. Nel non supervisionato si cerca struttura, per esempio gruppi o rappresentazioni più compatte. Nell’apprendimento per rinforzo un agente sceglie azioni, riceve ricompense e mira a massimizzare il rendimento atteso nel tempo. La scelta dei dati e della ricompensa orienta quello che il sistema impara.</p>
+
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-deep">Deep learning · 2015</a><a href="../pages/fonti.html#src-sutton">Reinforcement Learning: An Introduction · 2018</a>
-</div></section><section class="chapter-section" id="lettura-2"><p class="eyebrow">Approfondimento</p>
-<h2>Dentro un neurone</h2>
-<details class="deep"><summary>Apri la spiegazione tecnica</summary><p>Un neurone calcola z = w₁x₁ + w₂x₂ + b. I pesi w modulano i contributi degli input, il bias b sposta la soglia e l’attivazione g(z) introduce non linearità. Senza questa proprietà, impilare strati lineari equivale ancora a una trasformazione affine. A parità di input positivo, cambiare il segno del suo peso inverte il contributo di quell’input alla somma.</p>
-<p>Una funzione di perdita L misura lo scarto fra predizione e obiettivo. La backpropagation usa la regola della catena per calcolare le derivate a partire dall’uscita. Il gradient descent modifica ogni parametro θ con θ ← θ − η∇L(θ), dove η controlla la dimensione del passo. Con minibatch, la stima del gradiente varia in base agli esempi.</p>
+</div></section><section class="chapter-section" id="lettura-2"><h2>Le reti neurali</h2>
+<p>Una rete neurale è formata da più strati di unità che elaborano numeri. Durante l’addestramento la rete confronta le proprie risposte con quelle attese e modifica i pesi, cioè i valori che regolano quanto conta ogni collegamento.</p>
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-deep">Deep learning · 2015</a>
-</div></details></section><section class="chapter-section" id="lettura-3"><p class="eyebrow">Limiti</p>
-<h2>Generalizzare oltre gli esempi</h2>
-<p>Valutiamo le prestazioni su dati separati dall’addestramento. L’overfitting si manifesta quando un modello sfrutta dettagli del campione che non si ripetono altrove. Un nuovo ospedale, un altro dialetto o un sensore differente possono produrre un cambio di distribuzione anche quando la valutazione iniziale è buona.</p>
-<p>Una capacità può sembrare emergere improvvisamente se il test dà credito soltanto per una risposta interamente corretta. Metriche continue possono mostrare un miglioramento più graduale. Più calcolo può aiutare, ma memoria, dati appropriati, energia e qualità della valutazione sono vincoli distinti.</p>
+</div></section><section class="chapter-section" id="lettura-3"><h2>Come si verifica se ha imparato?</h2>
+<p>Si prova il filtro su email che non ha mai visto. Se riconosce lo spam solo negli esempi già studiati, ha imparato troppo a memoria. Questo problema si chiama <strong>overfitting</strong>.</p>
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-fc">Are Emergent Abilities of Large Language Models a Mirage? · 2023</a><a href="../pages/fonti.html#src-hope">Training Compute-Optimal Large Language Models · 2022</a>
 </div></section><section class="chapter-section" id="cronologia"><p class="eyebrow">Cronologia</p>
@@ -72,21 +67,12 @@
 </div></details><details><summary>1956 · Dartmouth</summary><p>Un progetto estivo a Dartmouth contribuisce a consolidare il nome «intelligenza artificiale».</p>
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-dartmouth">A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence · 1955</a>
-</div></details><details><summary>1986 · Reti multistrato</summary><p>Il lavoro sulla backpropagation contribuisce a rendere pratico l’addestramento di reti con rappresentazioni interne.</p>
-<div class="refs">
-<span>Fonti</span><a href="../pages/fonti.html#src-deep">Deep learning · 2015</a>
-</div></details><details><summary>2012 · Visione con deep learning</summary><p>Le reti profonde addestrate su grandi raccolte di immagini mostrano progressi nella classificazione.</p>
-<div class="refs">
-<span>Fonti</span><a href="../pages/fonti.html#src-deep">Deep learning · 2015</a>
 </div></details><details><summary>2017 · Il Transformer</summary><p>L’attenzione diventa il meccanismo centrale di un’architettura per sequenze.</p>
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-transformer">Attention Is All You Need · 2017</a>
 </div></details><details><summary>2022 · Istruzioni e feedback</summary><p>L’addestramento con preferenze umane migliora la capacità di seguire istruzioni nelle valutazioni degli autori.</p>
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-instruct">Training language models to follow instructions with human feedback · 2022</a>
-</div></details><details><summary>2025 · Inferenza e verifica</summary><p>Studi sul calcolo all’inferenza mostrano vantaggi in problemi selezionati e una dipendenza dal verificatore.</p>
-<div class="refs">
-<span>Fonti</span><a href="../pages/fonti.html#src-llmcompute">Scaling LLM Test-Time Compute Optimally · 2025</a>
 </div></details>
 </div></section><section class="question chapter-section" id="domanda"><p class="eyebrow">Domanda aperta</p>
 <h2>Come metteresti alla prova il filtro con messaggi diversi da quelli usati per addestrarlo?</h2>

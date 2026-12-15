@@ -57,7 +57,7 @@ function aggiornaLettura() {
   const distanza = radice.scrollHeight - innerHeight;
   trova('.top progress').value = distanza > 0 ? scrollY / distanza : 1;
   trova('#cima').hidden = scrollY < 400;
-  trova('#definizione').hidden = true;
+  if (!document.querySelector('.termine:hover')) trova('#definizione').hidden = true;
 }
 addEventListener('scroll', aggiornaLettura, {passive:true});
 addEventListener('resize', aggiornaLettura);
@@ -209,7 +209,7 @@ function preparaQuiz(prova) {
   const domande = [
     ['Che cosa prevede un LLM quando genera testo?', ['La fonte più affidabile','Il token successivo','Il voto del lettore'],1,'Il modello stima probabilità a partire dal contesto disponibile.'],
     ['Un chatbot cita uno studio. Come controlli il dato?', ['Cerco il documento originale e confronto i risultati','Chiedo al chatbot di ripetersi','Controllo solo se il titolo sembra plausibile'],0,'Una citazione plausibile può essere inventata o riportata fuori contesto.'],
-    ['Cosa indica il 34% stimato dall’ILO per i Paesi ad alto reddito?', ['I licenziamenti previsti','I salari persi','La quota di occupazione esposta almeno in parte all’IA generativa'],2,'L’esposizione misura quali compiti possono cambiare. Il suo effetto sull’occupazione dipende anche dalle scelte delle imprese.'],
+    ['Che cosa misura l’ILO quando parla di esposizione all’IA generativa?', ['I licenziamenti previsti','I salari persi','La quota di occupazione esposta almeno in parte all’IA generativa'],2,'L’esposizione misura quali compiti possono cambiare. Il suo effetto sull’occupazione dipende anche dalle scelte delle imprese.'],
     ['Quale uso è normalmente ad alto rischio secondo l’AI Act?', ['Selezionare automaticamente i candidati da scartare','Cambiare il colore di una foto','Correggere la punteggiatura'],0,'La selezione automatizzata può incidere sull’accesso al lavoro. È inclusa nell’allegato III.'],
     ['Quale articolo della Costituzione richiama il principio di uguaglianza?', ['Articolo 41','Articolo 3','Articolo 35'],1,'L’articolo 3 riconosce pari dignità sociale e uguaglianza davanti alla legge.'],
     ['Quando la supervisione umana è effettiva?', ['Quando una persona firma senza leggere','Quando il modello è veloce','Quando chi controlla può capire e correggere la decisione'],2,'Il controllo richiede competenze e la possibilità concreta di intervenire.']

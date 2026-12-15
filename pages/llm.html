@@ -38,58 +38,28 @@
  <div class="shell chapter-layout">
 <aside class="chapter-aside"><nav aria-label="Indice del capitolo"><p class="eyebrow">In questo capitolo</p>
 <ol>
-<li><a href="#lettura-1">Da una frase a una distribuzione</a></li>
-<li><a href="#lettura-2">Query, Key e Value</a></li>
-<li><a href="#lettura-3">Addestrare, adattare, eseguire</a></li>
-<li><a href="#lettura-4">Estendere il modello</a></li>
-<li><a href="#flusso">Il percorso di una richiesta</a></li>
+<li><a href="#lettura-1">Come funziona un LLM?</a></li>
+<li><a href="#lettura-2">Perché serve il contesto?</a></li>
+<li><a href="#lettura-3">Come impara e perché sbaglia</a></li>
+
+<li><a href="#flusso">Dal testo alla risposta</a></li>
 <li><a href="#domanda">Domanda aperta</a></li>
 </ol></nav></aside>
- <article class="reading"><section class="chapter-section" id="lettura-1"><p class="eyebrow">Essenziale</p>
-<h2>Da una frase a una distribuzione</h2>
-<p>“Il cane segue il gatto” e “Il gatto segue il cane” contengono le stesse parole, ma chi segue chi? Per elaborare una frase, il tokenizer la divide in unità chiamate token, che possono essere parole intere, parti di parola o anche singoli byte. A ogni token corrisponde un numero identificativo. Il modello usa quel numero per recuperare un vettore di valori appresi, detto embedding. Tiene conto anche della posizione dei token, che in questo esempio cambia il senso della frase.</p>
-<p>Nei Transformer autoregressivi l’input attraversa blocchi di attenzione causale e reti feed-forward, con connessioni residue e normalizzazione. La maschera causale impedisce a una posizione di leggere token futuri durante l’addestramento. I logit dell’ultima posizione diventano una distribuzione. Si seleziona un token, lo si aggiunge al contesto e si ripete fino al criterio di arresto. La finestra di contesto è il numero di token che possono essere considerati in una richiesta.</p>
+ <article class="reading"><section class="chapter-section" id="lettura-1"><h2>Come funziona un LLM?</h2>
+<p>Un LLM è un modello linguistico di grandi dimensioni. Divide il testo in <strong>token</strong>, che possono essere parole o parti di una parola. Per scrivere una risposta, calcola quali token potrebbero venire dopo, ne sceglie uno e ripete il procedimento.</p>
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-transformer">Attention Is All You Need · 2017</a>
-</div></section><section class="chapter-section" id="lettura-2"><p class="eyebrow">Approfondimento</p>
-<h2>Query, Key e Value</h2>
-<details class="deep"><summary>Apri la spiegazione tecnica</summary><p>Con la matrice delle rappresentazioni X, apprendiamo proiezioni separate Q = XWᵩ, K = XWₖ e V = XWᵥ. Il prodotto qᵢ·kⱼ misura compatibilità. Dividere per √dₖ riduce la crescita tipica dell’ampiezza dei punteggi. La softmax normalizza ogni riga e il risultato miscela i vettori Value. Più teste eseguono proiezioni diverse in parallelo e una proiezione finale combina i risultati.</p>
-<p>Il Transformer originale usa codifiche posizionali sinusoidali. Altre architetture incorporano relazioni posizionali nell’attenzione. Nei Mixture of Experts un router indirizza ogni token a un sottoinsieme dei blocchi feed-forward, aumentando il numero totale di parametri senza attivarli tutti per token. Una mappa di attenzione mostra una parte del calcolo e da sola non spiega causalmente l’intera risposta.</p>
+</div></section><section class="chapter-section" id="lettura-2"><h2>Perché serve il contesto?</h2>
+<p>“Ho mangiato una pesca” e “Sono andato a pesca” usano la stessa parola con due significati diversi. Il meccanismo di attenzione del Transformer permette al modello di dare un peso diverso alle parole del contesto.</p>
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-transformer">Attention Is All You Need · 2017</a><a href="../pages/fonti.html#src-moe">Switch Transformers · 2022</a>
-</div></details></section><section class="chapter-section" id="lettura-3"><p class="eyebrow">Evidenza scientifica</p>
-<h2>Addestrare, adattare, eseguire</h2>
-<p>Il pretraining autoregressivo usa il token successivo come obiettivo. Il fine-tuning aggiorna un modello esistente usando dati per un dominio o compito. L’instruction tuning è addestramento su coppie istruzione-risposta. In una forma di RLHF, valutatori confrontano risposte, si addestra un modello di ricompensa e si adatta la politica del modello. Preferenze espresse da valutatori e correttezza fattuale possono divergere.</p>
-<p>In inferenza, la temperatura T modifica i logit prima della softmax. Valori più alti appiattiscono la distribuzione. Il sampling estrae un token, mentre la selezione greedy prende il massimo. Top-k limita ai k candidati più probabili. Top-p conserva il più piccolo insieme ordinato che raggiunge la massa di probabilità richiesta.</p>
+</div></section><section class="chapter-section" id="lettura-3"><h2>Come impara e perché sbaglia</h2>
+<p>Durante l’addestramento il modello impara a prevedere il token successivo su grandi quantità di testo. Quando lo usiamo, può generare una frase convincente anche se contiene un errore. Per esempio, può inventare il titolo di un libro. Per questo conviene verificare le fonti che cita.</p>
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-instruct">Training language models to follow instructions with human feedback · 2022</a><a href="../pages/fonti.html#src-transformer">Attention Is All You Need · 2017</a>
-</div></section><section class="chapter-section" id="lettura-4"><p class="eyebrow">Approfondimento</p>
-<h2>Estendere il modello</h2>
-<details class="deep"><summary>Apri la spiegazione tecnica</summary><p>Le scaling laws descrivono relazioni empiriche fra perdita, parametri, dati e calcolo in regimi osservati. Proiettare oltre quei regimi richiede cautela. Il test-time compute usa più lavoro durante la risposta, per esempio campioni aggiuntivi o una ricerca guidata da un verificatore. Alcuni modelli di ragionamento sono addestrati a produrre soluzioni in più passi. Un testo esplicativo non permette di ricostruire con certezza i processi interni.</p>
-<p>La distillazione addestra uno studente sui segnali di un modello insegnante. La quantizzazione riduce la precisione numerica dei pesi o delle attivazioni, con effetti su memoria e accuratezza da misurare. Un modello multimodale associa rappresentazioni di più tipi di dati, come immagini e testo. Con RAG si recuperano documenti prima della generazione. La memoria esterna conserva informazioni oltre una sessione o una finestra. Il tool calling chiede a un programma esterno di svolgere un’operazione autorizzata. Nei sistemi multiagente, componenti diversi si scambiano risultati, moltiplicando anche i punti di possibile errore.</p>
-<div class="refs">
-<span>Fonti</span><a href="../pages/fonti.html#src-scaling">Scaling Laws for Neural Language Models · 2020</a><a href="../pages/fonti.html#src-hope">Training Compute-Optimal Large Language Models · 2022</a><a href="../pages/fonti.html#src-llmcompute">Scaling LLM Test-Time Compute Optimally · 2025</a><a href="../pages/fonti.html#src-hinton">Distilling the Knowledge in a Neural Network · 2015</a><a href="../pages/fonti.html#src-quant">LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale · 2022</a><a href="../pages/fonti.html#src-clip">Learning Transferable Visual Models From Natural Language Supervision · 2021</a><a href="../pages/fonti.html#src-rag">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks · 2020</a><a href="../pages/fonti.html#src-tool">Toolformer: Language Models Can Teach Themselves to Use Tools · 2023</a>
-</div></details></section><section class="chapter-section" id="flusso"><p class="eyebrow">Diagramma</p>
-<h2>Il percorso di una richiesta</h2>
-<ol class="flow" aria-label="Sequenza dei passaggi">
-<li>Input</li>
-<li>Tokenizzazione</li>
-<li>Embedding</li>
-<li>Transformer</li>
-<li>Logit e probabilità</li>
-<li>Scelta del token</li>
-<li>Nuovo contesto</li>
-</ol>
-<div class="formula">Attention(Q,K,V) = softmax(QKᵀ / √dₖ) V</div>
-<p>La softmax divide ogni esponenziale per la somma della riga. I coefficienti della riga moltiplicano i rispettivi Value prima della somma.</p>
-<pre><code>contesto = tokenizza(testo)
-finché restano spazio e token da generare:
-    logit = transformer(contesto).ultima_posizione
-    p = softmax(logit / temperatura)
-    prossimo = campiona(p)
-    se prossimo è il token di fine: interrompi
-    aggiungi prossimo al contesto
-restituisci decodifica(token_generati)</code></pre></section><section class="question chapter-section" id="domanda"><p class="eyebrow">Domanda aperta</p>
+</div></section><section class="chapter-section" id="flusso"><h2>Dal testo alla risposta</h2>
+<ol class="flow"><li>Domanda</li><li>Divisione in token</li><li>Analisi del contesto</li><li>Generazione della risposta</li></ol>
+</section><section class="question chapter-section" id="domanda"><p class="eyebrow">Domanda aperta</p>
 <h2>Il chatbot cita un articolo che non conosci. Come controlli che esista e che dica davvero quello che sostiene il chatbot?</h2>
 <div class="refs related">
 <span>Concetti correlati</span><a href="fondamenti.html">Fondamenti dell’intelligenza artificiale</a><a href="infrastrutture.html">L’infrastruttura invisibile</a><a href="ai-safety.html">AI Safety</a>
