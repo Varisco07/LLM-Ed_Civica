@@ -14,21 +14,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-
-
-      - name: Prepara il sito
-        run: |
-          # Ogni versione carica i propri fogli di stile e script.
-          sed -Ei "s/\.(css|js)\"/.\1?v=${GITHUB_SHA}\"/g" index.html atlante.html pages/*.html
-
       - uses: actions/upload-pages-artifact@v3
         with:
-          name: github-pages-${{ github.run_attempt }}
           path: .
-
-      - name: Attendi la registrazione del pacchetto su GitHub
-        run: sleep 10
-
-      - name: Pubblica su GitHub Pages
-        id: deployment
+      - id: deployment
         uses: actions/deploy-pages@v4
