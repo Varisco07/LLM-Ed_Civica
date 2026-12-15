@@ -178,3 +178,11 @@
   .pannello h2 { font-size:1.1rem }
   #frase span { font-size:.9rem }
 }
+@media(min-width:821px) and (max-width:1120px) {
+  .primary { gap:.85rem }
+  .primary a { font-size:.84rem }
+}
+@media(max-width:370px) {
+  /* Il logo resta il collegamento alla home. */
+  .primary a:first-child { display:none }
+}
