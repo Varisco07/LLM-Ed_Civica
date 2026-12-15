@@ -1,38 +1,46 @@
 # LLM ed Educazione Civica
 
-Atlante in italiano dedicato all’intelligenza artificiale e ai suoi effetti su lavoro, economia e società. Comprende 18 pagine, cronologia, 6 schede professionali, 6 scenari futuri e 27 riferimenti bibliografici.
+**[Apri il sito](https://varisco07.github.io/LLM-Ed_Civica/) · [Prova il laboratorio](https://varisco07.github.io/LLM-Ed_Civica/pages/laboratorio.html) · [Scarica le slide](https://varisco07.github.io/LLM-Ed_Civica/assets/presentazione.pdf)**
 
-## Come aprire il sito
+Come fa una rete neurale a imparare dai dati? Perché una risposta convincente può essere falsa? Chi risponde delle decisioni prese con l’IA? Il progetto della classe **5Bi** collega il funzionamento dei modelli linguistici alle conseguenze del loro uso a scuola, sul lavoro e nella società.
 
-Estrai lo ZIP e apri `index.html` nel browser. Il sito è composto da pagine HTML, fogli di stile CSS, script JavaScript, immagini e font locali. Le sezioni espandibili usano il controllo HTML `details`.
+## Percorsi di lettura
 
-## Come modificare i contenuti
+| Percorso | Capitoli |
+| --- | --- |
+| Le basi | [Apprendimento](pages/fondamenti.html) · [Verifica degli errori](pages/uomo-macchina.html) · [Coscienza](pages/coscienza.html) · [Ruolo umano](pages/umanita.html) |
+| I chatbot | [Modelli linguistici](pages/llm.html) · [AGI e ASI](pages/agi-asi.html) · [Infrastrutture](pages/infrastrutture.html) · [Sicurezza](pages/ai-safety.html) |
+| Etica e società | [Etica e privacy](pages/etica.html) · [Diritti e AI Act](pages/societa.html) · [Lavoro](pages/lavoro.html) · [Economia](pages/economia.html) |
+| Futuro e risorse | [Scenari](pages/futuro.html) · [Competenze](pages/competenze.html) · [Conclusioni e dibattito](pages/conclusioni.html) · [Fonti e glossario](pages/fonti.html) |
 
-- `index.html` contiene la homepage e l’indice generale.
-- [Laboratorio](pages/laboratorio.html) simula la generazione di una frase con pesi didattici locali. Si può cambiare il soggetto, nasconderlo e regolare la temperatura.
-- `pages/` contiene i capitoli. Fonti e glossario si trovano in `pages/fonti.html`.
-- `assets/css/site.css` contiene gli stili condivisi.
-- `assets/images/` e `assets/fonts/` contengono le risorse grafiche e tipografiche. Attribuzioni in `CREDITS.md`.
+## Un esperimento da fare in classe
 
-## Git e controlli automatici
+Nel [laboratorio](https://varisco07.github.io/LLM-Ed_Civica/pages/laboratorio.html) passa da **Il gatto** a **Il cuoco**. Quale verbo diventa più probabile? Nascondi il soggetto e ripeti la prova. Ora il simulatore dispone dello stesso contesto in entrambi i casi. Modifica la temperatura e genera tre token per vedere come cambia la frase.
 
-Per sviluppare, crea un ramo `feature/` da `main` e apri una pull request verso `main`. Il workflow `check.yml` controlla i file e i collegamenti locali sulle pull request verso `main` e sui push ai rami `feature/**`. Su `main`, `pages.yml` richiama gli stessi controlli.
+La simulazione usa un vocabolario piccolo e pesi scelti a mano. Il browser calcola le probabilità ed estrae i token localmente. Nessuna richiesta viene inviata a un modello esterno.
 
-## Pubblicazione su GitHub Pages
+## Uso offline
 
-Il repository è pubblico. Nelle impostazioni di GitHub Pages, la sorgente selezionata è **GitHub Actions**.
+Scarica il repository come ZIP, estrailo e apri `index.html`. Mantieni insieme le cartelle `pages` e `assets`. Il sito usa HTML, CSS, JavaScript e font locali. Per consultare le fonti esterne serve una connessione.
 
-A ogni push su `main`, il workflow verifica i collegamenti e pubblica le pagine HTML, le risorse e i crediti dalla cartella temporanea `_site`. Per avviarlo manualmente, seleziona **Actions → Verifica e pubblica su GitHub Pages → Run workflow** sul ramo `main`. Il collegamento al sito compare al termine della pubblicazione.
+- **Cerca** trova termini nei 16 capitoli e porta alla sezione pertinente.
+- **Presentazione** apre le slide dal capitolo corrente. Usa le frecce per navigare ed Esc per uscire.
+- **Tema e ripresa della lettura** salvano le preferenze nel browser quando la memoria locale è disponibile.
 
-Per la struttura delle pagine e gli esempi di codice, leggi la [guida al codice](GUIDA-CODICE.md).
+## Sviluppo e pubblicazione
 
-## Strumenti di lettura
+La [guida al codice](GUIDA-CODICE.md) contiene l’albero del repository, il flusso dei dati e la spiegazione delle funzioni più complesse.
 
-**Cerca** trova parole e frasi nei 16 capitoli. **Presentazione** parte dalla pagina corrente. Usa le frecce per cambiare diapositiva ed Esc per uscire. Il pulsante del tema alterna sfondo chiaro e scuro e salva la preferenza nel browser. La barra sotto il menu indica la posizione nella pagina. Tocca i termini sottolineati o raggiungili con Tab per leggere la definizione.
+Per una modifica crea un ramo `feature/` da `main`. Dopo aver modificato i capitoli, esegui dalla radice con Python 3 e Node.js.
 
-- [Grafici ILO sul lavoro](pages/lavoro.html#grafici)
-- [Etica dell’IA e privacy](pages/etica.html)
-- [AI Act e Costituzione](pages/societa.html#diritti)
-- [Quiz finale](pages/conclusioni.html#quiz)
+```sh
+python3 strumenti/indice.py
+for file in assets/js/*.js; do node --check "$file" || exit 1; done
+git diff --check
+```
 
-Dopo aver modificato i capitoli, esegui `python3 strumenti/indice.py` dalla radice del progetto e includi `assets/js/indice.js` nel commit. Python serve solo per rigenerare l’indice. La lettura e le interazioni funzionano anche senza un server.
+Includi nel commit anche `assets/js/indice.js`. Il PDF è un file separato e va aggiornato a parte se cambiano le slide. Apri una pull request verso `main`. [GitHub Actions](https://github.com/Varisco07/LLM-Ed_Civica/actions) verifica pagine, percorsi, ancore e indice. Su `main` pubblica il sito su GitHub Pages dopo i controlli.
+
+## Autori e materiali
+
+Nicolò Varisco e Manuel Greco, classe 5Bi. [Crediti e licenze](CREDITS.md) · [Come abbiamo usato l’IA](pages/conclusioni.html)

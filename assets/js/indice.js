@@ -384,10 +384,6 @@ const atlante = {
           "Domande per il dibattito Pensiamo all’ultimo esercizio in cui ci siamo fatti aiutare. Proviamo a raccontare alla classe dove ci siamo bloccati e quale passaggio adesso sapremmo rifare da soli. Quando chiedi aiuto a un chatbot, preferisci un indizio o la soluzione completa? Perché? Se un programma fa risparmiare due ore di lavoro al giorno, chi decide come usarle?"
         ],
         [
-          "quiz",
-          "Quiz finale Ci sono otto domande. Ogni risposta giusta vale un punto. Dopo ogni scelta trovi una breve spiegazione. Attiva JavaScript per iniziare il quiz."
-        ],
-        [
           "domanda",
           "Domanda aperta Se domani il prof ti chiedesse di rifare lo stesso esercizio senza IA, da dove partiresti? Concetti correlati Scenari futuri Biblioteca"
         ]

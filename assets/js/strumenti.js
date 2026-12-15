@@ -216,48 +216,6 @@ function preparaGrafici(contenitore) {
 }
 if (trova('#confronto')) preparaGrafici(trova('#confronto'));
 
-function preparaQuiz(prova) {
-  const domande = [
-    ['Che cosa cambia durante l’addestramento di una rete neurale?', ['I pesi della rete','Il testo dei dati originali','Il risultato atteso di ogni prova'],0,'L’ottimizzatore aggiorna i pesi usando le informazioni calcolate dalla retropropagazione per ridurre la perdita.'],
-    ['Perché si tengono separati i dati del test finale?', ['Per aumentare il numero di parametri','Per misurare la capacità di generalizzare a dati nuovi','Per eliminare ogni possibile errore'],1,'Se i dati di prova influenzano le scelte durante lo sviluppo, il risultato può sovrastimare le prestazioni su dati nuovi.'],
-    ['Quando scrive, cosa prova a prevedere un LLM?', ['La fonte più affidabile','Il token successivo','Il voto del lettore'],1,'Il modello trasforma i punteggi dei token in probabilità. Ogni token selezionato entra nel contesto per la previsione successiva.'],
-    ['Un chatbot cita uno studio. Come controlli il dato?', ['Cerco il documento originale e confronto i risultati','Chiedo al chatbot di ripetersi','Guardo solo se il titolo sembra vero'],0,'Anche se il titolo sembra vero, il chatbot potrebbe aver inventato lo studio.'],
-    ['Quando l’ILO studia come l’IA può cambiare il lavoro, cosa conta?', ['I licenziamenti previsti','I salari persi','Quanti lavoratori svolgono compiti che l’IA può fare almeno in parte'],2,'L’esposizione misura quali attività potrebbero cambiare. L’effetto sugli occupati dipende da come il lavoro viene riorganizzato.'],
-    ['Secondo l’AI Act, quale uso dell’IA è di solito ad alto rischio?', ['Decidere chi escludere da un colloquio','Cambiare il colore di una foto','Correggere la punteggiatura'],0,'Un programma che scarta un curriculum può togliere a una persona la possibilità di fare un colloquio.'],
-    ['Quale articolo della Costituzione parla di uguaglianza?', ['Articolo 41','Articolo 3','Articolo 35'],1,'L’articolo 3 riconosce pari dignità sociale e uguaglianza davanti alla legge.'],
-    ['Quando possiamo dire che una persona ha davvero il controllo?', ['Quando una persona firma senza leggere','Quando il modello è veloce','Quando chi controlla può capire e correggere la decisione'],2,'Il controllo richiede informazioni comprensibili, tempo per valutarle e il potere di fermare o correggere la decisione.']
-  ];
-  let punti = 0;
-  function chiedi(indice) {
-    if (indice === domande.length) {
-      prova.innerHTML = `<h3 tabindex="-1">Punteggio finale · ${punti} / ${domande.length}</h3><button>Riprova</button>`;
-      prova.querySelector('button').onclick = () => { punti=0; chiedi(0); prova.querySelector('h3').focus(); };
-      prova.querySelector('h3').focus();
-      return;
-    }
-    const [domanda,risposte,corretta,motivo] = domande[indice];
-    prova.innerHTML = `<small>Domanda ${indice+1} / ${domande.length} · Punti ${punti}</small>
-      <h3 tabindex="-1">${domanda}</h3>${risposte.map(testo => '<button>'+testo+'</button>').join('')}<div role="status"></div>`;
-    if (indice) prova.querySelector('h3').focus();
-    const opzioni = prova.querySelectorAll('button');
-    opzioni.forEach((opzione,scelta) => opzione.onclick = () => {
-      opzioni.forEach(pulsante => pulsante.disabled=true);
-      const esatta = scelta===corretta;
-      if (esatta) punti++;
-      opzioni[corretta].classList.add('esatta');
-      prova.querySelector('small').textContent = 'Domanda '+(indice+1)+' / '+domande.length+' · Punti '+punti;
-      prova.querySelector('div').textContent = (esatta ? 'Esatto! ' : 'Risposta corretta — '+risposte[corretta]+'. ')+motivo;
-      const avanti = document.createElement('button');
-      avanti.textContent = indice+1 === domande.length ? 'Mostra il risultato' : 'Prossima domanda →';
-      avanti.onclick = () => chiedi(indice+1);
-      prova.append(avanti);
-      avanti.focus({preventScroll:true});
-    });
-  }
-  chiedi(0);
-}
-if (trova('#prova')) preparaQuiz(trova('#prova'));
-
 // Ricorda solo il capitolo sul dispositivo, anche se il sito è in una sottocartella.
 function aggiornaRipresa() {
   trova('.riprendi')?.remove();
