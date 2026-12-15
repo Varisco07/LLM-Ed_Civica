@@ -4,21 +4,21 @@ const atlante = {
     {
       "numero": 2,
       "titolo": "Come impara l’IA?",
-      "sintesi": "L’intelligenza artificiale può imparare a riconoscere schemi negli esempi. Un filtro antispam, per esempio, usa le mail già classificate per capire quali nuovi messaggi potrebbero essere indesiderati.",
+      "sintesi": "L’intelligenza artificiale comprende sistemi capaci di riconoscere schemi, fare previsioni o generare contenuti. Nell’apprendimento automatico il computer modifica un modello matematico usando i dati. Che cosa cambia, concretamente, quando impara?",
       "pagina": "pages/fondamenti.html",
       "immagine": "assets/images/neural.svg",
       "sezioni": [
         [
           "lettura-1",
-          "Essenziale Come impara una macchina? Come separiamo le mail che ci interessano dalla pubblicità indesiderata, cioè lo spam? Una prima idea è dare al computer una regola precisa. Gli diciamo di bloccare ogni mail che contiene la parola “gratis”. Poi la scuola ci invita a un corso gratis e il filtro blocca anche quella mail. La regola è troppo rigida. Fonti Deep learning · 2015 Reinforcement Learning: An Introduction · 2018"
+          "Essenziale Come impara una macchina? Un modello è una funzione che trasforma dati in una previsione. Per elaborare immagini, suoni o parole, il computer prima li rappresenta con numeri. Il modo in cui combina quei numeri dipende da altri valori, chiamati parametri . Sono questi i valori che cambiano durante l’addestramento. Nell’apprendimento supervisionato, per ogni dato di partenza conosciamo il risultato desiderato. Il modello fa una previsione e una funzione chiamata perdita misura quanto si discosta dal risultato atteso. L’obiettivo è ridurre la perdita media su molti dati. Da dove arriva il risultato atteso quando si addestra un chatbot? Nel testo di addestramento la parola successiva è già scritta. Il modello vede solo la parte precedente e prova a prevedere il pezzo successivo. Il testo stesso fornisce il segnale per imparare. Fonti Deep learning · 2015 Reinforcement Learning: An Introduction · 2018"
         ],
         [
           "lettura-2",
-          "Le reti neurali Una rete neurale è un sistema che impara dagli esempi. Le mostriamo tante mail e per ognuna le diciamo se è spam. All’inizio la rete sbaglia spesso. Confrontando le sue risposte con quelle giuste, impara quali indizi contano di più. Per esempio, “gratis” da solo dice poco. Se la stessa mail ci chiede anche di aprire un link e inserire la password, abbiamo un motivo in più per dubitare. Questo modo di imparare dagli esempi si chiama machine learning . Fonti Deep learning · 2015"
+          "Come si aggiornano i pesi di una rete neurale? Una rete neurale è un modello organizzato in strati. In ogni strato, ciascuna unità moltiplica i valori in ingresso per dei parametri chiamati pesi , somma i prodotti e aggiunge un valore di base. Una funzione di attivazione trasforma il risultato prima di passarlo allo strato successivo. Le attivazioni non lineari permettono alla rete di rappresentare relazioni complesse. Come si correggono i pesi? Dopo aver calcolato la perdita, un algoritmo ripercorre la rete dall’uscita verso l’ingresso. Per ogni peso calcola quanto e in quale direzione cambierebbe la perdita se quel peso variasse di poco. Questo calcolo si chiama retropropagazione. Un secondo algoritmo, l’ottimizzatore, usa queste informazioni per aggiornare i pesi a piccoli passi. La rete ripete il ciclo su gruppi di dati. Quando poi la usiamo per ottenere una risposta, di norma i pesi rimangono fissi. Questa fase si chiama inferenza . Fonti Deep learning · 2015"
         ],
         [
           "lettura-3",
-          "Come si verifica se ha imparato? Proviamo il filtro su mail nuove. Se riconosce bene solo quelle che ha già visto, forse ha imparato gli esempi a memoria. È come saper rifare un esercizio e bloccarsi appena il prof cambia i numeri. In informatica si chiama overfitting . Fonti Are Emergent Abilities of Large Language Models a Mirage? · 2023 Training Compute-Optimal Large Language Models · 2022"
+          "Come si verifica se ha imparato? L’obiettivo è la generalizzazione , cioè ottenere buoni risultati anche su dati nuovi. Per misurarla si tengono separati i dati di addestramento, quelli di validazione usati per scegliere la configurazione e quelli del test finale. Se l’errore sui dati di addestramento continua a scendere mentre quello di validazione aumenta, la rete potrebbe essersi adattata troppo alle particolarità dei dati già visti. Questo fenomeno si chiama overfitting . Anche un buon punteggio medio può nascondere errori sistematici. Se alcuni gruppi sono poco rappresentati nei dati, il modello può funzionare peggio per loro. Per individuare queste distorsioni, dette anche bias, bisogna confrontare i risultati nei diversi gruppi. Fonti Are Emergent Abilities of Large Language Models a Mirage? · 2023 Training Compute-Optimal Large Language Models · 2022"
         ],
         [
           "cronologia",
@@ -26,32 +26,32 @@ const atlante = {
         ],
         [
           "domanda",
-          "Domanda aperta Come proveresti il filtro su mail che non ha mai visto? Concetti correlati Come scrive un chatbot? Chi trova l’errore?"
+          "Domanda aperta Perché misurare gli errori sui dati di addestramento non basta per capire se una rete ha imparato? Concetti correlati Come scrive un chatbot? Chi trova l’errore?"
         ]
       ]
     },
     {
       "numero": 3,
       "titolo": "Come scrive un chatbot?",
-      "sintesi": "LLM significa Large Language Model, cioè modello linguistico di grandi dimensioni. È il sistema che permette a molti chatbot di costruire una risposta in base a quello che scriviamo.",
+      "sintesi": "Un grande modello linguistico (LLM) calcola quali pezzi di testo potrebbero seguire quelli già letti. A ogni passaggio usa la domanda e la parte di risposta già prodotta per stimare le probabilità del prossimo token.",
       "pagina": "pages/llm.html",
       "immagine": "assets/images/transformer.svg",
       "sezioni": [
         [
           "lettura-1",
-          "Come funziona un LLM? Quando scriviamo a un chatbot, il modello divide il messaggio in piccoli pezzi chiamati token. Un token può essere una parola intera o solo una parte. Il modello usa i pezzi che ha già letto per scegliere come iniziare la risposta. Fonti Attention Is All You Need · 2017"
+          "Come funziona un LLM? Il primo passaggio è la tokenizzazione . Un algoritmo divide il testo in unità del suo vocabolario, i token. Un token può comprendere una parola, una sua parte, uno spazio o un segno di punteggiatura. A ogni token corrisponde un numero identificativo. L’identificativo serve a recuperare una lista di valori appresi durante l’addestramento, chiamata vettore . Questa rappresentazione permette alla rete di confrontare e combinare informazioni. Il modello tiene conto anche della posizione dei token, perché cambiare l’ordine delle parole può cambiare il significato della frase. Fonti Attention Is All You Need · 2017"
         ],
         [
           "lettura-2",
-          "Perché serve il contesto? Leggiamo “mangio una pesca” e “vado a pesca”. La parola “pesca” è la stessa, ma dal verbo capiamo se si parla di un frutto o di un’attività. Anche il modello tiene conto delle parole intorno. Il sistema che gli permette di dare più importanza ad alcune parole si chiama attenzione. Fonti Attention Is All You Need · 2017 Switch Transformers · 2022"
+          "Perché serve il contesto? La maggior parte dei chatbot moderni usa una rete chiamata Transformer . In ogni strato, un meccanismo chiamato attenzione stabilisce quanto ciascun token disponibile contribuisce alla rappresentazione della posizione che si sta elaborando. Come si stabiliscono questi contributi? Lo strato ricava da ogni vettore tre nuove rappresentazioni, dette richiesta, chiave e valore. Confronta la richiesta della posizione corrente con le chiavi delle posizioni accessibili. Trasforma i punteggi ottenuti in pesi che sommano a uno e li usa per combinare i valori. Per questo “pesca” può assumere rappresentazioni diverse dopo “mangio una” e dopo “vado a”. Più gruppi di attenzione lavorano in parallelo e una rete interna a ogni strato elabora il risultato. Ripetendo il processo, il modello integra informazioni anche da parole distanti. La finestra di contesto limita il numero di token che il modello può elaborare insieme. Se una parte della conversazione viene esclusa, il modello può usarla solo se il sistema gliela fornisce di nuovo, per intero o in forma riassunta. Fonti Attention Is All You Need · 2017 Switch Transformers · 2022"
         ],
         [
           "lettura-3",
-          "Come impara e perché sbaglia Per imparare, il modello si esercita su tanti testi. Immaginiamo di coprire l’ultima parola di una frase e provare a indovinarla. Il modello fa qualcosa di simile. Ogni volta confronta la sua previsione con il testo originale e usa gli errori per migliorare. Una frase può suonare bene anche se è falsa. Per esempio, un chatbot può inventarsi il titolo di un libro e il nome di chi lo ha scritto. Prima di citarlo in una ricerca, controlliamo se esiste davvero nel catalogo di una biblioteca. Fonti Training language models to follow instructions with human feedback · 2022 Attention Is All You Need · 2017"
+          "Come impara e perché sbaglia Durante il preaddestramento, il modello stima la probabilità del token successivo in molte posizioni di un testo. Più bassa è la probabilità assegnata al token che compare davvero, maggiore è la penalità. La retropropagazione permette di correggere i parametri. Una fase successiva può usare istruzioni, risposte curate e preferenze umane per migliorare il modo in cui risponde alle richieste. Perché può inventare fatti? Il calcolo premia la capacità di prevedere il testo. Un’affermazione falsa può seguire perfettamente gli schemi linguistici appresi. La probabilità dei token misura quanto la frase sia attesa in quel contesto, non la probabilità che il fatto sia vero. Alcuni chatbot consultano documenti prima di rispondere. Il sistema inserisce i brani recuperati nel contesto. Per controllare una risposta bisogna comunque verificare che la fonte esista e sostenga proprio quella conclusione. Fonti Training language models to follow instructions with human feedback · 2022 Attention Is All You Need · 2017"
         ],
         [
           "flusso",
-          "Dal testo alla risposta Scriviamo “La capitale italiana è”. Il modello può continuare con “Roma”. A quel punto tiene conto anche di “Roma” per scegliere cosa scrivere dopo. Ripete questo passaggio fino alla fine della risposta. Domanda Divisione in token Quali parole contano? Risposta, un pezzo alla volta Prova nel laboratorio"
+          "Dal testo alla risposta Dall’ultimo strato il modello ricava un punteggio per ogni token del vocabolario. Una funzione chiamata softmax trasforma questi punteggi in probabilità che, sommate, danno il 100%. Il programma può scegliere il token più probabile oppure estrarne uno in base alle probabilità. La temperatura regola quanto pesano le differenze tra i punteggi prima della conversione. Abbassandola si favoriscono i primi candidati, alzandola si rendono più probabili anche le alternative. Il token scelto diventa parte del contesto. Il modello ricalcola le probabilità per la posizione successiva. Questo ciclo, chiamato generazione autoregressiva, termina quando viene generato un segnale di fine o si raggiunge un limite impostato dal programma. Token e vettori Attenzione al contesto Probabilità dei token Scelta e nuovo contesto Prova nel laboratorio"
         ],
         [
           "domanda",
@@ -62,13 +62,13 @@ const atlante = {
     {
       "numero": 4,
       "titolo": "Chi trova l’errore?",
-      "sintesi": "Un programma scritto da un chatbot può funzionare al primo tentativo e avere comunque un errore. Per scoprirlo, proviamo a cambiare i dati e decidiamo prima quale risultato ci aspettiamo.",
+      "sintesi": "Generare una soluzione e verificarla sono due operazioni diverse. Il modello propone una risposta in base al contesto. Per stabilire se è corretta serve un criterio indipendente, definito prima di vedere il risultato.",
       "pagina": "pages/uomo-macchina.html",
       "immagine": "assets/images/mind.svg",
       "sezioni": [
         [
           "lettura-1",
-          "Essenziale Quando un test solo non basta Chiediamo a un chatbot di scrivere un programma che trovi il numero più grande di una lista. Il programma parte da zero e, ogni volta che incontra un numero più alto, lo tiene al posto del precedente. Con 2, 5 e 8 otteniamo 8. Sembra tutto a posto. Ora proviamo con −3, −5 e −8. Nessuno supera zero, quindi il programma risponde 0. Ma lo zero non è nemmeno nella lista! Per risolvere il problema, se la lista contiene almeno un numero, partiamo dal primo. Stavolta otteniamo −3. Fonti Computing Machinery and Intelligence · 1950 Consciousness in Artificial Intelligence · 2023 Levels of AGI: Operationalizing Progress on the Path to AGI · 2023"
+          "Essenziale Quando un test solo non basta Verificare un programma significa confrontare il comportamento osservato con quello richiesto. Un test superato conferma che il programma ha funzionato per quei dati. Basta invece un solo risultato errato per smentire la pretesa che funzioni sempre. Per scegliere prove utili dividiamo i dati in gruppi che potrebbero attivare comportamenti diversi. Controlliamo anche i confini tra gruppi e gli ingressi per cui il problema potrebbe non avere soluzione. Una prova concreta. Se un programma cerca il massimo di una lista partendo da zero, supera un test con numeri positivi. Con soli numeri negativi restituisce zero, che non appartiene alla lista. Per una lista non vuota si può partire dal primo elemento. Per una lista vuota occorre decidere esplicitamente come segnalare l’assenza di un massimo. Fonti Computing Machinery and Intelligence · 1950 Consciousness in Artificial Intelligence · 2023 Levels of AGI: Operationalizing Progress on the Path to AGI · 2023"
         ],
         [
           "confronto",
@@ -83,17 +83,17 @@ const atlante = {
     {
       "numero": 5,
       "titolo": "L’IA saprà fare tutto?",
-      "sintesi": "Un programma specializzato può batterci a scacchi. Con AGI si immagina un’IA capace di imparare anche compiti molto diversi tra loro. Con ASI si immagina che riesca a superarci in quasi tutti.",
+      "sintesi": "La generalità di un sistema dipende dalla sua capacità di trasferire conoscenze a problemi nuovi. La superintelligenza riguarda anche il livello delle prestazioni rispetto alle capacità umane. Le due ipotesi richiedono criteri di valutazione diversi.",
       "pagina": "pages/agi-asi.html",
       "immagine": "assets/images/robot.svg",
       "sezioni": [
         [
           "lettura-1",
-          "Essenziale Che cosa vuol dire AGI? AGI vuol dire intelligenza artificiale generale. L’idea è che un’IA sappia usare quello che ha imparato anche quando si trova davanti a un problema nuovo. Per esempio, un programma sa gestire i prestiti dei libri. Se gli chiediamo di organizzare quelli dei tablet, deve capire da solo cosa cambia. Per un tablet conta anche se è carico e se viene restituito con il caricatore. Questo è un piccolo esempio di come si può adattare una soluzione a un problema diverso. Fonti Levels of AGI: Operationalizing Progress on the Path to AGI · 2023 World Models · 2018 International AI Safety Report 2026 · 2026"
+          "Essenziale Che cosa vuol dire AGI? AGI significa intelligenza artificiale generale. Con questo termine si indica un sistema ipotetico in grado di apprendere e affrontare un’ampia varietà di compiti cognitivi, adattandosi a situazioni che chi lo ha progettato non aveva previsto. La difficoltà è capire se il sistema ha imparato un metodo trasferibile o riconosce problemi già incontrati. Per distinguerli si possono cambiare le regole del compito e misurare quante informazioni nuove servono per adattarsi. Non esiste una soglia di AGI accettata da tutti. Fonti Levels of AGI: Operationalizing Progress on the Path to AGI · 2023 World Models · 2018 International AI Safety Report 2026 · 2026"
         ],
         [
           "lettura-2",
-          "Un’ipotesi per il futuro E la superintelligenza? ASI è la sigla inglese per superintelligenza artificiale. Immaginiamo un’IA che superi anche gli esperti in quasi tutti i campi. Per ora è un’ipotesi. Un computer può già battere un campione di scacchi. Per parlare di superintelligenza dovrebbe anche saper fare meglio dei migliori ingegneri, programmatori e ricercatori nei loro rispettivi lavori. Fonti Levels of AGI: Operationalizing Progress on the Path to AGI · 2023 World Models · 2018 International AI Safety Report 2026 · 2026 Energy and AI · 2025"
+          "Un’ipotesi per il futuro E la superintelligenza? Con ASI, superintelligenza artificiale, si indica l’ipotesi di un sistema che superi ampiamente le migliori capacità umane in molti ambiti cognitivi, compresi quelli che richiedono pianificazione e ricerca. Per sostenere una conclusione così ampia servirebbero risultati ripetibili in discipline diverse, prove indipendenti e confronti a parità di strumenti disponibili. Il primato in un singolo compito non permette di dedurre le prestazioni negli altri, né di prevedere quando una simile tecnologia potrebbe esistere. Fonti Levels of AGI: Operationalizing Progress on the Path to AGI · 2023 World Models · 2018 International AI Safety Report 2026 · 2026 Energy and AI · 2025"
         ],
         [
           "domanda",
@@ -104,17 +104,17 @@ const atlante = {
     {
       "numero": 6,
       "titolo": "Dove gira un chatbot?",
-      "sintesi": "Quando usiamo un chatbot online, il telefono di solito invia il messaggio a un server. Quel computer fa i calcoli e ci rimanda la risposta. Anche una semplice chat richiede energia.",
+      "sintesi": "Per generare testo servono memoria per conservare i parametri e processori per eseguire i calcoli. I modelli più grandi spesso distribuiscono il lavoro fra più computer. I più piccoli possono funzionare anche sul dispositivo di chi li usa.",
       "pagina": "pages/infrastrutture.html",
       "immagine": "assets/images/datacenter.svg",
       "sezioni": [
         [
           "lettura-1",
-          "I centri dati Un centro dati è un edificio pieno di computer collegati tra loro. Quelli che ricevono le nostre richieste e ci mandano le risposte si chiamano server. Consumano corrente e producono calore, un po’ come il nostro PC quando lavora molto. Serve energia anche per raffreddarli. Proviamo a togliere la connessione. Possiamo ancora scrivere nella casella, ma la domanda non arriva al server. Se invece il modello è installato sul dispositivo, può rispondere anche senza Internet. Fonti Energy and AI · 2025 AI Index Report 2026 · 2026"
+          "I centri dati Un centro dati ospita server collegati in rete. Quando inviamo un messaggio a un servizio online, il sistema assegna la richiesta a un server che ha accesso al modello. Il server elabora il testo e può inviare la risposta al nostro dispositivo mentre la genera. Le reti neurali eseguono molte moltiplicazioni e somme su grandi tabelle di numeri, le matrici. Le GPU sono processori capaci di eseguire molte di queste operazioni in parallelo. Se i parametri occupano più spazio della memoria di una GPU, il sistema può distribuirli tra più GPU che si scambiano risultati intermedi. Fonti Energy and AI · 2025 AI Index Report 2026 · 2026"
         ],
         [
           "lettura-2",
-          "Imparare e rispondere Ci sono due momenti diversi. Prima il modello impara dagli esempi. Questa fase si chiama addestramento. Poi usa quello che ha imparato per rispondere a una richiesta. Questa seconda fase si chiama inferenza. Pensiamo a un traduttore. Per imparare, il modello confronta tante frasi in inglese con le loro traduzioni in italiano. Quando gli mandiamo una frase nuova, usa quello che ha imparato per tradurla. Anche questo passaggio consuma corrente. Fonti Attention Is All You Need · 2017 Training Compute-Optimal Large Language Models · 2022 LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale · 2022 AI Index Report 2026 · 2026"
+          "Imparare e rispondere Durante l’addestramento il sistema deve conservare anche i risultati intermedi necessari per correggere i parametri. Nell’inferenza usa invece i pesi già appresi. Per accelerare la generazione può conservare in memoria le chiavi e i valori dell’attenzione calcolati per i token precedenti. Un contesto più lungo richiede in genere più memoria. Una risposta lunga richiede più passaggi consecutivi. Il consumo complessivo dipende anche dal modello, dall’efficienza dei processori, dal numero di richieste e dall’energia necessaria per raffreddare gli impianti. Per questo non esiste un consumo fisso valido per ogni domanda. Fonti Attention Is All You Need · 2017 Training Compute-Optimal Large Language Models · 2022 LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale · 2022 AI Index Report 2026 · 2026"
         ],
         [
           "domanda",
@@ -125,17 +125,17 @@ const atlante = {
     {
       "numero": 7,
       "titolo": "Il futuro del lavoro",
-      "sintesi": "Un lavoro comprende tante attività. L’IA può aiutare un programmatore a scrivere il codice, ma qualcuno deve ancora capire cosa serve al cliente e controllare il risultato.",
+      "sintesi": "Per capire come cambia una professione bisogna distinguere i compiti che l’IA può svolgere, quelli in cui assiste una persona e quelli che richiedono ancora giudizio e responsabilità umana.",
       "pagina": "pages/lavoro.html",
       "immagine": "assets/images/work.svg",
       "sezioni": [
         [
           "lettura-1",
-          "In pratica Un lavoro è fatto di tanti compiti La scuola ci chiede un sito per i prestiti dei libri. Prima di scrivere il codice dobbiamo capire chi può registrare un prestito e quando un libro torna disponibile. Fonti Generative AI and Jobs: A Refined Global Index of Occupational Exposure · 2025 Automation and New Tasks: How Technology Displaces and Reinstates Labor · 2019"
+          "In pratica Un lavoro è fatto di tanti compiti L’automazione trasferisce al sistema l’esecuzione di un compito. Nell’assistenza, invece, il sistema propone una parte del lavoro e la persona la interpreta, la modifica e decide se usarla. La stessa tecnologia può avere entrambi i ruoli a seconda di come viene organizzato il lavoro. È più semplice automatizzare un compito se gli input sono disponibili in formato digitale, il risultato è definito con precisione e gli errori si possono rilevare a un costo accettabile. Quando la verifica è difficile, il lavoro può spostarsi dalla produzione al controllo. Fonti Generative AI and Jobs: A Refined Global Index of Occupational Exposure · 2025 Automation and New Tasks: How Technology Displaces and Reinstates Labor · 2019"
         ],
         [
           "lettura-2",
-          "Chi controlla il codice? Chiediamo al chatbot un comando SQL, cioè un’istruzione per cercare dati nel nostro archivio. Vogliamo vedere solo i libri disponibili. Il comando parte senza errori, ma mostra anche quelli già in prestito. Come ce ne accorgiamo? Mettiamo nell’archivio solo due libri. Uno è sullo scaffale e l’altro è in prestito. Sappiamo già che dovrebbe comparire solo il primo. Se li vediamo entrambi, controlliamo dove il comando verifica se il libro è disponibile. Fonti Generative AI at Work · 2023 Generative AI and Jobs: A Refined Global Index of Occupational Exposure · 2025 AI Risk Management Framework · 2023"
+          "Chi controlla il codice? Il codice generato può rispettare le regole del linguaggio e produrre comunque risultati sbagliati. Chi lo integra deve definire il comportamento atteso, progettare test indipendenti e valutare le conseguenze di un errore sui dati reali. Una ricerca in un catalogo può essere eseguita senza errori ma includere libri già in prestito. Un test utile contiene sia libri che devono comparire sia libri che devono essere esclusi. In questo modo controlliamo la regola di selezione. Fonti Generative AI at Work · 2023 Generative AI and Jobs: A Refined Global Index of Occupational Exposure · 2025 AI Risk Management Framework · 2023"
         ],
         [
           "professioni",
@@ -154,17 +154,17 @@ const atlante = {
     {
       "numero": 8,
       "titolo": "Chi ci guadagna?",
-      "sintesi": "La produttività indica quanto riusciamo a produrre con le risorse che abbiamo. Se l’IA ci fa risparmiare tempo, l’azienda può usarlo per produrre di più oppure per ridurre le ore di lavoro.",
+      "sintesi": "La produttività del lavoro misura quanta produzione si ottiene per ora lavorata. Quando l’IA riduce il tempo necessario per un’attività, il beneficio economico dipende dai costi aggiuntivi e da come viene distribuito il risparmio.",
       "pagina": "pages/economia.html",
       "immagine": "assets/images/city.svg",
       "sezioni": [
         [
           "lettura-1",
-          "Essenziale Produrre di più basta? Immaginiamo che in un laboratorio l’IA ci aiuti a leggere i risultati dei test sui PC. Passiamo meno tempo a cercare i guasti e possiamo dedicarne di più al montaggio. Prima, in una giornata, montavamo 10 PC. Adesso ne montiamo 20 con lo stesso numero di persone e di ore. Abbiamo fatto il doppio del lavoro nello stesso tempo. È questo che intendiamo quando diciamo che la produttività è raddoppiata. Fonti Automation and New Tasks: How Technology Displaces and Reinstates Labor · 2019"
+          "Essenziale Produrre di più basta? Per misurare il guadagno bisogna confrontare risultati della stessa qualità e contare tutte le ore impiegate. Al tempo di generazione si aggiungono preparazione dei dati, verifica e correzione degli errori. Se queste fasi assorbono il tempo risparmiato, la produttività resta invariata. Conta anche il collegamento tra le fasi. Se la produzione aumenta ma il controllo finale è già al limite, il lavoro si accumula in attesa di verifica. Questa fase diventa il collo di bottiglia dell’intero processo. Fonti Automation and New Tasks: How Technology Displaces and Reinstates Labor · 2019"
         ],
         [
           "lettura-2",
-          "Chi decide come usare i soldi risparmiati? Se produrre ogni PC costa meno, l’azienda può abbassare il prezzo. In quel caso risparmiano i clienti. Se invece aumenta gli stipendi, ci guadagna chi monta i computer. Può anche tenere per sé quello che ha risparmiato. Se i clienti continuano a ordinare solo 10 PC al giorno, montarne altri 10 significa riempire il magazzino. Si potrebbe invece usare il tempo rimasto per fare riparazioni o finire il turno prima. Fonti The employment effects of a guaranteed income · 2024 Automation and New Tasks: How Technology Displaces and Reinstates Labor · 2019 Energy and AI · 2025"
+          "Chi decide come usare i soldi risparmiati? Per capire se il costo per unità scende, si includono anche licenze, infrastrutture e formazione. Se il costo scende e il prezzo resta stabile, cresce il margine per unità. Se la concorrenza spinge i prezzi verso il basso, una parte del vantaggio passa ai clienti. I lavoratori possono ricevere una parte dei benefici sotto forma di salari più alti o riduzione dell’orario, anche attraverso la contrattazione. L’effetto sull’occupazione dipende inoltre dalla domanda. Se aumentano gli ordini, la maggiore produzione può compensare il calo delle ore necessarie per singola unità. Fonti The employment effects of a guaranteed income · 2024 Automation and New Tasks: How Technology Displaces and Reinstates Labor · 2019 Energy and AI · 2025"
         ],
         [
           "domanda",
@@ -175,21 +175,21 @@ const atlante = {
     {
       "numero": 9,
       "titolo": "Chi decide per noi?",
-      "sintesi": "Quando un programma decide quali curriculum far leggere a un’azienda, può escludere persone preparate. Per questo conta sapere quali criteri usa e chi può correggere un errore.",
+      "sintesi": "Le decisioni automatizzate dipendono da chi sceglie i dati, l’obiettivo e la soglia per intervenire. Per valutarne l’equità occorre sapere come si arriva alla decisione e chi può correggerla.",
       "pagina": "pages/societa.html",
       "immagine": "assets/images/city.svg",
       "sezioni": [
         [
           "lettura-1",
-          "Interpretazione Possiamo cambiare registro elettronico? La scuola vuole cambiare registro elettronico. Se solo il vecchio fornitore sa leggere il file dei voti, come facciamo a portarli sul nuovo registro? Prima di scegliere un registro, la scuola può chiedere una prova. Riesce a scaricare i voti e ad aprirli con un altro programma? Se ci riesce, potrà cambiare registro senza ricopiare tutti i voti a mano. Fonti AI Index Report 2026 · 2026 Recommendation on the Ethics of Artificial Intelligence · 2021 AI Risk Management Framework · 2023"
+          "Interpretazione Chi controlla dati e strumenti? Un’organizzazione che adotta un sistema esterno può diventare dipendente dal fornitore. Succede quando trasferire dati, istruzioni e procedure a un altro servizio richiede di ricostruire gran parte del lavoro. Questo vincolo si chiama lock-in . Per mantenere la possibilità di cambiare servizio servono formati documentati, procedure di esportazione e prove di migrazione. Occorre controllare che il nuovo sistema interpreti correttamente i dati e che si possano ricostruire le decisioni già prese. Fonti AI Index Report 2026 · 2026 Recommendation on the Ethics of Artificial Intelligence · 2021 AI Risk Management Framework · 2023"
         ],
         [
           "etica",
-          "Etica dell’IA e privacy Un registro elettronico contiene voti, assenze e informazioni personali. Se la scuola vuole usare un’IA per capire chi ha bisogno di aiuto, deve prima chiedersi quali dati servono e chi potrà leggerli. Che succede se qualcuno pubblica una chat privata? E cosa sappiamo davvero dell’IA che usano i governi? Vai al capitolo Etica →"
+          "Etica dell’IA e privacy Un modello può ricavare informazioni personali combinando dati raccolti per scopi diversi. Chi lo adotta deve chiarire per quale finalità tratta quei dati, su quale base giuridica e con quali limiti di accesso e conservazione. La tutela riguarda anche le conclusioni ricavate dai dati. Una previsione sbagliata può incidere sulle opportunità di una persona anche se i dati di partenza sono corretti. Vai al capitolo Etica →"
         ],
         [
           "diritti",
-          "AI Act e Costituzione italiana Due persone si candidano per lo stesso lavoro. Una si è fermata per due anni per aiutare un familiare. Il programma legge quella pausa nel curriculum e la scarta prima del colloquio. Il programma sa quanto è durata la pausa, ma non sa se quella persona è ancora brava nel suo lavoro. Per scoprirlo, chi assume potrebbe far fare a entrambe la stessa prova pratica. Come si valuta il rischio in Europa? L’AI Act è la legge europea che stabilisce come si può usare l’IA. Le regole cambiano in base al rischio per le persone. Per esempio, a scuola in genere è vietato usare l’IA per capire dal volto di uno studente come si sente. Ci sono eccezioni per motivi medici o di sicurezza. Usare l’IA per scegliere chi chiamare a un colloquio è di solito considerato ad alto rischio. Un errore può costare a qualcuno un’occasione di lavoro. Per questo la legge prevede che si controllino i dati e che una persona possa intervenire. Tre domande dalla Costituzione Articolo 3 · La scelta è giusta? L’articolo 3 parla di uguaglianza. Possiamo fare una prova con due curriculum inventati, identici tranne che per la pausa. Se cambia il risultato, chiediamoci perché. Articoli 4 e 35 · Chi può lavorare e formarsi? La Costituzione riconosce il diritto al lavoro e tutela la formazione dei lavoratori. Se in azienda arriva un nuovo software, chi insegna a usarlo a chi lavora già lì? Articolo 41 · Quali limiti ha l’impresa? Un’azienda è libera di organizzare il lavoro, ma deve rispettare la sicurezza, la libertà e la dignità delle persone. Se un programma ci scarta per errore, a chi possiamo chiedere di rileggere il nostro curriculum? In classe proviamo a metterci prima nei panni di chi cerca lavoro e poi di chi assume. Come organizzeremmo un secondo controllo? AI Act · EUR-Lex Costituzione · Senato"
+          "AI Act e Costituzione italiana Un sistema di selezione può assegnare un punteggio a ogni candidatura. L’organizzazione sceglie una soglia oltre la quale ammettere i candidati. Alzare quella soglia riduce il numero di colloqui ma rischia di escludere più persone qualificate. Se il sistema impara dalle assunzioni passate, può riprodurre le preferenze di chi ha selezionato i candidati in precedenza. Per valutarlo bisogna verificare se i criteri misurano competenze pertinenti e confrontare gli errori tra gruppi diversi. Come si valuta il rischio in Europa? L’AI Act è la legge europea che stabilisce come si può usare l’IA. Le regole cambiano in base al rischio per le persone. Per esempio, a scuola in genere è vietato usare l’IA per capire dal volto di uno studente come si sente. Ci sono eccezioni per motivi medici o di sicurezza. Usare l’IA per scegliere chi chiamare a un colloquio è di solito considerato ad alto rischio. Un errore può costare a qualcuno un’occasione di lavoro. Per questo la legge prevede che si controllino i dati e che una persona possa intervenire. Tre domande dalla Costituzione Articolo 3 · La scelta è giusta? L’articolo 3 parla di uguaglianza. Possiamo fare una prova con due curriculum inventati, identici tranne che per la pausa. Se cambia il risultato, chiediamoci perché. Articoli 4 e 35 · Chi può lavorare e formarsi? La Costituzione riconosce il diritto al lavoro e tutela la formazione dei lavoratori. Se in azienda arriva un nuovo software, chi insegna a usarlo a chi lavora già lì? Articolo 41 · Quali limiti ha l’impresa? Un’azienda è libera di organizzare il lavoro, ma deve rispettare la sicurezza, la libertà e la dignità delle persone. Se un programma ci scarta per errore, a chi possiamo chiedere di rileggere il nostro curriculum? In classe proviamo a metterci prima nei panni di chi cerca lavoro e poi di chi assume. Come organizzeremmo un secondo controllo? AI Act · EUR-Lex Costituzione · Senato"
         ],
         [
           "domanda",
@@ -200,21 +200,21 @@ const atlante = {
     {
       "numero": 10,
       "titolo": "Etica",
-      "sintesi": "Usare l’IA in modo responsabile significa anche pensare alle conseguenze per gli altri. Se copiamo una chat privata in un servizio online, condividiamo anche i dati di chi ci ha scritto.",
+      "sintesi": "L’etica dell’IA studia come le scelte di chi progetta e usa un sistema incidono sulle altre persone. Un primo problema è la distanza tra chi raccoglie i dati e chi subisce le conseguenze delle previsioni.",
       "pagina": "pages/etica.html",
       "immagine": "assets/images/shield.svg",
       "sezioni": [
         [
           "etica",
-          "Etica dell’IA e privacy Quando i dati personali diventano un’arma Un compagno ti racconta un problema in chat. Se qualcuno usa uno screenshot per ricattarlo, un messaggio privato diventa un’arma. Anche se vuoi solo chiedere consiglio a un chatbot, evita di incollare la chat. Puoi fare una domanda generica senza raccontare i fatti suoi. Che cosa cambia con l’IA? Facciamo una ricerca sull’ansia prima della maturità per un compito di gruppo. Poco dopo vediamo pubblicità di corsi contro l’ansia. Il sito potrebbe aver usato le nostre ricerche per indovinare cosa ci interessa. Si chiama profilazione. In questo caso ha scambiato il tema del compito per un problema nostro."
+          "Etica dell’IA e privacy Come si costruisce un profilo personale La profilazione è il trattamento automatizzato di dati personali per valutare aspetti di una persona, come interessi o comportamenti. Il sistema può associare tra loro diverse tracce digitali e ricavare informazioni che la persona non ha mai dichiarato. Una previsione descrive una relazione statistica e può essere errata per il singolo individuo. Se viene usata per decidere quali opportunità mostrargli, può anche condizionarne il comportamento futuro. Che cosa cambia con l’IA? Si crea così un circuito di retroazione. Le scelte osservate dipendono dalle opzioni che il sistema ha mostrato. Se il modello usa quelle scelte per aggiornare il profilo, può rafforzare la valutazione iniziale anche quando era incompleta."
         ],
         [
           "governi",
-          "I governi hanno un’IA più potente di quelle che usiamo noi? Non lo sappiamo. Un governo potrebbe usare programmi che noi non possiamo provare. Tenerli segreti non dimostra che siano più potenti. Un programma che riceve dati dalle strade può prevedere le code meglio di un chatbot che non li ha. Per confrontarli dovremmo dare a entrambi gli stessi dati."
+          "I governi hanno un’IA più potente di quelle che usiamo noi? Le informazioni pubbliche sui sistemi riservati sono limitate. Per confrontare due sistemi occorre distinguere le capacità del modello, i dati a cui accede e gli strumenti che può utilizzare. Un sistema con accesso a dati aggiornati può fare previsioni migliori in un settore specifico anche usando lo stesso modello disponibile al pubblico. Per dimostrare una superiorità generale servirebbero prove comparabili su più compiti."
         ],
         [
           "sorveglianza",
-          "Chi controlla chi ci osserva? Andresti a una manifestazione se sapessi che una telecamera può riconoscerti e mettere il tuo nome in un elenco? L’articolo 17 della Costituzione ci dà il diritto di riunirci pacificamente e senza armi. Per esempio, possiamo partecipare a una manifestazione. In generale, l’AI Act vieta alla polizia di usare l’IA per riconoscere a distanza, in tempo reale, i volti delle persone nei luoghi aperti al pubblico. La legge ammette alcune eccezioni precise, come la ricerca di una persona scomparsa. Informazione e propaganda Un video falso può attribuire a un candidato parole mai dette. Prima di condividerlo, cerca la registrazione completa e confrontala con fonti indipendenti. Fonti AI Act · art. 5 Costituzione · art. 17 AI Act e Costituzione italiana"
+          "Chi controlla chi ci osserva? La sorveglianza automatizzata permette di collegare osservazioni raccolte in luoghi e momenti diversi. La possibilità di essere identificati può dissuadere le persone dal partecipare ad attività legittime. Questo effetto sulla libertà di comportamento può manifestarsi anche in assenza di sanzioni. L’articolo 17 della Costituzione ci dà il diritto di riunirci pacificamente e senza armi. Per esempio, possiamo partecipare a una manifestazione. In generale, l’AI Act vieta alla polizia di usare l’IA per riconoscere a distanza, in tempo reale, i volti delle persone nei luoghi aperti al pubblico. La legge ammette alcune eccezioni precise, come la ricerca di una persona scomparsa. Informazione e propaganda Un video falso può attribuire a un candidato parole mai dette. Prima di condividerlo, cerca la registrazione completa e confrontala con fonti indipendenti. Fonti AI Act · art. 5 Costituzione · art. 17 AI Act e Costituzione italiana"
         ],
         [
           "casi",
@@ -233,17 +233,17 @@ const atlante = {
     {
       "numero": 11,
       "titolo": "Come evitiamo gli errori?",
-      "sintesi": "Un assistente che può inviare messaggi o modificare file può anche fare danni per errore. Per usarlo in sicurezza possiamo limitare quello che gli è permesso fare e chiedere conferma prima di agire.",
+      "sintesi": "La sicurezza di un sistema di IA dipende dai suoi possibili errori, dalle conseguenze e dalla possibilità di intervenire. Per valutarla bisogna capire quali azioni il sistema è autorizzato a compiere.",
       "pagina": "pages/ai-safety.html",
       "immagine": "assets/images/shield.svg",
       "sezioni": [
         [
           "lettura-1",
-          "In pratica Due persone con lo stesso nome Chiediamo all’assistente di mandare a Marco un file con i voti del gruppo. In rubrica ci sono Marco Rossi e Marco Bianchi. Noi sappiamo a chi va il file, ma nella richiesta abbiamo scritto solo “Marco”. Una bozza sbagliata si può correggere. Una volta spedito il file, invece, l’altro Marco potrebbe averlo già letto. Per questo è importante decidere dove l’assistente deve fermarsi. Fonti AI Risk Management Framework · 2023 Goal Misgeneralization in Deep Reinforcement Learning · 2022"
+          "In pratica Dalla risposta all’azione Un modello linguistico genera testo. Per agire su un servizio esterno ha bisogno di un programma che interpreti la sua proposta, controlli i permessi e la esegua. Il punto critico è il passaggio dalla proposta all’esecuzione. Se un’istruzione è ambigua, il modello può completare i dettagli mancanti con una scelta plausibile ma diversa dall’intenzione dell’utente. Il rischio cresce quando l’azione è difficile da annullare o coinvolge dati di altre persone. Fonti AI Risk Management Framework · 2023 Goal Misgeneralization in Deep Reinforcement Learning · 2022"
         ],
         [
           "lettura-2",
-          "Come si riducono i rischi? Facciamo una prova con due indirizzi finti. Quando scriviamo “Manda il file a Marco”, l’assistente dovrebbe farci scegliere tra i due indirizzi. Prima di inviare la mail dovrebbe mostrarci il nome, l’indirizzo e il file allegato. Proviamo anche a premere “Annulla” e controlliamo che la posta inviata sia vuota. Se il file parte lo stesso, il pulsante di conferma non ci protegge davvero. Fonti AI Risk Management Framework · 2023 International AI Safety Report 2026 · 2026 Regolamento (UE) 2024/1689 · 2024"
+          "Come si riducono i rischi? Il programma dovrebbe concedere solo i permessi necessari, verificare i dati richiesti e fermarsi se mancano informazioni essenziali. Prima di un’azione delicata, chi decide deve poterne leggere gli effetti e avere il tempo di rifiutare. La verifica deve includere richieste incomplete, comandi contraddittori e annullamenti. Si controlla lo stato finale del servizio, perché una conferma scritta dal modello da sola non dimostra che l’azione sia stata eseguita o bloccata. Fonti AI Risk Management Framework · 2023 International AI Safety Report 2026 · 2026 Regolamento (UE) 2024/1689 · 2024"
         ],
         [
           "domanda",
@@ -254,17 +254,17 @@ const atlante = {
     {
       "numero": 12,
       "titolo": "Una macchina può essere cosciente?",
-      "sintesi": "Essere coscienti significa, tra le altre cose, provare qualcosa in prima persona. Un chatbot può descrivere la paura in modo convincente. Leggere quella frase non basta per sapere se la prova davvero.",
+      "sintesi": "La coscienza, nel senso discusso qui, è l’esperienza soggettiva di percepire o provare qualcosa. Possiamo osservare il comportamento di un sistema e analizzarne i calcoli. Resta aperto il problema di come collegare queste osservazioni a un’esperienza interiore.",
       "pagina": "pages/coscienza.html",
       "immagine": "assets/images/mind.svg",
       "sezioni": [
         [
           "lettura-1",
-          "Una domanda ancora aperta Cosa capiamo da una chat? Prima di un’interrogazione ci si può chiudere lo stomaco. Un chatbot può descrivere benissimo quella sensazione. Come facciamo a sapere se la prova? Nel test di Turing una persona scambia messaggi senza vedere chi le risponde. Deve capire se sta scrivendo a una persona o a una macchina. Anche se la macchina riesce a sembrare umana, il test non ci dice se prova qualcosa. Fonti Computing Machinery and Intelligence · 1950 Minds, brains, and programs · 1980 Consciousness in Artificial Intelligence · 2023"
+          "Una domanda ancora aperta Cosa capiamo da una chat? Un modello linguistico ha appreso le relazioni tra situazioni, descrizioni di emozioni e frasi in prima persona. Può produrre un resoconto coerente del dolore perché ha appreso come viene descritto. Da questo risultato linguistico, da solo, non possiamo stabilire se provi dolore. Nel test di Turing una persona scambia messaggi senza vedere chi le risponde. Deve capire se sta scrivendo a una persona o a una macchina. Anche se la macchina riesce a sembrare umana, il test non ci dice se prova qualcosa. Fonti Computing Machinery and Intelligence · 1950 Minds, brains, and programs · 1980 Consciousness in Artificial Intelligence · 2023"
         ],
         [
           "esperimenti",
-          "Due programmi, stessa risposta Un programma copia “ho paura” da un elenco. Un altro costruisce la frase sul momento. Se leggiamo solo la risposta, come li distinguiamo? Proviamo a chiedere “Di cosa hai paura?”. Se uno dei programmi sa continuare il discorso, abbiamo scoperto che sa rispondere anche alla seconda domanda. Ci resta però lo stesso dubbio. Sta descrivendo una sensazione o la sta vivendo? Se giudichi il comportamento, entrambi superano la stessa prova descritta. Se conta l’organizzazione causale, chiediti quali osservazioni potrebbero rivelare una differenza. Quali indizi considereresti pertinenti per valutare l’esperienza soggettiva?"
+          "Che cosa possiamo misurare? La stessa risposta può derivare da processi interni molto diversi. Un sistema può recuperare una frase fissa, un altro può costruirla in base al contesto. Se osserviamo soltanto la frase finale perdiamo l’informazione sul processo che l’ha prodotta. Analizzare i meccanismi interni permette di studiare memoria, attenzione e capacità di integrare informazioni. Rimane controverso quali di queste proprietà siano necessarie o sufficienti per la coscienza. Non disponiamo di un test condiviso che risolva la questione per le macchine. Se giudichi il comportamento, entrambi superano la stessa prova descritta. Se conta l’organizzazione causale, chiediti quali osservazioni potrebbero rivelare una differenza. Quali indizi considereresti pertinenti per valutare l’esperienza soggettiva?"
         ],
         [
           "domanda",
@@ -275,17 +275,17 @@ const atlante = {
     {
       "numero": 13,
       "titolo": "Perché farlo noi?",
-      "sintesi": "Anche quando l’IA svolge un esercizio al posto nostro, vale la pena provarci. È facendo tentativi e correggendo gli errori che impariamo a cavarcela da soli quando cambia la consegna.",
+      "sintesi": "Quando deleghiamo un compito all’IA cambiano sia il risultato sia le occasioni che abbiamo per imparare. La scelta dipende dalla capacità che vogliamo sviluppare e dalle decisioni di cui vogliamo restare responsabili.",
       "pagina": "pages/umanita.html",
       "immagine": "assets/images/human.svg",
       "sezioni": [
         [
           "lettura-1",
-          "Interpretazione Perché ci teniamo a farlo noi? Possiamo far scrivere una canzone all’IA in pochi secondi. Ma se ci piace suonare con gli amici, il bello è anche passare il pomeriggio a provarla insieme. Anche in laboratorio, una delle soddisfazioni più grandi è trovare insieme l’errore che ci ha bloccati per un’ora. Fonti Recommendation on the Ethics of Artificial Intelligence · 2021"
+          "Interpretazione Perché ci teniamo a farlo noi? Imparare richiede di recuperare conoscenze, scegliere un metodo e confrontare le conseguenze delle proprie scelte con il risultato atteso. Leggere una soluzione già pronta può dare una sensazione di chiarezza senza allenare questi passaggi. Un modo per capire se abbiamo imparato è affrontare una variante senza assistenza. Se sappiamo spiegare perché il metodo funziona e quando va cambiato, abbiamo una prova più solida della nostra comprensione. Fonti Recommendation on the Ethics of Artificial Intelligence · 2021"
         ],
         [
           "lettura-2",
-          "Prospettive Quale parte del lavoro è nostra? Due studenti consegnano lo stesso programma. Il prof chiede di aggiungere un pulsante. È lì che si vede chi ha capito il codice. Per esempio, il chatbot ci propone di ricaricare la pagina quando premiamo il pulsante. Noi ci accorgiamo che così perdiamo il testo già scritto. Se spieghiamo come abbiamo risolto il problema, il prof può capire quali scelte abbiamo fatto noi. Fonti Recommendation on the Ethics of Artificial Intelligence · 2021"
+          "Prospettive Quale parte del lavoro è nostra? In un progetto assistito dall’IA distinguiamo chi definisce l’obiettivo, chi genera le proposte e chi sceglie il risultato finale. Questi contributi possono essere diversi anche quando due elaborati si somigliano. Per rendere visibile il proprio contributo è utile documentare quali parti sono state generate, quali alternative abbiamo scartato e quali verifiche abbiamo svolto. Chi presenta il lavoro deve poter giustificare le decisioni prese. Fonti Recommendation on the Ethics of Artificial Intelligence · 2021"
         ],
         [
           "domanda",
@@ -296,13 +296,13 @@ const atlante = {
     {
       "numero": 14,
       "titolo": "Scenari futuri",
-      "sintesi": "Lo stesso strumento può aiutare alcuni e lasciare indietro altri. Un tutor digitale, per esempio, può dare esercizi personalizzati, ma se costa troppo molti studenti non potranno usarlo.",
+      "sintesi": "Gli effetti futuri dell’IA dipendono dalle capacità tecniche, dai costi di accesso e dalle regole che ne governano l’uso. Confrontare scenari diversi permette di capire quali decisioni possono cambiare il risultato.",
       "pagina": "pages/futuro.html",
       "immagine": "assets/images/city.svg",
       "sezioni": [
         [
           "lettura-1",
-          "Come leggere gli scenari Uno scenario è una storia su quello che potrebbe succedere. Abbiamo scelto il 2030, il 2035 e il 2040 per immaginare la vita tra qualche anno. Le date ci aiutano a raccontare gli esempi. Nessuno sa se o quando succederanno davvero. Fonti Energy and AI · 2025 Generative AI and Jobs: A Refined Global Index of Occupational Exposure · 2025 International AI Safety Report 2026 · 2026"
+          "Come leggere gli scenari Uno scenario descrive una catena di cause possibili. Si parte da una condizione iniziale, si dichiara che cosa si suppone cambierà e si esaminano le conseguenze per le persone coinvolte. Per valutarlo bisogna chiedersi quale passaggio è più incerto e quali dati potrebbero smentirlo. Le date del 2030, 2035 e 2040 servono a distinguere diversi orizzonti temporali. Non indicano scadenze previste per lo sviluppo dell’IA. Fonti Energy and AI · 2025 Generative AI and Jobs: A Refined Global Index of Occupational Exposure · 2025 International AI Safety Report 2026 · 2026"
         ],
         [
           "scenari",
@@ -317,17 +317,17 @@ const atlante = {
     {
       "numero": 15,
       "titolo": "Prepararsi al futuro",
-      "sintesi": "A un colloquio è utile saper raccontare un progetto. Possiamo partire da un errore che abbiamo trovato, spiegare come lo abbiamo corretto e mostrare la prova che ci ha convinto.",
+      "sintesi": "Lavorare con l’IA richiede conoscenze della materia, capacità di formulare un problema e strumenti per verificare la soluzione. Queste competenze permettono di riconoscere anche errori che il sistema presenta con sicurezza.",
       "pagina": "pages/competenze.html",
       "immagine": "assets/images/robot.svg",
       "sezioni": [
         [
           "lettura-1",
-          "Essenziale Come raccontare un progetto Immaginiamo di aver creato un filtro antispam. All’inizio bloccava tutte le mail con la parola “gratis”, compresa quella della scuola. Al colloquio possiamo mostrare come abbiamo aggiunto altri controlli e riprovato il filtro su nuove mail. Per scegliere cosa fare dopo la quinta, guardiamo quali progetti si fanno in laboratorio e dove si può fare uno stage. Fonti Computer Science Curricula 2023 · 2024 Generative AI and Jobs: A Refined Global Index of Occupational Exposure · 2025 AI Risk Management Framework · 2023"
+          "Essenziale Come raccontare un progetto Un progetto rende visibile il metodo seguito. Conviene spiegare quale problema si voleva risolvere, quali vincoli hanno orientato le scelte e come si è misurato il risultato. Una prova convincente indica anche in quali condizioni la soluzione fallisce e che cosa resta da migliorare. Per confrontare i percorsi dopo il diploma, esaminiamo i programmi di studio, le ore di laboratorio, le possibilità di tirocinio e la preparazione richiesta in ingresso. Fonti Computer Science Curricula 2023 · 2024 Generative AI and Jobs: A Refined Global Index of Occupational Exposure · 2025 AI Risk Management Framework · 2023"
         ],
         [
           "percorsi",
-          "A confronto Confronta quattro percorsi Immaginiamo un robot che deve fermarsi davanti a un muro. Chi lavora con i sensori misura la distanza. Chi programma decide a che distanza farlo fermare. Chi studia i dati controlla quante volte il robot si è fermato in tempo. Chi si occupa di sicurezza controlla chi può dargli comandi. Percorso Da cosa si parte Cosa impari Possibili lavori Dove aiuta l’IA Informatica Algoritmi e linguaggi Trovare errori nel codice Programmatore Scrivere test Sicurezza informatica Reti e sistemi Proteggere i dati Tecnico della sicurezza informatica Ordinare le segnalazioni Analisi dei dati Statistica e dati Leggere i risultati Analista di dati Preparare grafici Robotica Sensori e motori Programmare i movimenti Tecnico di robotica Simulare un percorso"
+          "A confronto Confronta quattro percorsi I percorsi differiscono per il livello del sistema su cui si interviene. L’elettronica riguarda i segnali e i componenti fisici, la programmazione definisce il comportamento del software, l’analisi dei dati misura le prestazioni e la sicurezza protegge accessi e informazioni. Percorso Da cosa si parte Cosa impari Possibili lavori Dove aiuta l’IA Informatica Algoritmi e linguaggi Trovare errori nel codice Programmatore Scrivere test Sicurezza informatica Reti e sistemi Proteggere i dati Tecnico della sicurezza informatica Ordinare le segnalazioni Analisi dei dati Statistica e dati Leggere i risultati Analista di dati Preparare grafici Robotica Sensori e motori Programmare i movimenti Tecnico di robotica Simulare un percorso"
         ],
         [
           "domanda",
@@ -338,13 +338,13 @@ const atlante = {
     {
       "numero": 16,
       "titolo": "Biblioteca",
-      "sintesi": "Per controllare un dato cerchiamo il documento originale, la data e cosa è stato misurato. Qui abbiamo raccolto le fonti del progetto e un glossario per le parole più tecniche.",
+      "sintesi": "Una fonte è utile quando permette di ricostruire come si è arrivati a un’affermazione. Per valutarla occorre distinguere i dati raccolti, il metodo usato per interpretarli e i limiti delle conclusioni.",
       "pagina": "pages/fonti.html",
       "immagine": "assets/images/transformer.svg",
       "sezioni": [
         [
           "lettura-1",
-          "Come leggere i dati Come valutiamo le fonti Leggiamo “un lavoro su quattro è esposto all’IA”. Significa che un lavoratore su quattro perderà il posto? Per capirlo apriamo lo studio e controlliamo cosa hanno contato i ricercatori. Hanno contato i lavori in cui l’IA può svolgere almeno un compito, anche solo in parte. Non hanno contato i licenziamenti. Fonti AI Risk Management Framework · 2023 Generative AI and Jobs: A Refined Global Index of Occupational Exposure · 2025 AI Index Report 2026 · 2026"
+          "Come leggere i dati Come valutiamo le fonti Per leggere una percentuale bisogna identificare il gruppo di riferimento, il periodo e la proprietà misurata. Una stima dell’esposizione all’IA riguarda i compiti che la tecnologia potrebbe svolgere. Per misurare i posti di lavoro persi servono invece dati sull’occupazione nel tempo e un metodo per distinguere l’effetto dell’IA da altre cause. Fonti AI Risk Management Framework · 2023 Generative AI and Jobs: A Refined Global Index of Occupational Exposure · 2025 AI Index Report 2026 · 2026"
         ],
         [
           "bibliografia",
@@ -352,7 +352,7 @@ const atlante = {
         ],
         [
           "glossario",
-          "Parole utili Glossario Tocca una parola per tornare al capitolo in cui viene usata. AGI IA capace di affrontare molti compiti diversi. Non esiste un unico test per stabilire quando si raggiunge questo livello. Bias Un errore che si ripete e può dare un vantaggio o uno svantaggio allo stesso gruppo di persone. Deepfake Audio, foto o video modificato o creato con l’IA per far sembrare vero qualcosa che non è successo. Esposizione occupazionale Quanto le attività di un lavoro potrebbero cambiare grazie all’IA. Inferenza Fase in cui il modello usa quello che ha imparato per dare una risposta. Overfitting Il modello ha imparato gli esempi a memoria e sbaglia quando ne vede di nuovi. Profilazione Un programma usa dati come le tue ricerche per provare a capire cosa fai o cosa ti interessa. Token Un pezzo di testo che il modello elabora, come una parola o parte di una parola."
+          "Parole utili Glossario Tocca una parola per tornare al capitolo in cui viene usata. AGI IA capace di affrontare molti compiti diversi. Non esiste un unico test per stabilire quando si raggiunge questo livello. Bias Un errore che si ripete e può dare un vantaggio o uno svantaggio allo stesso gruppo di persone. Deepfake Audio, foto o video modificato o creato con l’IA per far sembrare vero qualcosa che non è successo. Esposizione occupazionale Quanto le attività di un lavoro potrebbero cambiare grazie all’IA. Inferenza Fase in cui il modello usa quello che ha imparato per dare una risposta. Overfitting Adattamento eccessivo ai dati di addestramento che riduce la capacità di generalizzare a dati nuovi. Profilazione Un programma usa dati come le tue ricerche per provare a capire cosa fai o cosa ti interessa. Token Un pezzo di testo che il modello elabora, come una parola o parte di una parola. Attenzione Meccanismo che combina le informazioni dei token disponibili dando un peso diverso a ciascuno in base al contesto. Parametri Valori numerici che determinano come il modello trasforma gli ingressi in risultati. Vengono aggiornati durante l’addestramento. Perdita Numero che misura quanto la previsione si discosta dal risultato desiderato secondo il criterio scelto. Retropropagazione Calcolo che risale gli strati della rete per stabilire come la perdita varia al variare dei parametri. Temperatura Valore che regola quanto le differenze tra i punteggi dei token incidono sulle probabilità di estrazione. Vettore Sequenza ordinata di numeri che rappresenta informazioni usate nei calcoli della rete."
         ],
         [
           "domanda",
@@ -363,13 +363,13 @@ const atlante = {
     {
       "numero": 17,
       "titolo": "Conclusioni e dibattito",
-      "sintesi": "Per noi l’IA è utile quando ci aiuta a capire un errore. Se ci dà sempre il lavoro già fatto, rischiamo di perdere la voglia di provarci. La prova è riuscire a rifare l’esercizio da soli.",
+      "sintesi": "I modelli linguistici generano testo stimando le probabilità dei token. La qualità della risposta dipende dal contesto e dai dati di addestramento. Chi la usa deve stabilire quali verifiche servono in base alle conseguenze di un errore.",
       "pagina": "pages/conclusioni.html",
       "immagine": "assets/images/human.svg",
       "sezioni": [
         [
           "punto-di-vista",
-          "L’IA a scuola Il nostro punto di vista Per noi l’IA è un ottimo strumento, ma va usata con criterio. Se abbiamo sempre la soluzione pronta, rischiamo di diventare più svogliati. Se il programma si blocca con una lista vuota, preferiamo chiedere “perché succede?” e provare a correggerlo noi. Poi il prof cambia la consegna. Riusciamo ancora a farlo?"
+          "L’IA a scuola Il nostro punto di vista Per noi il valore dell’IA a scuola dipende da ciò che sappiamo fare dopo averla usata. Una spiegazione è utile se ci permette di individuare un errore, ricostruire il ragionamento e applicarlo a un problema diverso. Per questo preferiamo distinguere il primo tentativo, il confronto con il suggerimento del chatbot e la verifica autonoma. Se saltiamo il primo passaggio, diventa difficile capire che cosa ci mancava. La domanda che ci poniamo alla fine è se riusciamo ancora a motivare le nostre scelte quando cambia la consegna."
         ],
         [
           "sviluppo",
@@ -385,7 +385,7 @@ const atlante = {
         ],
         [
           "quiz",
-          "Quiz finale Ci sono sei domande. Ogni risposta giusta vale un punto. Dopo ogni scelta trovi una breve spiegazione. Attiva JavaScript per iniziare il quiz."
+          "Quiz finale Ci sono otto domande. Ogni risposta giusta vale un punto. Dopo ogni scelta trovi una breve spiegazione. Attiva JavaScript per iniziare il quiz."
         ],
         [
           "domanda",
@@ -400,8 +400,14 @@ const atlante = {
     "Deepfake": "Audio, foto o video modificato o creato con l’IA per far sembrare vero qualcosa che non è successo.",
     "Esposizione occupazionale": "Quanto le attività di un lavoro potrebbero cambiare grazie all’IA.",
     "Inferenza": "Fase in cui il modello usa quello che ha imparato per dare una risposta.",
-    "Overfitting": "Il modello ha imparato gli esempi a memoria e sbaglia quando ne vede di nuovi.",
+    "Overfitting": "Adattamento eccessivo ai dati di addestramento che riduce la capacità di generalizzare a dati nuovi.",
     "Profilazione": "Un programma usa dati come le tue ricerche per provare a capire cosa fai o cosa ti interessa.",
-    "Token": "Un pezzo di testo che il modello elabora, come una parola o parte di una parola."
+    "Token": "Un pezzo di testo che il modello elabora, come una parola o parte di una parola.",
+    "Attenzione": "Meccanismo che combina le informazioni dei token disponibili dando un peso diverso a ciascuno in base al contesto.",
+    "Parametri": "Valori numerici che determinano come il modello trasforma gli ingressi in risultati. Vengono aggiornati durante l’addestramento.",
+    "Perdita": "Numero che misura quanto la previsione si discosta dal risultato desiderato secondo il criterio scelto.",
+    "Retropropagazione": "Calcolo che risale gli strati della rete per stabilire come la perdita varia al variare dei parametri.",
+    "Temperatura": "Valore che regola quanto le differenze tra i punteggi dei token incidono sulle probabilità di estrazione.",
+    "Vettore": "Sequenza ordinata di numeri che rappresenta informazioni usate nei calcoli della rete."
   }
 };

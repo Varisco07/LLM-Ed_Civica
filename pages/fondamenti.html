@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Come impara l’IA? | LLM ed Educazione Civica</title>
-<meta name="description" content="L’intelligenza artificiale può imparare a riconoscere schemi negli esempi. Un filtro antispam, per esempio, usa le mail già classificate per capire quali nuovi messaggi potrebbero essere indesiderati.">
+<meta name="description" content="L’intelligenza artificiale comprende sistemi capaci di riconoscere schemi, fare previsioni o generare contenuti. Nell’apprendimento automatico il computer modifica un modello matematico usando i dati. Che cosa cambia, concretamente, quando impara?">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Fondamenti dell’intelligenza artificiale | LLM ed Educazione Civica">
-<meta property="og:description" content="L’intelligenza artificiale può imparare a riconoscere schemi negli esempi. Un filtro antispam, per esempio, usa le mail già classificate per capire quali nuovi messaggi potrebbero essere indesiderati.">
+<meta property="og:description" content="L’intelligenza artificiale comprende sistemi capaci di riconoscere schemi, fare previsioni o generare contenuti. Nell’apprendimento automatico il computer modifica un modello matematico usando i dati. Che cosa cambia, concretamente, quando impara?">
 <meta property="og:locale" content="it_IT">
 <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/fonts.css">
@@ -31,7 +31,7 @@
 <div>
 <p class="eyebrow">Capitolo 02 / 17</p>
 <h1>Come impara l’IA?</h1>
-<p>L’intelligenza artificiale può imparare a riconoscere schemi negli esempi. Un filtro antispam, per esempio, usa le mail già classificate per capire quali nuovi messaggi potrebbero essere indesiderati.</p>
+<p>L’intelligenza artificiale comprende sistemi capaci di riconoscere schemi, fare previsioni o generare contenuti. Nell’apprendimento automatico il computer modifica un modello matematico usando i dati. Che cosa cambia, concretamente, quando impara?</p>
 </div>
 <img class="chapter-art" src="../assets/images/neural.svg" alt="Rete di nodi e connessioni" width="640" height="360">
 </div>
@@ -40,25 +40,29 @@
 <aside class="chapter-aside"><nav aria-label="Indice del capitolo"><p class="eyebrow">In questo capitolo</p>
 <ol>
 <li><a href="#lettura-1">Come impara una macchina?</a></li>
-<li><a href="#lettura-2">Le reti neurali</a></li>
+<li><a href="#lettura-2">Come si aggiornano i pesi di una rete neurale?</a></li>
 <li><a href="#lettura-3">Come si verifica se ha imparato?</a></li>
 <li><a href="#cronologia">Cronologia dell’IA</a></li>
 <li><a href="#domanda">Domanda aperta</a></li>
 </ol></nav></aside>
  <article class="reading"><section class="chapter-section" id="lettura-1"><p class="eyebrow">Essenziale</p>
 <h2>Come impara una macchina?</h2>
-<p>Come separiamo le mail che ci interessano dalla pubblicità indesiderata, cioè lo spam? Una prima idea è dare al computer una regola precisa.</p>
-<p>Gli diciamo di bloccare ogni mail che contiene la parola “gratis”. Poi la scuola ci invita a un corso gratis e il filtro blocca anche quella mail. La regola è troppo rigida.</p>
+<p>Un <strong>modello</strong> è una funzione che trasforma dati in una previsione. Per elaborare immagini, suoni o parole, il computer prima li rappresenta con numeri. Il modo in cui combina quei numeri dipende da altri valori, chiamati <strong>parametri</strong>. Sono questi i valori che cambiano durante l’addestramento.</p>
+<p>Nell’apprendimento supervisionato, per ogni dato di partenza conosciamo il risultato desiderato. Il modello fa una previsione e una funzione chiamata <strong>perdita</strong> misura quanto si discosta dal risultato atteso. L’obiettivo è ridurre la perdita media su molti dati.</p>
+<p>Da dove arriva il risultato atteso quando si addestra un chatbot? Nel testo di addestramento la parola successiva è già scritta. Il modello vede solo la parte precedente e prova a prevedere il pezzo successivo. Il testo stesso fornisce il segnale per imparare.</p>
 
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-deep">Deep learning · 2015</a><a href="../pages/fonti.html#src-sutton">Reinforcement Learning: An Introduction · 2018</a>
-</div></section><section class="chapter-section" id="lettura-2"><h2>Le reti neurali</h2>
-<p>Una rete neurale è un sistema che impara dagli esempi. Le mostriamo tante mail e per ognuna le diciamo se è spam. All’inizio la rete sbaglia spesso. Confrontando le sue risposte con quelle giuste, impara quali indizi contano di più.</p>
-<p>Per esempio, “gratis” da solo dice poco. Se la stessa mail ci chiede anche di aprire un link e inserire la password, abbiamo un motivo in più per dubitare. Questo modo di imparare dagli esempi si chiama <em>machine learning</em>.</p>
+</div></section><section class="chapter-section" id="lettura-2"><h2>Come si aggiornano i pesi di una rete neurale?</h2>
+<p>Una rete neurale è un modello organizzato in strati. In ogni strato, ciascuna unità moltiplica i valori in ingresso per dei parametri chiamati <strong>pesi</strong>, somma i prodotti e aggiunge un valore di base. Una funzione di attivazione trasforma il risultato prima di passarlo allo strato successivo. Le attivazioni non lineari permettono alla rete di rappresentare relazioni complesse.</p>
+<p><strong>Come si correggono i pesi?</strong> Dopo aver calcolato la perdita, un algoritmo ripercorre la rete dall’uscita verso l’ingresso. Per ogni peso calcola quanto e in quale direzione cambierebbe la perdita se quel peso variasse di poco. Questo calcolo si chiama retropropagazione.</p>
+<p>Un secondo algoritmo, l’ottimizzatore, usa queste informazioni per aggiornare i pesi a piccoli passi. La rete ripete il ciclo su gruppi di dati. Quando poi la usiamo per ottenere una risposta, di norma i pesi rimangono fissi. Questa fase si chiama <strong>inferenza</strong>.</p>
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-deep">Deep learning · 2015</a>
 </div></section><section class="chapter-section" id="lettura-3"><h2>Come si verifica se ha imparato?</h2>
-<p>Proviamo il filtro su mail nuove. Se riconosce bene solo quelle che ha già visto, forse ha imparato gli esempi a memoria. È come saper rifare un esercizio e bloccarsi appena il prof cambia i numeri. In informatica si chiama <strong>overfitting</strong>.</p>
+<p>L’obiettivo è la <strong>generalizzazione</strong>, cioè ottenere buoni risultati anche su dati nuovi. Per misurarla si tengono separati i dati di addestramento, quelli di validazione usati per scegliere la configurazione e quelli del test finale.</p>
+<p>Se l’errore sui dati di addestramento continua a scendere mentre quello di validazione aumenta, la rete potrebbe essersi adattata troppo alle particolarità dei dati già visti. Questo fenomeno si chiama <strong>overfitting</strong>.</p>
+<p>Anche un buon punteggio medio può nascondere errori sistematici. Se alcuni gruppi sono poco rappresentati nei dati, il modello può funzionare peggio per loro. Per individuare queste distorsioni, dette anche bias, bisogna confrontare i risultati nei diversi gruppi.</p>
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-fc">Are Emergent Abilities of Large Language Models a Mirage? · 2023</a><a href="../pages/fonti.html#src-hope">Training Compute-Optimal Large Language Models · 2022</a>
 </div></section><section class="chapter-section" id="cronologia"><p class="eyebrow">Cronologia</p>
@@ -79,7 +83,7 @@
 <span>Fonti</span><a href="../pages/fonti.html#src-instruct">Training language models to follow instructions with human feedback · 2022</a>
 </div></details>
 </div></section><section class="question chapter-section" id="domanda"><p class="eyebrow">Domanda aperta</p>
-<h2>Come proveresti il filtro su mail che non ha mai visto?</h2>
+<h2>Perché misurare gli errori sui dati di addestramento non basta per capire se una rete ha imparato?</h2>
 <div class="refs related">
 <span>Concetti correlati</span><a href="llm.html">Come scrive un chatbot?</a><a href="uomo-macchina.html">Chi trova l’errore?</a>
 </div></section><nav class="next-prev" aria-label="Capitoli adiacenti"><a href="../index.html"><span>← Torna all’inizio</span>Homepage</a><a href="llm.html"><span>Capitolo successivo →</span>Come scrive un chatbot?</a></nav></article>

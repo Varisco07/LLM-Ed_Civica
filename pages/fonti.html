@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Biblioteca | LLM ed Educazione Civica</title>
-<meta name="description" content="Per controllare un dato cerchiamo il documento originale, la data e cosa è stato misurato. Qui abbiamo raccolto le fonti del progetto e un glossario per le parole più tecniche.">
+<meta name="description" content="Una fonte è utile quando permette di ricostruire come si è arrivati a un’affermazione. Per valutarla occorre distinguere i dati raccolti, il metodo usato per interpretarli e i limiti delle conclusioni.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Biblioteca | LLM ed Educazione Civica">
-<meta property="og:description" content="Per controllare un dato cerchiamo il documento originale, la data e cosa è stato misurato. Qui abbiamo raccolto le fonti del progetto e un glossario per le parole più tecniche.">
+<meta property="og:description" content="Una fonte è utile quando permette di ricostruire come si è arrivati a un’affermazione. Per valutarla occorre distinguere i dati raccolti, il metodo usato per interpretarli e i limiti delle conclusioni.">
 <meta property="og:locale" content="it_IT">
 <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/fonts.css">
@@ -31,7 +31,7 @@
 <div>
 <p class="eyebrow">Capitolo 16 / 17</p>
 <h1>Biblioteca</h1>
-<p>Per controllare un dato cerchiamo il documento originale, la data e cosa è stato misurato. Qui abbiamo raccolto le fonti del progetto e un glossario per le parole più tecniche.</p>
+<p>Una fonte è utile quando permette di ricostruire come si è arrivati a un’affermazione. Per valutarla occorre distinguere i dati raccolti, il metodo usato per interpretarli e i limiti delle conclusioni.</p>
 </div>
 <img class="chapter-art" src="../assets/images/transformer.svg" alt="Flusso di connessioni tra due sequenze di token" width="640" height="360">
 </div>
@@ -46,7 +46,7 @@
 </ol></nav></aside>
  <article class="reading"><section class="chapter-section" id="lettura-1"><p class="eyebrow">Come leggere i dati</p>
 <h2>Come valutiamo le fonti</h2>
-<p>Leggiamo “un lavoro su quattro è esposto all’IA”. Significa che un lavoratore su quattro perderà il posto? Per capirlo apriamo lo studio e controlliamo cosa hanno contato i ricercatori. Hanno contato i lavori in cui l’IA può svolgere almeno un compito, anche solo in parte. Non hanno contato i licenziamenti.</p>
+<p>Per leggere una percentuale bisogna identificare il gruppo di riferimento, il periodo e la proprietà misurata. Una stima dell’esposizione all’IA riguarda i compiti che la tecnologia potrebbe svolgere. Per misurare i posti di lavoro persi servono invece dati sull’occupazione nel tempo e un metodo per distinguere l’effetto dell’IA da altre cause.</p>
 
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-nist">AI Risk Management Framework · 2023</a><a href="../pages/fonti.html#src-ilo">Generative AI and Jobs: A Refined Global Index of Occupational Exposure · 2025</a><a href="../pages/fonti.html#src-index">AI Index Report 2026 · 2026</a>
@@ -226,7 +226,7 @@
 
 <div>
 <dt><a href="fondamenti.html">Overfitting</a></dt>
-<dd>Il modello ha imparato gli esempi a memoria e sbaglia quando ne vede di nuovi.</dd>
+<dd>Adattamento eccessivo ai dati di addestramento che riduce la capacità di generalizzare a dati nuovi.</dd>
 </div>
 <div>
 <dt><a href="etica.html">Profilazione</a></dt>
@@ -238,6 +238,30 @@
 <dd>Un pezzo di testo che il modello elabora, come una parola o parte di una parola.</dd>
 </div>
 
+<div>
+<dt><a href="llm.html">Attenzione</a></dt>
+<dd>Meccanismo che combina le informazioni dei token disponibili dando un peso diverso a ciascuno in base al contesto.</dd>
+</div>
+<div>
+<dt><a href="fondamenti.html">Parametri</a></dt>
+<dd>Valori numerici che determinano come il modello trasforma gli ingressi in risultati. Vengono aggiornati durante l’addestramento.</dd>
+</div>
+<div>
+<dt><a href="fondamenti.html">Perdita</a></dt>
+<dd>Numero che misura quanto la previsione si discosta dal risultato desiderato secondo il criterio scelto.</dd>
+</div>
+<div>
+<dt><a href="fondamenti.html">Retropropagazione</a></dt>
+<dd>Calcolo che risale gli strati della rete per stabilire come la perdita varia al variare dei parametri.</dd>
+</div>
+<div>
+<dt><a href="llm.html">Temperatura</a></dt>
+<dd>Valore che regola quanto le differenze tra i punteggi dei token incidono sulle probabilità di estrazione.</dd>
+</div>
+<div>
+<dt><a href="llm.html">Vettore</a></dt>
+<dd>Sequenza ordinata di numeri che rappresenta informazioni usate nei calcoli della rete.</dd>
+</div>
 </dl></section><section class="question chapter-section" id="domanda"><p class="eyebrow">Domanda aperta</p>
 <h2>Un dato sul lavoro negli Stati Uniti vale anche per l’Italia? Cosa controlleresti?</h2>
 <div class="refs related">

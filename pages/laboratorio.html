@@ -65,12 +65,15 @@
 <details class="deep"><summary>Una parola è sempre un token?</summary>
 <p>Qui ogni parola vale un token e aggiungiamo il punto alla fine. Un vero modello divide il testo in base al suo vocabolario. Per esempio, potrebbe leggere “gattino” come “gatt” e “ino”. Anche spazi e punteggiatura possono far parte dei token.</p></details>
 <details class="deep"><summary>Come cambia la previsione con il contesto?</summary>
+<p>In una rete Transformer il meccanismo di attenzione combina informazioni provenienti dai token precedenti. Cambiando un token si modifica la rappresentazione del contesto, quindi possono cambiare anche i punteggi dei candidati.</p>
 <p>Prova “Il cuoco” e poi “Il gatto”. Il verbo più probabile cambia. Nascondi il soggetto e ripeti il confronto. Ora il simulatore vede solo “Il” e usa gli stessi pesi per tutti.</p>
 <p>Qui abbiamo scritto i pesi a mano. Un modello linguistico li impara da moltissimi testi e usa un meccanismo chiamato attenzione per combinare le informazioni dei token precedenti. Nascondere il soggetto serve a mostrare l’effetto di un’informazione mancante.</p></details>
 <details class="deep"><summary>Come si passa dai numeri alla frase?</summary>
-<p>Ogni candidato occupa una parte di una linea lunga 100. Se “insegue” ha il 60%, occupa 60 spazi su 100. Generare significa estrarre un punto a caso sulla linea e scegliere la parola che lo contiene. Il modello aggiunge la scelta al testo e ripete il calcolo.</p>
+<p>Il modello calcola un punteggio per ogni token. La funzione softmax converte i punteggi in probabilità. Per estrarre il prossimo token, il programma assegna a ciascun candidato una porzione di un intervallo proporzionale alla sua probabilità e genera un numero casuale.</p>
+<p>Immagina una linea lunga 100. Se “insegue” ha il 60%, occupa 60 spazi su 100. Generare significa estrarre un punto a caso sulla linea e scegliere la parola che lo contiene. Il modello aggiunge la scelta al testo e ripete il calcolo.</p>
 <p>La temperatura cambia lo spazio di ogni candidato. Una temperatura bassa favorisce quelli già in testa. Una più alta rende le probabilità più simili. Prova a generare più volte con lo stesso soggetto.</p></details>
 <details class="deep"><summary>Una risposta probabile è anche vera?</summary>
+<p>La probabilità stima quanto è attesa una sequenza di parole nel contesto. Verificare un fatto richiede informazioni sul mondo esterno.</p>
 <p>“Il gatto insegue un topo” suona naturale. Non sappiamo però se ci sia davvero un gatto nella stanza. La probabilità riguarda il testo che potrebbe seguire. Per verificare un fatto serve una fonte indipendente.</p></details>
 <a class="button secondary" href="llm.html">Leggi il capitolo sui chatbot →</a>
 </section>

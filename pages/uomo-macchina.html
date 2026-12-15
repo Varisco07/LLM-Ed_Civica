@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chi trova l’errore? | LLM ed Educazione Civica</title>
-<meta name="description" content="Un programma scritto da un chatbot può funzionare al primo tentativo e avere comunque un errore. Per scoprirlo, proviamo a cambiare i dati e decidiamo prima quale risultato ci aspettiamo.">
+<meta name="description" content="Generare una soluzione e verificarla sono due operazioni diverse. Il modello propone una risposta in base al contesto. Per stabilire se è corretta serve un criterio indipendente, definito prima di vedere il risultato.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Intelligenza umana e artificiale | LLM ed Educazione Civica">
-<meta property="og:description" content="Un programma scritto da un chatbot può funzionare al primo tentativo e avere comunque un errore. Per scoprirlo, proviamo a cambiare i dati e decidiamo prima quale risultato ci aspettiamo.">
+<meta property="og:description" content="Generare una soluzione e verificarla sono due operazioni diverse. Il modello propone una risposta in base al contesto. Per stabilire se è corretta serve un criterio indipendente, definito prima di vedere il risultato.">
 <meta property="og:locale" content="it_IT">
 <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/fonts.css">
@@ -31,7 +31,7 @@
 <div>
 <p class="eyebrow">Capitolo 04 / 17</p>
 <h1>Chi trova l’errore?</h1>
-<p>Un programma scritto da un chatbot può funzionare al primo tentativo e avere comunque un errore. Per scoprirlo, proviamo a cambiare i dati e decidiamo prima quale risultato ci aspettiamo.</p>
+<p>Generare una soluzione e verificarla sono due operazioni diverse. Il modello propone una risposta in base al contesto. Per stabilire se è corretta serve un criterio indipendente, definito prima di vedere il risultato.</p>
 </div>
 <img class="chapter-art" src="../assets/images/mind.svg" alt="Due emisferi con tracciati biologici e circuitali stilizzati" width="640" height="360">
 </div>
@@ -46,8 +46,9 @@
 </ol></nav></aside>
  <article class="reading"><section class="chapter-section" id="lettura-1"><p class="eyebrow">Essenziale</p>
 <h2>Quando un test solo non basta</h2>
-<p>Chiediamo a un chatbot di scrivere un programma che trovi il numero più grande di una lista. Il programma parte da zero e, ogni volta che incontra un numero più alto, lo tiene al posto del precedente. Con 2, 5 e 8 otteniamo 8. Sembra tutto a posto.</p>
-<p>Ora proviamo con −3, −5 e −8. Nessuno supera zero, quindi il programma risponde 0. Ma lo zero non è nemmeno nella lista! Per risolvere il problema, se la lista contiene almeno un numero, partiamo dal primo. Stavolta otteniamo −3.</p>
+<p>Verificare un programma significa confrontare il comportamento osservato con quello richiesto. Un test superato conferma che il programma ha funzionato per quei dati. Basta invece un solo risultato errato per smentire la pretesa che funzioni sempre.</p>
+<p>Per scegliere prove utili dividiamo i dati in gruppi che potrebbero attivare comportamenti diversi. Controlliamo anche i confini tra gruppi e gli ingressi per cui il problema potrebbe non avere soluzione.</p>
+<p><strong>Una prova concreta.</strong> Se un programma cerca il massimo di una lista partendo da zero, supera un test con numeri positivi. Con soli numeri negativi restituisce zero, che non appartiene alla lista. Per una lista non vuota si può partire dal primo elemento. Per una lista vuota occorre decidere esplicitamente come segnalare l’assenza di un massimo.</p>
 <div class="refs">
 <span>Fonti</span><a href="../pages/fonti.html#src-turing">Computing Machinery and Intelligence · 1950</a><a href="../pages/fonti.html#src-conscious">Consciousness in Artificial Intelligence · 2023</a><a href="../pages/fonti.html#src-levels">Levels of AGI: Operationalizing Progress on the Path to AGI · 2023</a>
 </div></section><section class="chapter-section" id="confronto"><p class="eyebrow">A confronto</p>

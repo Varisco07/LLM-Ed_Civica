@@ -118,7 +118,7 @@ if (trova('#elenco')) {
 }
 
 const schermata = trova('#schermo');
-const schede = [{titolo:'LLM ed Educazione Civica', sintesi:'Un chatbot può scrivere un programma in pochi secondi. Partiamo da come costruisce la risposta per capire quando possiamo fidarci e cosa dobbiamo controllare noi.',immagine:'assets/images/hero.webp'}, ...capitoli];
+const schede = [{titolo:'LLM ed Educazione Civica', sintesi:'Come impara una rete neurale, come genera una risposta e quali responsabilità abbiamo quando usiamo le sue previsioni per prendere decisioni.',immagine:'assets/images/hero.webp'}, ...capitoli];
 let posizione = 0;
 function mostraScheda(indice) {
   posizione = Math.max(0, Math.min(indice, schede.length-1));
@@ -218,12 +218,14 @@ if (trova('#confronto')) preparaGrafici(trova('#confronto'));
 
 function preparaQuiz(prova) {
   const domande = [
-    ['Quando scrive, cosa prova a prevedere un LLM?', ['La fonte più affidabile','Il token successivo','Il voto del lettore'],1,'Il modello usa quello che ha già letto per scegliere il pezzo di testo successivo.'],
+    ['Che cosa cambia durante l’addestramento di una rete neurale?', ['I pesi della rete','Il testo dei dati originali','Il risultato atteso di ogni prova'],0,'L’ottimizzatore aggiorna i pesi usando le informazioni calcolate dalla retropropagazione per ridurre la perdita.'],
+    ['Perché si tengono separati i dati del test finale?', ['Per aumentare il numero di parametri','Per misurare la capacità di generalizzare a dati nuovi','Per eliminare ogni possibile errore'],1,'Se i dati di prova influenzano le scelte durante lo sviluppo, il risultato può sovrastimare le prestazioni su dati nuovi.'],
+    ['Quando scrive, cosa prova a prevedere un LLM?', ['La fonte più affidabile','Il token successivo','Il voto del lettore'],1,'Il modello trasforma i punteggi dei token in probabilità. Ogni token selezionato entra nel contesto per la previsione successiva.'],
     ['Un chatbot cita uno studio. Come controlli il dato?', ['Cerco il documento originale e confronto i risultati','Chiedo al chatbot di ripetersi','Guardo solo se il titolo sembra vero'],0,'Anche se il titolo sembra vero, il chatbot potrebbe aver inventato lo studio.'],
-    ['Quando l’ILO studia come l’IA può cambiare il lavoro, cosa conta?', ['I licenziamenti previsti','I salari persi','Quanti lavoratori svolgono compiti che l’IA può fare almeno in parte'],2,'Un programma può aiutare un docente a preparare esercizi. Questo non vuol dire che possa gestire la classe al suo posto.'],
+    ['Quando l’ILO studia come l’IA può cambiare il lavoro, cosa conta?', ['I licenziamenti previsti','I salari persi','Quanti lavoratori svolgono compiti che l’IA può fare almeno in parte'],2,'L’esposizione misura quali attività potrebbero cambiare. L’effetto sugli occupati dipende da come il lavoro viene riorganizzato.'],
     ['Secondo l’AI Act, quale uso dell’IA è di solito ad alto rischio?', ['Decidere chi escludere da un colloquio','Cambiare il colore di una foto','Correggere la punteggiatura'],0,'Un programma che scarta un curriculum può togliere a una persona la possibilità di fare un colloquio.'],
     ['Quale articolo della Costituzione parla di uguaglianza?', ['Articolo 41','Articolo 3','Articolo 35'],1,'L’articolo 3 riconosce pari dignità sociale e uguaglianza davanti alla legge.'],
-    ['Quando possiamo dire che una persona ha davvero il controllo?', ['Quando una persona firma senza leggere','Quando il modello è veloce','Quando chi controlla può capire e correggere la decisione'],2,'Se un assistente sta per spedire una mail al destinatario sbagliato, dobbiamo poter bloccare l’invio.']
+    ['Quando possiamo dire che una persona ha davvero il controllo?', ['Quando una persona firma senza leggere','Quando il modello è veloce','Quando chi controlla può capire e correggere la decisione'],2,'Il controllo richiede informazioni comprensibili, tempo per valutarle e il potere di fermare o correggere la decisione.']
   ];
   let punti = 0;
   function chiedi(indice) {
