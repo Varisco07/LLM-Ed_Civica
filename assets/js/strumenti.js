@@ -32,7 +32,7 @@ for (const pulsante of document.querySelectorAll('.chiudi')) {
 // Riparte sempre dai percorsi originali, anche dopo più cambi di tema.
 function immagineDelTema(indirizzo) {
   return radice.classList.contains('chiaro')
-    ? indirizzo.replaceAll('assets/images/', 'assets/images/chiaro/')
+    ? indirizzo.split('assets/images/').join('assets/images/chiaro/')
     : indirizzo;
 }
 
@@ -61,7 +61,7 @@ function aggiornaLettura() {
 }
 addEventListener('scroll', aggiornaLettura, {passive:true});
 addEventListener('resize', aggiornaLettura);
-new ResizeObserver(aggiornaLettura).observe(document.body);
+if ('ResizeObserver' in window) new ResizeObserver(aggiornaLettura).observe(document.body);
 trova('#cima').onclick = () => {
   trova('.brand').focus({preventScroll:true});
   scrollTo(0,0);
@@ -140,7 +140,8 @@ function preparaGlossario() {
   const nota = trova('#definizione');
   const dizionario = new Map(Object.entries(termini).map(([nome,testo]) => [normalizza(nome),testo]));
   dizionario.set('llm','LLM significa Large Language Model. È un modello che impara dai testi e prova a prevedere il pezzo successivo.');
-  const modello = new RegExp('(?<![\\\\p{L}\\\\d])('+[...dizionario.keys()].join('|')+')(?![\\\\p{L}\\\\d])','giu');
+  // Safari prima di 16.4 non supporta il controllo all’indietro nelle espressioni regolari.
+  const modello = new RegExp('\\b('+[...dizionario.keys()].join('|')+')\\b','gi');
   function mostraNota(pulsante) {
     const area = pulsante.getBoundingClientRect();
     nota.textContent = dizionario.get(normalizza(pulsante.textContent));
