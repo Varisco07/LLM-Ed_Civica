@@ -16,7 +16,7 @@ document.body.insertAdjacentHTML('beforeend', `
   <button id="cima" hidden aria-label="Torna in cima" title="Torna in cima">↑</button>
   <dialog id="ricerca" aria-label="Ricerca nei capitoli">
     <button class="chiudi">Chiudi</button><h2>Cerca</h2>
-    <input autofocus type="search" aria-label="Cerca nei capitoli" placeholder="Es. lavoro, AI Act, token">
+    <input autofocus type="search" aria-label="Cerca nei capitoli" placeholder="Es. etica, lavoro, AI Act">
     <p id="conteggio" role="status"></p><div id="risultati"></div>
   </dialog>
   <dialog id="schermo" aria-label="Presentazione">
@@ -83,7 +83,10 @@ function cerca() {
   const elenco = trova('#risultati');
   elenco.replaceChildren();
   const richiesta = normalizza(campo.value.trim());
-  for (const capitolo of capitoli) {
+  // Una corrispondenza esatta con il titolo precede le citazioni nel testo.
+  const priorita = capitolo => normalizza(capitolo.titolo) === richiesta ? 2
+    : Number(normalizza(capitolo.titolo + " " + capitolo.sintesi).includes(richiesta));
+  for (const capitolo of [...capitoli].sort((a,b) => priorita(b)-priorita(a))) {
     const {titolo,sintesi,pagina,sezioni} = capitolo;
     const inTitolo = normalizza(titolo+' '+sintesi).includes(richiesta);
     const sezione = sezioni.find(([,testo]) => normalizza(testo).includes(richiesta));
@@ -106,20 +109,11 @@ trova('#cerca').onclick = () => { cerca(); trova('#ricerca').showModal(); campo.
 
 const schermata = trova('#schermo');
 const schede = [{titolo:'LLM ed Educazione Civica', sintesi:'Quando l’IA ci aiuta a imparare e quando fa il lavoro al posto nostro?',immagine:'assets/images/hero.webp'}, ...capitoli];
-// L’approfondimento segue il capitolo sulla società senza cambiare la numerazione dei capitoli.
-const indiceSocieta = schede.findIndex(scheda => scheda.pagina === 'pages/societa.html');
-schede.splice(indiceSocieta + 1, 0, {
-  titolo: 'Etica dell’IA e privacy',
-  sintesi: 'Un chatbot riassume una chat privata. Il nome è sparito, ma i compagni riconoscono lo stesso chi ha scritto il messaggio.',
-  domanda: 'Chi può decidere se condividere quel riassunto con la classe?',
-  immagine: 'assets/images/shield.svg',
-  pagina: 'pages/societa.html#etica'
-});
 let posizione = 0;
 function mostraScheda(indice) {
   posizione = Math.max(0, Math.min(indice, schede.length-1));
   const {titolo,sintesi,immagine,sezioni} = schede[posizione];
-  const domanda = schede[posizione].domanda ?? sezioni?.find(([ancora]) => ancora === 'domanda')?.[1].match(/Domanda aperta\s*(.*\?)/)?.[1];
+  const domanda = sezioni?.find(([ancora]) => ancora === 'domanda')?.[1].match(/Domanda aperta\s*(.*\?)/)?.[1];
   trova('#diapositiva').innerHTML = `<div><p class="eyebrow">${posizione+1} / ${schede.length}</p>
     <h2></h2><p></p><strong></strong></div><img alt="" src="${percorso+immagineDelTema(immagine)}">`;
   trova('#diapositiva h2').textContent = titolo;
@@ -130,7 +124,7 @@ function mostraScheda(indice) {
   schermata.scrollTop = 0;
 }
 trova('#presenta').onclick = () => {
-  const pagina = location.pathname + (location.hash === '#etica' ? location.hash : '');
+  const pagina = location.pathname;
   mostraScheda(Math.max(0, schede.findIndex(voce => pagina.endsWith('/'+voce.pagina))));
   schermata.showModal();
 };

@@ -209,7 +209,7 @@ const atlante = {
         ],
         [
           "etica",
-          "Etica dell’IA e privacy Quando i dati personali diventano un’arma Immagina che un compagno ti scriva in privato per chiederti aiuto. Il giorno dopo nella chat di classe compare un riassunto della conversazione, generato con l’IA. Il nome è sparito, ma tutti riconoscono il compagno da un dettaglio. Chi aveva il diritto di decidere a chi far leggere quella storia? La privacy riguarda anche il contesto in cui condividiamo qualcosa. Confidarsi con una persona è diverso dal parlare davanti a tutta la classe. Basta la minaccia di diffondere uno screenshot per mettere qualcuno sotto pressione, costringerlo a tacere o isolarlo dal gruppo. Il danno può cominciare prima ancora che il messaggio venga pubblicato. Che cosa cambia con l’IA? Un sistema può incrociare rapidamente informazioni sparse e fare ipotesi sulle nostre abitudini. È una forma di profilazione . Una piattaforma potrebbe interpretare le ricerche sullo stress prima di un esame come un segnale di ansia e mostrare pubblicità che insistono sulla paura di fallire. Magari quelle ricerche servivano per una tesina. Anche un’ipotesi sbagliata può cambiare ciò che vediamo. Tre casi da discutere in classe Prima di aprire ogni scheda, decidi come ti comporteresti. Poi confronta la tua scelta con quella di un compagno. Deepfake · Un vocale sembra autentico. Lo inoltri? In un audio un compagno sembra insultare un docente. Un deepfake può imitare la sua voce e attribuirgli parole che non ha mai detto. Anche inoltrare il file per chiedere «Secondo voi è vero?» può danneggiare la sua reputazione. Una scelta possibile. Ferma la diffusione e verifica in privato con la persona coinvolta. Se ci sono minacce, conserva i riferimenti al messaggio, chiedi aiuto a un adulto di fiducia e segnala il contenuto alla piattaforma. Discriminazione · Pochi accessi significano poco impegno? Una scuola ipotetica usa gli accessi alla piattaforma per individuare chi ha bisogno di aiuto. Una studentessa scarica tutto il lunedì e studia offline perché a casa la connessione è instabile. Il sistema la segnala come poco motivata. Chi risponde della scelta? Chi ha progettato il sistema deve spiegare cosa misura. La scuola decide come usare la segnalazione. Il docente può chiedere alla studentessa come studia e guardare i lavori svolti prima di formulare un giudizio. Sorveglianza · Rinunceresti a fare una domanda? Immagina che ogni domanda fatta a un tutor digitale resti visibile ai docenti per cinque anni. Chiederesti ancora aiuto su un argomento che ti mette in imbarazzo? Sentirsi osservati può cambiare il modo in cui si studia. Un’alternativa. Se alla classe serve sapere quali argomenti ripassare, al docente potrebbe bastare un riepilogo per argomento, senza nomi né frasi che rendano riconoscibili i singoli studenti. Prima di caricare un file in un chatbot Per correggere una formula in un foglio di calcolo servono davvero i nomi e i voti di tutta la classe? Prova a riprodurre l’errore con due righe di dati inventati. È un modo pratico per applicare il principio di minimizzazione dei dati . Il regolamento europeo sulla protezione dei dati (GDPR) richiede uno scopo definito, una base giuridica e limiti alla raccolta e alla conservazione dei dati personali (artt. 5 e 6). Se un’organizzazione usa dati che ti riguardano, puoi chiederle di accedervi e di correggere quelli inesatti (artt. 15 e 16). La cancellazione è prevista in determinate circostanze e ha eccezioni (art. 17). Fonti GDPR · Garante Privacy Etica dell’IA · UNESCO"
+          "Etica dell’IA e privacy Quali rischi corriamo quando una conversazione privata diventa pubblica? E cosa sappiamo dei sistemi usati dai governi? Vai al capitolo Etica →"
         ],
         [
           "diritti",
@@ -223,6 +223,39 @@ const atlante = {
     },
     {
       "numero": 10,
+      "titolo": "Etica",
+      "sintesi": "Chi può usare i nostri dati? Dalla privacy in classe ai sistemi riservati dei governi, il problema è capire chi decide e chi controlla.",
+      "pagina": "pages/etica.html",
+      "immagine": "assets/images/shield.svg",
+      "sezioni": [
+        [
+          "etica",
+          "Etica dell’IA e privacy Quando i dati personali diventano un’arma Immagina che un compagno ti scriva in privato per chiederti aiuto. Il giorno dopo nella chat di classe compare un riassunto della conversazione, generato con l’IA. Il nome è sparito, ma tutti riconoscono il compagno da un dettaglio. Chi aveva il diritto di decidere a chi far leggere quella storia? La privacy riguarda anche il contesto in cui condividiamo qualcosa. Confidarsi con una persona è diverso dal parlare davanti a tutta la classe. Basta la minaccia di diffondere uno screenshot per mettere qualcuno sotto pressione, costringerlo a tacere o isolarlo dal gruppo. Il danno può cominciare prima ancora che il messaggio venga pubblicato. Che cosa cambia con l’IA? Un sistema può incrociare rapidamente informazioni sparse e fare ipotesi sulle nostre abitudini. È una forma di profilazione . Una piattaforma potrebbe interpretare le ricerche sullo stress prima di un esame come un segnale di ansia e mostrare pubblicità che insistono sulla paura di fallire. Magari quelle ricerche servivano per una tesina. Anche un’ipotesi sbagliata può cambiare ciò che vediamo."
+        ],
+        [
+          "governi",
+          "I governi hanno un’IA più potente di quelle che usiamo noi? Per i programmi che restano segreti, la risposta più onesta è che non lo sappiamo. Un governo potrebbe avere a disposizione modelli specializzati che il pubblico non può provare. La riservatezza, da sola, non dimostra che siano più avanzati in ogni campo. Immaginiamo che un comune voglia prevedere dove si formeranno code. Un sistema collegato ai sensori del traffico potrebbe rispondere meglio di un chatbot che non riceve quei dati. Il vantaggio potrebbe dipendere dalle informazioni disponibili. Per confrontare i modelli servirebbero prove sullo stesso compito, con gli stessi dati e criteri di valutazione pubblici. La distinzione conta anche per i diritti dei cittadini. Un sistema relativamente semplice con accesso a milioni di informazioni personali può incidere sulla nostra libertà più di un modello molto sofisticato che non sa nulla di noi."
+        ],
+        [
+          "sorveglianza",
+          "Chi controlla chi ci osserva? Immagina che il comune proponga di riconoscere automaticamente i volti delle persone in piazza per cercare una persona scomparsa. Che cosa cambierebbe se conservasse anche l’elenco di tutti i presenti a una manifestazione? Qualcuno potrebbe rinunciare a partecipare per paura di essere identificato. In Italia l’articolo 17 della Costituzione tutela il diritto di riunirsi pacificamente e senza armi. Nell’Unione europea l’articolo 5 dell’AI Act vieta in linea generale alle autorità di contrasto l’identificazione biometrica remota in tempo reale in spazi accessibili al pubblico per finalità di polizia. Prevede eccezioni circoscritte, come la ricerca mirata di persone scomparse, soggette a condizioni rigorose. Informazione e propaganda Durante una campagna elettorale, un video generato con l’IA potrebbe far apparire un candidato mentre pronuncia una frase mai detta. Anche una smentita può arrivare troppo tardi. Prima di condividerlo, cerca la registrazione completa, controlla la data e confronta il filmato con resoconti indipendenti. Prova a decidere come un consiglio comunale. Chiedi quale problema si vuole risolvere, se esiste un’alternativa meno invasiva e chi può correggere un errore. Quali garanzie pretenderesti prima di votare? Fonti AI Act · art. 5 Costituzione · art. 17 AI Act e Costituzione italiana"
+        ],
+        [
+          "casi",
+          "Tre casi da discutere in classe Prima di aprire ogni scheda, decidi come ti comporteresti. Poi confronta la tua scelta con quella di un compagno. Deepfake · Un vocale sembra autentico. Lo inoltri? In un audio un compagno sembra insultare un docente. Un deepfake può imitare la sua voce e attribuirgli parole che non ha mai detto. Anche inoltrare il file per chiedere «Secondo voi è vero?» può danneggiare la sua reputazione. Una scelta possibile. Ferma la diffusione e verifica in privato con la persona coinvolta. Se ci sono minacce, conserva i riferimenti al messaggio, chiedi aiuto a un adulto di fiducia e segnala il contenuto alla piattaforma. Discriminazione · Pochi accessi significano poco impegno? Una scuola ipotetica usa gli accessi alla piattaforma per individuare chi ha bisogno di aiuto. Una studentessa scarica tutto il lunedì e studia offline perché a casa la connessione è instabile. Il sistema la segnala come poco motivata. Chi risponde della scelta? Chi ha progettato il sistema deve spiegare cosa misura. La scuola decide come usare la segnalazione. Il docente può chiedere alla studentessa come studia e guardare i lavori svolti prima di formulare un giudizio. Sorveglianza · Rinunceresti a fare una domanda? Immagina che ogni domanda fatta a un tutor digitale resti visibile ai docenti per cinque anni. Chiederesti ancora aiuto su un argomento che ti mette in imbarazzo? Sentirsi osservati può cambiare il modo in cui si studia. Un’alternativa. Se alla classe serve sapere quali argomenti ripassare, al docente potrebbe bastare un riepilogo per argomento, senza nomi né frasi che rendano riconoscibili i singoli studenti."
+        ],
+        [
+          "gdpr",
+          "Prima di caricare un file in un chatbot Per correggere una formula in un foglio di calcolo servono davvero i nomi e i voti di tutta la classe? Prova a riprodurre l’errore con due righe di dati inventati. È un modo pratico per applicare il principio di minimizzazione dei dati . Il regolamento europeo sulla protezione dei dati (GDPR) richiede uno scopo definito, una base giuridica e limiti alla raccolta e alla conservazione dei dati personali (artt. 5 e 6). Se un’organizzazione usa dati che ti riguardano, puoi chiederle di accedervi e di correggere quelli inesatti (artt. 15 e 16). La cancellazione è prevista in determinate circostanze e ha eccezioni (art. 17). Fonti GDPR · Garante Privacy Etica dell’IA · UNESCO"
+        ],
+        [
+          "domanda",
+          "Domanda aperta Se un governo usa un’IA riservata per prendere decisioni sui cittadini, chi dovrebbe poterla controllare?"
+        ]
+      ]
+    },
+    {
+      "numero": 11,
       "titolo": "AI Safety",
       "sintesi": "Un sistema funziona durante le prove. Come facciamo a capire se possiamo fidarci anche quando qualcosa va storto?",
       "pagina": "pages/ai-safety.html",
@@ -243,7 +276,7 @@ const atlante = {
       ]
     },
     {
-      "numero": 11,
+      "numero": 12,
       "titolo": "Una macchina può essere cosciente?",
       "sintesi": "Un chatbot scrive “ho paura”. Che cosa possiamo dedurre da quelle due parole?",
       "pagina": "pages/coscienza.html",
@@ -268,7 +301,7 @@ const atlante = {
       ]
     },
     {
-      "numero": 12,
+      "numero": 13,
       "titolo": "Il significato dell’essere umano",
       "sintesi": "Quando ci presentiamo diciamo spesso cosa studiamo o che lavoro facciamo. Cos’altro ci definisce?",
       "pagina": "pages/umanita.html",
@@ -289,7 +322,7 @@ const atlante = {
       ]
     },
     {
-      "numero": 13,
+      "numero": 14,
       "titolo": "Scenari futuri",
       "sintesi": "Trenta scenari per discutere cosa potrebbe cambiare e quali segnali osservare già oggi.",
       "pagina": "pages/futuro.html",
@@ -310,7 +343,7 @@ const atlante = {
       ]
     },
     {
-      "numero": 14,
+      "numero": 15,
       "titolo": "Prepararsi al futuro",
       "sintesi": "Un programma funziona sul tuo computer. Come dimostri a un’altra persona che risolve davvero il problema?",
       "pagina": "pages/competenze.html",
@@ -331,7 +364,7 @@ const atlante = {
       ]
     },
     {
-      "numero": 15,
+      "numero": 16,
       "titolo": "Biblioteca",
       "sintesi": "Qui trovi gli studi citati nei capitoli e un glossario per orientarti fra i termini tecnici.",
       "pagina": "pages/fonti.html",
@@ -356,7 +389,7 @@ const atlante = {
       ]
     },
     {
-      "numero": 16,
+      "numero": 17,
       "titolo": "Conclusioni e dibattito",
       "sintesi": "Per noi l’IA è un ottimo strumento. A scuola, però, avere sempre la soluzione pronta rischia di farci perdere la voglia di provare da soli.",
       "pagina": "pages/conclusioni.html",
