@@ -134,4 +134,23 @@
 @media(max-width:700px){
  .copertina .shell{padding-bottom:7rem}
  .crumb .backlink{flex-basis:100%;border:0;margin-bottom:.5rem}
+/* Un unico fotogramma, senza canvas o script di animazione. */
+.copertina::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:min(78vw,1140px);
+  aspect-ratio:1.6;
+  left:calc(50% + min(22vw,320px));
+  top:48%;
+  transform:translate(-50%,-50%);
+  background:url("../images/rete.webp") center / contain no-repeat;
+  mask-image:linear-gradient(90deg,transparent,#000 24%,#000 92%,transparent);
 }
+.chiaro .copertina::before { filter:invert(1) hue-rotate(180deg) saturate(1.6); mix-blend-mode:multiply }
+@media(max-width:700px) {
+  .copertina::before { left:50%; top:auto; bottom:8px; width:min(150vw,725px); transform:translateX(-50%) }
+}
+
+:root:not(.chiaro) .copertina::before{display:none}
+@media(max-width:700px){.chiaro .copertina .shell{padding-bottom:min(91vw,425px)}}
