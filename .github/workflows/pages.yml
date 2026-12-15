@@ -1,45 +1,21 @@
-name: Verifica e pubblica su GitHub Pages
-
+name: Deploy to GitHub Pages
 on:
   push:
-    branches:
-      - main
-  workflow_dispatch:
-
+    branches: [main]
 permissions:
   contents: read
-
+  pages: write
+  id-token: write
 jobs:
-  check:
-    uses: ./.github/workflows/check.yml
-
   deploy:
-    needs: check
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-
-      # Copia solo i file destinati ai visitatori del sito.
-      - name: Prepara il sito
-        run: |
-          mkdir _site
-          cp -R index.html 404.html pages assets CREDITS.md _site/
-
       - uses: actions/upload-pages-artifact@v3
         with:
-          name: github-pages-${{ github.run_attempt }}
-          path: _site
-
-      - name: Pubblica su GitHub Pages
-        id: deployment
+          path: .
+      - id: deployment
         uses: actions/deploy-pages@v4
-        with:
-          artifact_name: github-pages-${{ github.run_attempt }}

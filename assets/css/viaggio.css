@@ -1,0 +1,128 @@
+:root{--ink:#101218;--paper:#f6f6f2;--blue:#234bff;--pad:6vw;--bar:78px;--rule:1px solid #10121833;--ease:.3s ease}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16px Inter,Arial,sans-serif}
+a,button,select,input{font:inherit;color:inherit}
+a{text-decoration:none}
+button,select,input{background:transparent;border:var(--rule);padding:10px 15px;cursor:pointer;border-radius:4px;max-width:100%;transition:background var(--ease)}
+button:hover,a:hover,summary:hover{color:var(--blue)}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid #de7100;outline-offset:3px}
+.js{display:none!important}.live .js{display:flex!important}
+.skip{position:fixed;top:-100px;z-index:9;background:white;padding:15px}.skip:focus{top:0}
+header,footer{position:fixed;left:4%;right:4%;height:var(--bar);display:flex;align-items:center;justify-content:space-between;z-index:4;background:var(--paper)}
+header{top:0;border-bottom:var(--rule)}
+.brand,nav,#menu,footer,.cta{display:flex;align-items:center;gap:12px}
+.brand{font:bold 22px 'Space Grotesk',sans-serif;letter-spacing:-1px}
+nav{position:absolute;left:50%;transform:translateX(-50%);gap:22px}
+header button,footer button{border:0;font-size:14px}
+nav button{padding:10px 4px;position:relative}
+nav [aria-pressed=true]{color:var(--blue)}
+nav [aria-pressed=true]:after{content:'';position:absolute;bottom:1px;left:4px;right:4px;height:2px;background:currentColor}
+#menu{padding-right:0;gap:16px}
+i{width:24px;border-block:1.6px solid;height:8px}
+footer{bottom:0;border-top:var(--rule);justify-content:flex-start;gap:10px}
+footer button,.cta{border-radius:50px;border:var(--rule);width:44px;height:44px;padding:0;font-size:23px}
+#pause{font-size:15px;border:none}
+#scale{flex:1;display:flex;gap:4px;margin:0 3vw}
+#scale a{flex:1;padding:20px 0}
+#scale a:before{content:'';display:block;background:#d3d4d7;height:3px}
+#scale .past:before{background:var(--blue)}
+small,figcaption{font:400 12px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.08em}
+section{min-height:100svh;display:grid;grid-template-columns:45% 49%;justify-content:space-between;align-items:center;padding:calc(var(--bar) + 32px) var(--pad);position:relative;overflow:clip}
+article{position:relative;z-index:1;min-width:0}
+article small{color:var(--blue)}
+b{display:inline-block;background:currentColor;width:8px;height:8px;border-radius:50%;margin-right:8px}
+h1,h2{font-weight:550;letter-spacing:-.08em;margin:.24em 0;line-height:.96;font-size:clamp(72px,min(9.25vw,16vh),190px)}
+h1 span{color:var(--blue)}
+p{font-size:clamp(17px,1.42vw,28px);line-height:1.55;letter-spacing:-.025em;font-weight:400;max-width:39ch}
+#origine p{color:#454852;max-width:36ch}
+.cta{display:inline-flex;justify-content:space-between;width:auto;padding:0 23px 0 27px;gap:32px;background:var(--blue);color:white;height:56px;font-size:16px;margin-top:14px;border:none}
+.cta span{font-size:24px}.cta:hover{background:#101218;color:white}
+figure{margin:0;position:absolute;right:0;width:58%;height:calc(100% - 2 * var(--bar));top:var(--bar);background:url(../images/nodo.svg) center/55% no-repeat}
+figure.ready{background:none}
+canvas{width:100%;height:100%;transform:translateY(calc(var(--travel,0)*15%)) scale(calc(1 - var(--travel,0)*.35))}
+figcaption{position:absolute;bottom:5%;right:7%;font-size:10px;color:#495069}
+figure:before,figure:after{content:'+';position:absolute;color:var(--blue);font:20px monospace;top:7%;right:7%}
+figure:after{top:auto;bottom:6%;right:89%}
+section:nth-child(even){background:#e5eaff}
+#attenzione,#contesto,#persone{background:#101218;color:#f4f3ef;--blue:#81e7ed;--rule:1px solid #ffffff55}
+#verifica{background:#fff0d9;--blue:#a42e11}
+h2{font-size:clamp(42px,5.2vw,118px);letter-spacing:-.065em;line-height:1.03;overflow-wrap:anywhere}
+aside{min-width:0;padding:clamp(18px,3vw,64px);border-block:var(--rule);transform:translateY(calc(var(--distance,0)*45px));font-size:clamp(16px,1.25vw,24px)}
+aside small,details a,summary,.reset{color:var(--blue)}
+h3{font-size:1.35em;letter-spacing:-.04em;margin:.8em 0}
+summary{cursor:pointer;padding:12px 0}
+details a{display:inline-block;text-decoration:underline;padding:8px 8px 8px 0}
+.lab{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lab>*{min-width:0}
+.lab p,.lab label,.lab input,.lab output,.lab svg,.lab progress{width:100%;max-width:none;line-height:1.5;margin:6px 0;font-size:1em}
+.lab button[aria-pressed=true]{background:var(--blue);color:var(--paper)}
+#attenzione button[aria-pressed=true],#persone button[aria-pressed=true]{color:var(--ink)}
+.lab input{cursor:text}.lab input[type=range]{cursor:pointer}
+.lab a{text-decoration:underline}
+.lab .bar{width:100%;text-align:left;background:linear-gradient(90deg,#234bff30 var(--amount),transparent 0)}
+.lab svg{height:clamp(110px,21vh,300px)}
+.reset{padding-left:0;border:none;font-size:.85em;margin-top:12px}
+dialog{background:var(--paper);border:none;margin:0 0 0 auto;max-height:100dvh;height:100dvh;width:min(450px,100%);max-width:100%;padding:28px}
+dialog::backdrop{background:#10121888}
+form{float:right}dialog a,dialog label{display:block;padding:13px 0;border-bottom:var(--rule)}
+dialog>button{margin-top:16px}
+.reading section{display:block;min-height:auto;max-width:850px;margin:auto;background:var(--paper)!important;color:var(--ink)!important;--blue:#234bff!important;--rule:1px solid #2224!important;padding:110px 5%}
+.reading figure,.reading aside{display:none}.reading p{max-width:68ch}.reading h1{font-size:70px}
+.present section:not(.current){display:none}
+.present article p{font-size:clamp(20px,1.7vw,32px)}
+.still *{transition:none!important;transform:none!important}
+.still nav{transform:translateX(-50%)!important}
+.black:after{content:'';position:fixed;inset:0;background:black;z-index:20}
+@media(max-width:900px){
+:root{--bar:64px}
+nav{position:static;transform:none!important;gap:8px}.still nav{transform:none!important}
+.brand{font-size:18px;gap:6px}
+section{grid-template-columns:1fr;align-content:center;gap:30px}
+#origine{grid-template-columns:49% 51%;gap:0}
+h1{font-size:9.6vw}figure{width:53%}
+}
+@media(max-width:700px){
+:root{--bar:94px}
+header{flex-wrap:wrap;height:90px;padding-top:5px}
+nav{order:3;width:100%;justify-content:space-between}
+footer{height:60px;gap:4px}footer button{width:38px;height:38px}
+#scale{margin:0 1vw;gap:2px}
+small{font-size:10px}
+#origine{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:0;padding:110px var(--pad) 62px}
+h1{font-size:clamp(52px,17vw,95px);margin:14px 0}
+#origine p{font-size:16px;margin:12px 0}.cta{height:46px;margin:3px 0;font-size:14px}
+figure{position:relative;width:110%;margin-left:-5%;height:clamp(225px,37svh,440px);top:auto}
+figcaption{font-size:8px;bottom:4%;right:2%}
+aside{padding:16px 0;transform:none}
+section{padding:115px var(--pad) 90px}
+#status{max-width:34%}
+}
+@media(max-height:500px) and (min-width:701px){:root{--bar:48px}footer button{height:38px}h1{font-size:60px}}
+header,footer{box-shadow:0 0 0 5vw var(--paper);clip-path:inset(0 -5vw)}
+.lab circle,.lab text{cursor:pointer}
+#esplora .lab button{border-left:3px solid var(--blue)}
+#esplora .lab button:hover{transform:translateY(-3px)}
+#token .lab div{overflow-wrap:anywhere}
+#token .lab div div button{margin:2px;padding:8px;color:#101218}
+#verifica .lab button{text-align:left}
+#origine canvas{animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{from{rotate:-3deg}to{rotate:5deg}}
+.still canvas,body:not(.home) canvas{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#esplora svg g{cursor:pointer}
+#esplora svg g:hover{color:var(--blue)}
+#esplora svg{height:clamp(90px,16vh,200px)}
+@media(max-height:800px) and (min-width:901px){
+.present aside{padding:16px 22px}
+.present h2{font-size:min(5vw,9vh)}
+.present section{padding-block:calc(var(--bar) + 12px)}
+}
+@media(min-width:701px) and (max-width:900px){#origine p{max-width:92%}}
+body:not(.live) aside{display:none}
+body:not(.live) section:not(#origine){display:block;min-height:auto}
+body:not(.live) section p{max-width:68ch}
+main :is(button,input,summary,a){scroll-margin-block:calc(var(--bar) + 15px)}
+.present:not(.still) .current aside{animation:enter .45s ease-out}
+@keyframes enter{from{opacity:.35;translate:0 12px}}
+@media(prefers-reduced-motion:reduce){.present .current aside{animation:none!important}}

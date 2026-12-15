@@ -1,4 +1,23 @@
-# LLM ed Educazione Civica
+# Dentro un LLM · The Intelligence Journey
+
+Apri [index.html](index.html). In **Esplora** scorri o usa le frecce in basso. L’indice porta ai dieci atti, all’[atlante originale](atlante.html#esplora) e alle slide. Ogni approfondimento conduce ai capitoli pertinenti. **Lettura** espande esempi, spiegazioni e riferimenti. Senza JavaScript apri manualmente «Approfondisci».
+
+**Presentazione** avvia la proiezione dalla scena corrente. Frecce destra e sinistra, spazio o pulsanti in basso controllano il passaggio. Nei campi di testo le frecce rimangono disponibili. Esc o Esplora riportano al punto di partenza. Se il browser nega lo schermo intero resta la vista a scena singola. Sui proiettori piccoli puoi scorrere in verticale. Ripristina riavvia la prova. Il comando di pausa ferma il movimento. Per PC lenti seleziona Indice → Grafica → Lightweight.
+
+Per due schermi apri Indice → Apri regia, sposta la finestra sul monitor del relatore e avvia Presentazione nella finestra principale. La regia usa il riferimento diretto alla finestra della stessa origine. Richiede popup consentiti e non funziona tra computer diversi. Il timer parte all’apertura. Oscura / mostra copre lo schermo. Chiudendo la regia la copertura si disattiva.
+
+## Copia locale e GitHub Pages
+
+Estrai tutto lo ZIP, inclusa la cartella nascosta .github. Da questa cartella puoi usare un server statico, per esempio `python3 -m http.server 4173 --bind 127.0.0.1`, e aprire http://127.0.0.1:4173/ anche senza rete. Nessuna compilazione. Le sole fonti esterne richiedono internet. Il test locale è stato svolto via HTTP.
+
+In Settings → Pages → Source scegli GitHub Actions. Usa un branch di revisione. Dopo l’approvazione, il push su main esegue .github/workflows/pages.yml e pubblica la radice. Controlla prima i file, compresi quelli di documentazione. Verifica poi Actions, l’indirizzo prodotto dal deploy e il collegamento #previsione. Il workflow check.yml è separato e interviene sulle pull request.
+
+[Mappa](docs/content-map.md) · [Storyboard](docs/storyboard.md) · [Test e valutazioni](docs/quality-report.md)
+
+## Archivio del progetto originale
+
+Le indicazioni successive su tema, slide e glossario riguardano l’atlante e i capitoli. I collegamenti pubblici puntano alla versione online del progetto e non attestano la pubblicazione di questo aggiornamento.
+
 
 **[Apri il sito](https://varisco07.github.io/LLM-Ed_Civica/) · [Scarica le slide](https://varisco07.github.io/LLM-Ed_Civica/assets/presentazione.pdf)**
 
@@ -15,7 +34,7 @@ Come fa una rete neurale a imparare dai dati? Perché una risposta convincente p
 
 ## Uso offline
 
-Scarica il repository come ZIP, estrailo e apri `index.html`. Mantieni insieme le cartelle `pages` e `assets`. Il sito usa HTML, CSS, JavaScript e font locali. Per consultare le fonti esterne serve una connessione.
+Scarica il repository come ZIP, estrailo e apri `atlante.html`. Mantieni insieme le cartelle `pages` e `assets`. Il sito usa HTML, CSS, JavaScript e font locali. Per consultare le fonti esterne serve una connessione.
 
 - **Presentazione** apre le slide dal capitolo corrente. Usa le frecce per navigare ed Esc per uscire.
 - **Tema e ripresa della lettura** salvano le preferenze nel browser quando la memoria locale è disponibile.
@@ -32,7 +51,7 @@ for file in assets/js/*.js; do node --check "$file" || exit 1; done
 git diff --check
 ```
 
-`assets/js/indice.js` è un file di dati statico: contiene titoli, sintesi, domande aperte e definizioni usati da presentazione, glossario e ripresa della lettura. Se cambi il titolo, la sintesi o la domanda aperta di un capitolo, aggiorna a mano le voci corrispondenti. Il PDF è un file separato e va aggiornato a parte se cambiano le slide. Apri una pull request verso `main`. [GitHub Actions](https://github.com/Varisco07/LLM-Ed_Civica/actions) verifica pagine, percorsi, ancore e indice. Su `main` pubblica il sito su GitHub Pages dopo i controlli.
+`assets/js/indice.js` è un file di dati statico: contiene titoli, sintesi, domande aperte e definizioni usati da presentazione, glossario e ripresa della lettura. Se cambi il titolo, la sintesi o la domanda aperta di un capitolo, aggiorna a mano le voci corrispondenti. Il PDF è un file separato e va aggiornato a parte se cambiano le slide. Apri una pull request verso `main`. [GitHub Actions](https://github.com/Varisco07/LLM-Ed_Civica/actions) verifica pagine, percorsi, ancore e indice. Su `main` pubblica il sito su GitHub Pages con il workflow dedicato.
 
 ## Autori e materiali
 
